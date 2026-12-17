@@ -10,7 +10,7 @@ permalink: /best-practices/teachers/
   {% include teacher-tabs.html on="grading" %}
 </div>
 <div class="wrap prose page">
-<p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026). Advice without a page number is ours." ko="(2026년 8월). 쪽수가 없는 조언은 저희 의견입니다." %}</p>
+<p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026). Pages marked “US” refer to the US Department of Education reports listed on the <a href='../'>Guidelines</a> page. Advice without a page number is ours." ko="(2026년 8월). ‘US’ 표시는 <a href='../'>지침</a> 페이지에 있는 미국 교육부 보고서의 쪽수입니다. 쪽수가 없는 조언은 저희 의견입니다." %}</p>
 
 <h2>{% include t.html en="1. Choose one of three rules" ko="1. 세 가지 기준 중 하나를 고르세요" %}</h2>
 <p>{% include t.html en="Put it in the syllabus and give the reason. An assignment can have its own rule." ko="강의계획서에 적고 이유를 설명하세요. 과제마다 기준을 따로 정할 수도 있습니다." %} <span class="pg">(pp. 6–8)</span></p>
@@ -52,13 +52,15 @@ permalink: /best-practices/teachers/
 <h2>{% include t.html en="4. If you suspect misuse" ko="4. 오용이 의심될 때" %}</h2>
 <ul>
 <li><strong>{% include t.html en="An AI detector is not proof." ko="AI 탐지 결과는 증거가 아닙니다." %}</strong> {% include t.html en="Use the result as a reference only. It should not decide a misconduct case." ko="참고자료로만 쓰고, 징계의 결정적 증거로 삼지 않습니다." %} <span class="pg">(p. 27)</span></li>
+<li>{% include t.html en="The US toolkit agrees: it lists detecting cheating as a high-risk use of AI and warns that tools falsely flag students." ko="미국 교육부 자료도 같은 입장입니다. 부정행위 탐지를 위험이 큰 AI 용도로 꼽고, 도구가 학생을 잘못 지목한다고 경고합니다." %} <span class="pg">(US toolkit, pp. 7, 48)</span></li>
 <li>{% include t.html en="A change of style or a source you cannot find is a reason to ask, not a verdict." ko="문체 변화나 찾을 수 없는 참고문헌은 물어볼 이유일 뿐 결론이 아닙니다." %} <span class="pg">(p. 26)</span></li>
 <li>{% include t.html en="Meet the student and give them a real chance to explain before you decide." ko="판단하기 전에 학생을 만나 충분히 설명할 기회를 주세요." %} <span class="pg">(p. 9)</span></li>
 </ul>
 
 <h2>{% include t.html en="5. Protect student data" ko="5. 학생 정보를 지키세요" %}</h2>
 <div class="note"><p><strong>{% include t.html en="Do not enter these into an AI tool:" ko="AI 도구에 입력하지 마세요:" %}</strong></p>
-<p>{% include t.html en="names, contact details and student numbers; student records; submitted assignments; exam questions; unpublished teaching material." ko="이름, 연락처, 학번, 학생 기록, 학생이 제출한 과제, 시험 문제, 비공개 수업 자료." %} <span class="pg">(pp. 12–13)</span></p></div>
+<p>{% include t.html en="names, contact details and student numbers; student records; submitted assignments; exam questions; unpublished teaching material." ko="이름, 연락처, 학번, 학생 기록, 학생이 제출한 과제, 시험 문제, 비공개 수업 자료." %} <span class="pg">(pp. 12–13)</span></p>
+<p>{% include t.html en="Teaching in the US? Ask whether what you would share is part of an education record under FERPA, which generally needs consent before it is disclosed." ko="미국에서 가르친다면, 공유하려는 내용이 FERPA상 교육 기록에 해당하는지 확인하세요. 교육 기록은 대개 동의 없이 공개할 수 없습니다." %} <span class="pg">(US toolkit, p. 12)</span></p></div>
 
 <h2 id="grading">{% include t.html en="6. Grading, step by step" ko="6. 채점 순서" %}</h2>
 <ol>
@@ -70,6 +72,7 @@ permalink: /best-practices/teachers/
 
 <h3>{% include t.html en="AI in grading" ko="채점과 AI" %}</h3>
 <p>{% include t.html en="Read plainly, the line above rules out pasting student work into an AI service, even with the name removed. The guideline does not describe an exception, so <strong>ask your university before you use AI to grade</strong>." ko="위 내용을 그대로 읽으면, 이름을 지우더라도 학생 과제를 AI 서비스에 붙여 넣을 수 없습니다. 가이드라인에는 예외가 나와 있지 않으므로 <strong>채점에 AI를 쓰기 전에 대학에 문의하세요</strong>." %}</p>
+<p>{% include t.html en="The US Department of Education’s 2023 report saw a place for AI in grading the simpler parts of answers, so that the teacher’s judgement goes to the whole essay or project, and asked for “humans in the loop” in every use of AI. Its picture: an electric bike, where you still steer and pedal, not a robot vacuum that works while you are away." ko="미국 교육부의 2023년 보고서는 답안의 단순한 부분 채점에 AI를 쓰고, 교수자는 글이나 프로젝트 전체를 판단하는 데 집중할 수 있다고 보았습니다. 다만 모든 AI 활용에서 ‘사람이 판단의 고리 안에’ 있어야 한다고 했습니다. 비유하자면 주인이 없을 때 혼자 도는 로봇청소기가 아니라, 내가 방향을 잡고 페달을 밟는 전기자전거입니다." %} <span class="pg">(US report, pp. 38, 53)</span></p>
 <p>{% include t.html en="Two things need no permission: let an ordinary script count files and missing work, and let AI help you improve the rubric itself." ko="허락 없이 할 수 있는 일도 있습니다. 파일 수와 미제출은 일반 스크립트로 세고, 채점 기준표를 다듬는 데 AI의 도움을 받으세요." %}</p>
 <p>{% include t.html en="If your school does allow it:" ko="학교에서 허용한다면:" %}</p>
 <ol>

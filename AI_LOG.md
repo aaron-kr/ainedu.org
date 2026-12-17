@@ -142,3 +142,51 @@ late, `/` absent, `e` or `♦` excused) is what the tool reads.
 8. Found while writing GO-LIVE.md: the first commit has my personal email as its
    author. Making the repository public would publish it. Not yet changed: a
    history rewrite is my decision.
+
+## The US originals, and going live — 2026-12-17
+
+**Tool(s) used:** Claude Code (Opus 5.5), pdfplumber, Jekyll, gh CLI.
+
+**What I asked for:** I downloaded the US documents the site needed (some over 70
+pages). Read them, update the best practices with notes on the references, then
+delete the PDFs. Push, and make the site live. Also: would switching my git
+email to a private one hurt my GitHub contribution graph?
+
+**What I kept as-is:** The Korean guideline as the main reference; the US
+documents are marked "US" and explained as the direction of US policy, not a rule
+for teachers in Korea.
+
+**What I changed or rejected, and why:**
+- **The US rows on the Guidelines page now rest on the originals**, not news
+  reports: the Dear Colleague Letter, the proposed and final AI priorities
+  (FR 2025-13650, 2026-07087), Executive Order 14277, the NEA's comments, and the
+  2023 report and 2024 toolkit (recommendations, assessment, privacy and risk
+  sections). Each row links to an official copy. Two Federal Register documents
+  about career pathways were skimmed and left out: AI appears in them only in
+  passing.
+- **New points on the pages:** students should "learn with – rather than
+  exclusively from – AI" (student page); AI should be an electric bike, not a
+  robot vacuum, and can take the simpler parts of grading with humans in the loop
+  (home and teacher pages); the toolkit names cheating detection and face-recognition
+  attendance as high-risk uses (teacher page, attendance app); FERPA for US
+  teachers. When commenters asked for privacy rules in the final priority, the
+  Department left them to states and districts; the table says so.
+- **The PDFs are deleted** and were never committed; SITE-DESIGN.md lists what
+  was read and where it is used.
+- **Email:** a commit counts toward the graph if its author email is any verified
+  address on the account, and the no-reply address always is. Switching does not
+  affect the graph or the other repositories. Done for this repository only: its
+  history was rewritten to the no-reply address before going public.
+- **Live at aaron-kr.github.io/ainedu.org** (`baseurl: /ainedu.org`) until the
+  domain points here.
+
+**Something the AI got wrong that I had to catch:**
+1. The Federal Register pages are printed in three columns, and the first text
+   extraction interleaved them into nonsense. Re-extracted column by column
+   before quoting anything.
+2. It first ran the extractor in Python's isolated mode, which also hid the
+   installed PDF library. Rerun with `-P`, which still keeps the download folder
+   off the import path.
+3. Checking the links, federalregister.gov switched to a bot-check page after a
+   few requests, and ed.gov and regulations.gov refuse scripts. Those links are
+   built from the documents' own numbers; check them once in a browser.

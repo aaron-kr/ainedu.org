@@ -84,24 +84,26 @@ The three interview questions on slide 2 are on the students page as questions t
 |---|---|---|
 | 교육분야 인공지능 윤리원칙(2026) | Draft from 16 Dec 2026 | Replace the draft wording when the final version is out, before March 2027 |
 | 학교 생성형 AI 활용 가이드 | Announced, not yet published | Add it to the guidelines table |
-| US federal guidance | Taken from news reports, because ed.gov blocks automated reading | Download the documents below and check the wording |
+| US federal guidance | Originals read 2026-12-17 (see US sources) | Check for a new letter or priority each term |
 
 The university guideline was read in full, and page numbers on the teacher and student pages refer to its printed pages.
 
-## US documents to download yourself
+## US sources
 
-ed.gov refused automated reading (HTTP 403), so the US row on the Guidelines page rests on news reports. These are the documents to open and save. Titles and dates are as reported; where a document may have moved, search its exact title on ed.gov or federalregister.gov.
+Read on 2026-12-17 from PDFs downloaded by hand (ed.gov refuses automated reading), then deleted from the repo: the site links to the originals.
 
-| Document | Date | Where | Why |
-|---|---|---|---|
-| Dear Colleague Letter on using federal grant funds for AI in education | 22 Jul 2025 | ed.gov, linked from the press release on the Guidelines page | The five conditions we quote (educator-led, ethical, accessible, transparent, data-protecting) |
-| Proposed supplemental priority on advancing AI in education | Jul 2025 | Federal Register, published with the letter | What was proposed and the comments asked for |
-| Final priority on AI (Federal Register document 2026-07087) | effective 13 May 2026 | federalregister.gov, search "2026-07087" | The binding version for discretionary grants |
-| Executive Order 14277, "Advancing Artificial Intelligence Education for American Youth" | 23 Apr 2025 | federalregister.gov or whitehouse.gov | Background for both of the above |
-| *Artificial Intelligence and the Future of Teaching and Learning* (Office of Educational Technology) | May 2023 | ed.gov; the office closed in 2025, so it may only be in an archive | Older but still the most cited US report on AI in teaching |
-| *Empowering Education Leaders: A Toolkit for Safe, Ethical, and Equitable AI Integration* | Oct 2024 | as above | A policy toolkit for schools |
+| Document | Read | Used on |
+|---|---|---|
+| Dear Colleague Letter on AI, 22 Jul 2025 (2 pp.) | in full | Guidelines table; student page quote "learn with – rather than exclusively from – AI" |
+| Proposed AI priority, FR 2025-13650, 21 Jul 2025 | in full | Guidelines table |
+| Final AI priority, FR 2026-07087, 13 Apr 2026, in force 13 May 2026 | in full | Guidelines table: (a) AI literacy and CS, (b) appropriate and ethical use; privacy left to states and districts; definition of AI literacy |
+| Executive Order 14277, 23 Apr 2025 (FR 2025-07368) | in full | Guidelines table |
+| NEA comments on the proposed priority, 20 Aug 2025 | in full | Guidelines table ("US teachers' view") |
+| *AI and the Future of Teaching and Learning*, May 2023 (71 pp.) | recommendations, assessment chapter | home page and teacher page: electric bike, not robot vacuum (p. 53); grading simpler parts (p. 38) |
+| *Empowering Education Leaders* toolkit, Oct 2024 (79 pp.) | privacy, risk and professional learning modules | teacher page: cheating detection as high-risk (pp. 7, 48), FERPA (p. 12); attendance app: no biometric attendance (p. 7) |
+| Final priority on career pathways, FR 2026-07084, and its proposal (Sep 2025) | skimmed | not used: about workforce, AI only in passing |
 
-Once you have them, check the wording of the US row and the "How we read these" paragraph, which says we could not open the originals.
+Page numbers on the site are printed page numbers (PDF page minus 4 for the 2023 report, minus 5 for the toolkit).
 
 ## One point to raise with your universities
 

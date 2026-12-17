@@ -22,3 +22,7 @@ limits:
 3. The teacher exports one table per class, with a column for each session.
 
 The check-in page only opens from a live code, so you will see a waiting page if you visit it now.
+
+## Why a code, not a face
+
+No camera, no face matching. The US Department of Education's 2024 toolkit names biometric identification "to take attendance" among the higher-risk uses of AI in schools (p. 7). A code on the screen does the job without collecting anything about the student's body.

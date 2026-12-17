@@ -5,8 +5,10 @@ author: Aaron Snowberger
 og_image: /assets/img/og.jpg
 
 # Turn these on when the ainedu.org domain points at GitHub Pages (see SITE-DESIGN.md)
-# url: "https://ainedu.org"
-# baseurl: ""
+# Served at aaron-kr.github.io/ainedu.org until the ainedu.org domain points here.
+# Then: url: "https://ainedu.org" and baseurl: "" (see GO-LIVE.md, step 5).
+url: "https://aaron-kr.github.io"
+baseurl: "/ainedu.org"
 
 markdown: kramdown
 permalink: pretty
