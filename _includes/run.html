@@ -1,0 +1,6 @@
+<ol>
+  <li>{% include t.html en="Make a private folder for settings and results, for example <code>ainedu-private</code> in your user folder. Keep it out of any shared or synced folder." ko="설정과 결과를 둘 비공개 폴더를 만드세요(예: 사용자 폴더 안의 <code>ainedu-private</code>). 공유 폴더나 동기화 폴더는 피하세요." %}</li>
+  <li><a href="{{ '/downloads/config.example.json' | relative_url }}" download>{% include t.html en="Download the example settings" ko="예시 설정 내려받기" %}</a>{% include t.html en=", save them there as <code>config.json</code>, and fill in this tool's section." ko="한 뒤 그 폴더에 <code>config.json</code>으로 저장하고 이 도구의 항목을 채우세요." %}</li>
+  <li>{% include t.html en="Open the notebook in VS Code or Jupyter and run it from the top. Results go to <code>ainedu-private/out</code>." ko="VS Code나 Jupyter에서 노트북을 열고 위에서부터 실행하세요. 결과는 <code>ainedu-private/out</code>에 저장됩니다." %}</li>
+</ol>
+<p>{% include t.html en="Want to try it first?" ko="먼저 시험해 보고 싶다면" %} <a href="{{ '/tools/#try' | relative_url }}">{% include t.html en="Use the made-up class" ko="가상 학급을 사용하세요" %}</a>.</p>

@@ -1,0 +1,44 @@
+---
+title: Tools
+description: Free grading and classroom tools with examples, made by a teacher and tried on a made-up class.
+permalink: /tools/
+---
+<div class="wrap head">
+  <h1>{% include t.html en="Tools" ko="도구" %}</h1>
+  <p class="lead">{% include t.html en="Each one does a small, boring job: counting, sorting, finding what is missing. That leaves you more time for reading the work and talking to students." ko="세고, 정리하고, 빠진 것을 찾는 단순한 일을 대신합니다. 그만큼 학생의 글을 읽고 이야기할 시간이 늘어납니다." %}</p>
+</div>
+{% for g in site.data.groups %}
+<section class="sec tight" id="{{ g.id }}"><div class="wrap">
+  <h2>{% include t.html en=g.en ko=g.ko %}</h2>
+  <p>{% include t.html en=g.note_en ko=g.note_ko %}</p>
+  <div class="cards">
+  {% assign list = site.tools | where: "group", g.id | sort: "order" %}
+  {% for tool in list %}{% unless tool.status == 'held' %}{% include card.html tool=tool %}{% endunless %}{% endfor %}
+  </div>
+</div></section>
+{% endfor %}
+<section class="band" id="try"><div class="wrap sec">
+  <h2>{% include t.html en="Try them on a made-up class" ko="가상 학급으로 시험해 보기" %}</h2>
+  <div class="prose">
+  <p>{% include t.html en="Never test a new tool on real students. This script builds eight invented students, with missing work, a typo in a username and an endless loop, plus the settings for the tools that need them." ko="새 도구를 실제 학생 자료로 시험하지 마세요. 이 스크립트는 빠진 과제, 잘못 적은 아이디, 무한 반복이 들어 있는 가상 학생 8명과 필요한 설정을 만듭니다." %}</p>
+  <ol>
+    <li><a href="{{ '/downloads/make_demo_data.py' | relative_url }}" download>{% include t.html en="Download make_demo_data.py" ko="make_demo_data.py 내려받기" %}</a></li>
+    <li>{% include t.html en="Run it, then point the tools at the new folder:" ko="실행한 뒤 도구가 새 폴더를 보도록 지정하세요." %}
+<pre><code>python make_demo_data.py
+
+# Windows (PowerShell)
+$env:AINEDU_PRIVATE = "$PWD\ainedu-demo\private"
+
+# Mac or Linux
+export AINEDU_PRIVATE="$PWD/ainedu-demo/private"</code></pre></li>
+    <li>{% include t.html en="Start VS Code or Jupyter from the same window and run any notebook." ko="같은 창에서 VS Code나 Jupyter를 열고 노트북을 실행하세요." %}</li>
+  </ol>
+  <p>{% include t.html en="Most notebooks need only Python. The source file table, the attendance table and the privacy lab also need <code>pandas</code>." ko="대부분 파이썬만 있으면 됩니다. 소스 파일 표, 출석표, 비식별화 실습은 <code>pandas</code>도 필요합니다." %}</p>
+  </div>
+</div></section>
+<section class="sec" id="others"><div class="wrap">
+  <h2>{% include t.html en="Good tools by other people" ko="다른 사람들이 만든 도구" %}</h2>
+  <p>{% include t.html en="Free, open-source projects that fill gaps ours do not. We have not tested them all ourselves." ko="우리 도구가 다루지 못하는 부분을 채워 주는 무료 오픈소스입니다. 모두 직접 시험한 것은 아닙니다." %}</p>
+  <ul class="links">{% for o in site.data.others %}<li><a href="{{ o.url }}">{{ o.name }}</a><p>{% include t.html en=o.en ko=o.ko %}</p></li>{% endfor %}</ul>
+  <p class="more"><a href="{{ '/archive/' | relative_url }}">{% include t.html en="See everything in the archive, including tools we decided not to share" ko="공개하지 않기로 한 도구까지 모두 보기" %}</a></p>
+</div></section>

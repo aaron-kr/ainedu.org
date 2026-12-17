@@ -1,0 +1,6 @@
+- { name: Classroom 50, url: "https://github.com/foundation50/classroom50", en: "A free, open-source alternative to GitHub Classroom.", ko: "GitHub Classroom을 대신하는 무료 오픈소스 도구." }
+- { name: nbgrader, url: "https://nbgrader.readthedocs.io/", en: "Assign and grade Jupyter notebooks.", ko: "Jupyter 노트북 과제 배포와 채점." }
+- { name: Otter-Grader, url: "https://otter-grader.readthedocs.io/", en: "Autograding for Python and R.", ko: "Python과 R 과제 자동 채점." }
+- { name: JPlag, url: "https://github.com/jplag/JPlag", en: "Finds similar code across a set of programs. A match is a reason to look, not proof.", ko: "프로그램 사이의 유사한 코드를 찾습니다. 결과는 확인할 이유일 뿐 증거가 아닙니다." }
+- { name: Presidio, url: "https://github.com/data-privacy-stack/presidio", en: "Detects and masks personal data in text and images.", ko: "글과 이미지 속 개인정보를 찾아 가립니다." }
+- { name: OMRChecker, url: "https://github.com/Udayraj123/OMRChecker", en: "Reads bubble answer sheets from a scanner or phone.", ko: "스캐너나 휴대전화로 OMR 답안지를 읽습니다." }

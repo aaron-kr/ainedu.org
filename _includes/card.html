@@ -1,0 +1,9 @@
+{%- assign t = include.tool -%}
+<a class="card" href="{{ t.url | relative_url }}">
+  <img src="{{ '/assets/img/shots/' | append: t.shot | append: '.webp' | relative_url }}" width="1200" height="750" loading="lazy" alt="">
+  <span class="card-body">
+    <span class="card-title">{% include t.html en=t.title ko=t.title_ko %}</span>
+    <span class="card-text">{% include t.html en=t.summary ko=t.summary_ko %}</span>
+    {% include status.html status=t.status %}
+  </span>
+</a>

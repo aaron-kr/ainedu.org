@@ -1,0 +1,59 @@
+---
+description: Free tools and plain guidance for teachers and students who want AI to support learning, not replace it.
+---
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1>{% include t.html en="Don’t bring a forklift to the gym" ko="헬스장에 지게차를 가져오지 마세요" %}</h1>
+    <p>{% include t.html en="Let AI do your homework and the weights go up, but you build no muscle. Here are free tools and plain guidance for using AI without skipping the workout." ko="AI에게 숙제를 맡기면 역기는 올라가지만 근육은 생기지 않습니다. 운동을 건너뛰지 않고 AI를 쓰기 위한 무료 도구와 안내를 모았습니다." %}</p>
+    <div class="actions">
+      <a class="btn" href="{{ '/tools/' | relative_url }}">{% include t.html en="Browse the tools" ko="도구 보기" %}</a>
+      <a class="btn ghost" href="{{ '/best-practices/' | relative_url }}">{% include t.html en="Read the guidelines" ko="지침 보기" %}</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/img/forklift.webp' | relative_url }}" srcset="{{ '/assets/img/forklift-800.webp' | relative_url }} 800w, {{ '/assets/img/forklift.webp' | relative_url }} 1408w" sizes="(max-width:800px) 92vw, 620px" width="1408" height="768" alt="A forklift lifts a heavy barbell in a gym while a man stands beside it with an A+ on his clipboard">
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>{% include t.html en="The weights go up. Do you get stronger?" ko="역기는 올라갑니다. 그런데 나는 강해졌을까요?" %}</h2>
+  <p>{% include t.html en="Nearly a thousand high school students practised maths with or without AI. Then everyone took an exam without it." ko="고등학생 약 천 명이 AI를 쓰거나 쓰지 않고 수학을 연습한 뒤, 모두 AI 없이 시험을 보았습니다." %}</p>
+  <div class="facts">
+    <div class="fact"><b>+48%</b><p>{% include t.html en="Practice scores of students using an ordinary AI chatbot, compared with classmates who had no AI." ko="일반 AI 챗봇을 쓴 학생의 연습 점수. AI를 쓰지 않은 학생과 비교한 값입니다." %}</p></div>
+    <div class="fact"><b>−17%</b><p>{% include t.html en="Exam scores of the same students, once the AI was taken away." ko="AI를 쓸 수 없게 된 뒤, 같은 학생들의 시험 점수." %}</p></div>
+    <div class="fact"><b>≈ 0</b><p>{% include t.html en="Exam difference for a third group, whose AI tutor was set up to protect learning. The harm mostly disappeared." ko="학습을 돕도록 설계된 AI 튜터를 쓴 집단의 시험 점수 차이. 피해가 거의 사라졌습니다." %}</p></div>
+  </div>
+  <p class="src">{% include t.html en="One school in Turkey, maths only." ko="튀르키예의 한 학교, 수학 과목 연구입니다." %} <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></p>
+  <p class="narrow">{% include t.html en="It happens to professionals too. In a study of 758 consultants, those using AI on a problem it handles badly were 19 percentage points less likely to get it right." ko="전문가도 마찬가지입니다. 컨설턴트 758명을 대상으로 한 연구에서, AI가 잘 못하는 문제에 AI를 쓴 사람은 정답률이 19%포인트 낮았습니다." %} <a class="src" href="https://papers.ssrn.com/abstract=4573321">Dell’Acqua et al., 2023</a></p>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <h2>{% include t.html en="Where do you want to start?" ko="어디서 시작할까요?" %}</h2>
+  <div class="split">
+    <a class="door" href="{{ '/best-practices/teachers/' | relative_url }}"><h3>{% include t.html en="I teach" ko="가르칩니다" %}</h3><p>{% include t.html en="Choose an AI rule for your course, copy a syllabus statement, and design work that a chatbot cannot finish alone." ko="수업의 AI 기준을 정하고, 강의계획서 문구를 복사하고, 챗봇 혼자 끝낼 수 없는 과제를 만드세요." %}</p></a>
+    <a class="door" href="{{ '/best-practices/students/' | relative_url }}"><h3>{% include t.html en="I study" ko="배웁니다" %}</h3><p>{% include t.html en="Know what is allowed, say how you used AI, and check that you could still explain the work in an interview." ko="허용 범위를 확인하고, AI 활용을 밝히고, 면접에서도 설명할 수 있는지 점검하세요." %}</p></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>{% include t.html en="Tools that do the counting" ko="세는 일은 도구에게" %}</h2>
+  <p>{% include t.html en="Made for real classes and free to use. The download tools run on your own computer, so student work stays there." ko="실제 수업을 위해 만들었고 무료입니다. 내려받는 도구는 내 컴퓨터에서 실행되어 학생 자료가 밖으로 나가지 않습니다." %}</p>
+  <div class="cards">{% assign f = site.tools | where: "featured", true | sort: "order" %}{% for tool in f limit:3 %}{% include card.html tool=tool %}{% endfor %}</div>
+  <p class="more"><a href="{{ '/tools/' | relative_url }}">{% include t.html en="See all tools" ko="모든 도구 보기" %}</a></p>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <h2>{% include t.html en="How we use AI here" ko="우리가 AI를 쓰는 방법" %}</h2>
+  <ul class="rules">
+    <li><h3>{% include t.html en="Count with code, judge with people" ko="세는 일은 코드가, 판단은 사람이" %}</h3><p>{% include t.html en="A script can tell you a file is missing. Whether the work is good is your call." ko="파일이 없다는 것은 스크립트가 알려 줍니다. 잘했는지는 교수자가 판단합니다." %}</p></li>
+    <li><h3>{% include t.html en="Keep student data private" ko="학생 정보 지키기" %}</h3><p>{% include t.html en="Names and submissions do not belong in a chatbot. Every example here uses invented students." ko="이름과 제출물은 챗봇에 넣지 않습니다. 이 사이트의 예시는 모두 가상 학생입니다." %}</p></li>
+    <li><h3>{% include t.html en="Say what a tool gets wrong" ko="도구의 한계 밝히기" %}</h3><p>{% include t.html en="Tool pages list the limits as well as the uses." ko="도구 페이지에는 쓰임새와 함께 한계도 적었습니다." %}</p></li>
+    <li><h3>{% include t.html en="Show the mistakes" ko="실수도 보여 주기" %}</h3><p>{% include t.html en="Our AI grader once gave marks for code it had never seen." ko="우리의 AI 채점기는 본 적도 없는 코드에 점수를 준 적이 있습니다." %} <a href="{{ '/tools/db-final-grader/' | relative_url }}">{% include t.html en="Read what happened" ko="무슨 일이 있었는지 보기" %}</a></p></li>
+  </ul>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>{% include t.html en="Also from Aaron" ko="Aaron의 다른 사이트" %}</h2>
+  <ul class="links">
+    <li><a href="https://courses.aaron.kr/">courses.aaron.kr</a><p>{% include t.html en="Course pages, schedules and materials for current students." ko="수강생을 위한 강의 페이지, 일정, 자료." %}</p></li>
+    <li><a href="https://pailab.io/">pailab.io</a><p>{% include t.html en="The PAI Lab: papers, conferences and hardware guides." ko="PAI Lab: 논문, 학술대회, 하드웨어 안내." %}</p></li>
+  </ul>
+</div></section>

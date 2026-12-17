@@ -1,0 +1,6 @@
+{%- case include.status -%}
+{%- when 'ready' -%}<span class="status is-ready">{% include t.html en="Download" ko="내려받기" %}</span>
+{%- when 'setup' -%}<span class="status is-setup">{% include t.html en="Download, needs a Google setup" ko="내려받기 (Google 설정 필요)" %}</span>
+{%- when 'live' -%}<span class="status is-live">{% include t.html en="Runs in the browser" ko="브라우저에서 실행" %}</span>
+{%- when 'held' -%}<span class="status is-held">{% include t.html en="Not shared" ko="비공개" %}</span>
+{%- endcase -%}

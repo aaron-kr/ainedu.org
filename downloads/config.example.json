@@ -1,0 +1,83 @@
+{
+  "classroom_grader": {
+    "teacher_github": "your-username",
+    "clone_logs_glob": "C:/path/to/logs/**/log-*.txt",
+    "classes": {
+      "CPP": {
+        "root": "C:/path/to/CPP",
+        "students": [
+          "kim-minsu",
+          "student2"
+        ]
+      }
+    }
+  },
+  "repo_file_counter": {
+    "teacher_github": "your-username",
+    "root": "C:/path/to/CPP"
+  },
+  "repo_file_scanner": {
+    "teacher_github": "your-username",
+    "collections_root": "C:/path/to/DB",
+    "repos_root": "C:/path/to/DB/db-exercises-submissions",
+    "slugs": [
+      "db-exercises"
+    ],
+    "master_files": [
+      "ch01*",
+      "ch02*",
+      "README.md"
+    ],
+    "students": []
+  },
+  "directory_tree": {
+    "root": "C:/path/to/submissions"
+  },
+  "readme_url_counter": {
+    "teacher_github": "your-username",
+    "root": "C:/path/to/submissions",
+    "slug": "assignment-slug"
+  },
+  "python_run_checker": {
+    "root": "C:/path/to/submissions"
+  },
+  "source_files_per_assignment": {
+    "root": "C:/path/to/C",
+    "extension": ".c"
+  },
+  "php_grader": {
+    "teacher_github": "your-username",
+    "roster_tsv": "php_roster.tsv",
+    "mode": "final",
+    "midterm_folder": "C:/path/to/7-php-midterm-submissions",
+    "final_folder": "C:/path/to/15-php-final-submissions"
+  },
+  "google_classroom": {
+    "classes": [
+      {
+        "id": "COURSE_ID_FROM_URL",
+        "label": "DC",
+        "expected_types": [],
+        "weekly": false,
+        "notes": "one DOCX per student"
+      }
+    ],
+    "rerun": {}
+  },
+  "attendance": {
+    "csv": "attendance_export.csv",
+    "late_minutes": 15,
+    "classes": [
+      {
+        "slug": "DC",
+        "name": "DC Circuits",
+        "csv_class": "DC Circuits",
+        "start_hour": 9,
+        "students": [
+          "20990001",
+          "20990002"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+title: ainedu.org
+tagline: AI that supports learning
+description: Free tools and plain guidance for teachers and students who want AI to support learning, not replace it.
+author: Aaron Snowberger
+og_image: /assets/img/og.jpg
+
+# Turn these on when the ainedu.org domain points at GitHub Pages (see SITE-DESIGN.md)
+# url: "https://ainedu.org"
+# baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+plugins:
+  - jekyll-sitemap
+
+collections:
+  tools:
+    output: true
+    permalink: /tools/:name/
+defaults:
+  - scope: { path: "", type: tools }
+    values: { layout: tool }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude: [README.md, SITE-DESIGN.md, scripts, Gemfile, Gemfile.lock]

@@ -1,0 +1,19 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+.DS_Store
+Thumbs.db
+__pycache__/
+ainedu-demo/
+
+# Student data and secrets never belong here
+config.json
+credentials*.json
+token*.json
+.env
+*.csv
+*.xlsx
+*.docx
+*.pptx

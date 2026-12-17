@@ -1,0 +1,3 @@
+- { id: repos, en: Code submissions, ko: 코드 제출물, note_en: "For classes that hand in work through GitHub.", note_ko: "GitHub으로 과제를 받는 수업용입니다." }
+- { id: class, en: Attendance and class, ko: 출석과 수업 운영, note_en: "For check-in, talks and paper tests.", note_ko: "출석, 발표, 지필 시험용입니다." }
+- { id: privacy, en: Privacy, ko: 개인정보, note_en: "To practise before any student text goes near an AI service.", note_ko: "학생 글을 AI 서비스에 넣기 전에 연습하세요." }

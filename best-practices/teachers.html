@@ -1,0 +1,88 @@
+---
+title: AI guide for teachers
+description: Set an AI rule for your course, copy a syllabus statement, design better assignments, and handle suspected misuse fairly.
+permalink: /best-practices/teachers/
+---
+{%- capture src -%}https://www.kcue.or.kr/notice/sub06.php?pagenumber=1&amp;at=view&amp;idx=658867{%- endcapture -%}
+<div class="wrap head">
+  <h1>{% include t.html en="For teachers" ko="교수자를 위한 안내" %}</h1>
+  <p class="lead">{% include t.html en="Decide what AI is for in your course, tell students why, and ask for work you can talk about together." ko="내 수업에서 AI를 어디까지 쓸지 정하고, 이유를 설명하고, 함께 이야기할 수 있는 과제를 내세요." %}</p>
+</div>
+<div class="wrap prose page">
+<p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026). Advice without a page number is ours." ko="(2026년 8월). 쪽수가 없는 조언은 저희 의견입니다." %}</p>
+
+<h2>{% include t.html en="1. Choose one of three rules" ko="1. 세 가지 기준 중 하나를 고르세요" %}</h2>
+<p>{% include t.html en="Put it in the syllabus and give the reason. An assignment can have its own rule." ko="강의계획서에 적고 이유를 설명하세요. 과제마다 기준을 따로 정할 수도 있습니다." %} <span class="pg">(pp. 6–8)</span></p>
+
+<div class="copy"><h3>{% include t.html en="Not allowed" ko="사용 금지" %}</h3>
+<p>{% include t.html en="Fits basic skills that AI would do for the student." ko="AI가 기초 역량을 대신해 버릴 수 있는 과목에 맞습니다." %}</p>
+<div id="c1" class="stmt">{% include t.html en="AI tools are not allowed in this course, including for assignments and exams. You are building basic skills here, and they only grow if you do the work yourself. If you are not sure whether a tool counts as AI, ask me before you use it." ko="이 수업에서는 과제와 시험을 포함해 AI 도구를 사용할 수 없습니다. 기초 역량을 기르는 과목이므로 직접 해 보아야 실력이 늡니다. AI 도구인지 확실하지 않으면 사용하기 전에 물어보세요." %}</div>
+<button type="button" data-copy="c1"><span class="no">{% include t.html en="Copy this statement" ko="문구 복사" %}</span><span class="ok">{% include t.html en="Copied" ko="복사됨" %}</span></button></div>
+
+<div class="copy"><h3>{% include t.html en="Limited" ko="제한적 사용" %}</h3>
+<p>{% include t.html en="Fits most courses. Name the tasks, not only the tools." ko="대부분의 수업에 맞습니다. 도구뿐 아니라 허용하는 작업을 적으세요." %}</p>
+<div id="c2" class="stmt">{% include t.html en="You may use AI to explain ideas, suggest improvements and find errors. You may not use it to write your answers or your code for you. Each time you use it, write which tool you used, for what, and what you changed. You must be able to explain everything you hand in." ko="개념 설명, 개선 제안, 오류 찾기에는 AI를 사용할 수 있습니다. 답안이나 코드를 대신 작성하게 해서는 안 됩니다. 사용할 때마다 어떤 도구를 어떤 목적으로 썼고 무엇을 고쳤는지 적으세요. 제출한 내용은 모두 스스로 설명할 수 있어야 합니다." %}</div>
+<button type="button" data-copy="c2"><span class="no">{% include t.html en="Copy this statement" ko="문구 복사" %}</span><span class="ok">{% include t.html en="Copied" ko="복사됨" %}</span></button></div>
+
+<div class="copy"><h3>{% include t.html en="Allowed" ko="사용 허용" %}</h3>
+<p>{% include t.html en="Fits projects where judgement matters more than the first draft." ko="초안보다 판단이 중요한 프로젝트에 맞습니다." %}</p>
+<div id="c3" class="stmt">{% include t.html en="You may use any AI tool in this course. Handing in AI output without checking and changing it may count as misconduct. Say where you used AI and cite it. Your grade depends on your decisions, your checking and your explanation." ko="이 수업에서는 AI 도구를 자유롭게 사용할 수 있습니다. 다만 AI 생성물을 검토하거나 고치지 않고 그대로 제출하면 부정행위가 될 수 있습니다. AI를 사용한 부분을 밝히고 출처를 적으세요. 성적은 여러분의 판단, 검증, 설명을 기준으로 정합니다." %}</div>
+<button type="button" data-copy="c3"><span class="no">{% include t.html en="Copy this statement" ko="문구 복사" %}</span><span class="ok">{% include t.html en="Copied" ko="복사됨" %}</span></button></div>
+
+<p>{% include t.html en="In the first class, explain the rule aloud, discuss it, and share what you agreed with everyone." ko="첫 수업에서 기준을 말로 설명하고, 함께 논의하고, 합의한 내용을 모두에게 공유하세요." %} <span class="pg">(p. 10)</span></p>
+
+<h2>{% include t.html en="2. Change the assignment" ko="2. 과제를 바꾸세요" %}</h2>
+<div class="tbl"><table><thead><tr><th>{% include t.html en="Avoid" ko="피할 과제" %}</th><th>{% include t.html en="Try" ko="해 볼 과제" %}</th></tr></thead><tbody>
+<tr><td>{% include t.html en="List definitions or theories" ko="정의나 이론 나열" %}</td><td>{% include t.html en="Solve a real problem and defend the choice" ko="실제 문제를 풀고 선택의 이유 설명하기" %}</td></tr>
+<tr><td>{% include t.html en="Translate or summarise a text" ko="번역이나 요약" %}</td><td>{% include t.html en="Analyse a local case or your own data" ko="지역 사례나 직접 모은 자료 분석하기" %}</td></tr>
+<tr><td>{% include t.html en="Simple exercises that show no thinking" ko="사고 과정이 보이지 않는 단순 문제 풀이" %}</td><td>{% include t.html en="Hand in steps along the way, with the reasons for each change" ko="단계별로 제출하고 고친 이유 적기" %}</td></tr>
+<tr><td>{% include t.html en="One large report at the end" ko="학기 말 보고서 하나" %}</td><td>{% include t.html en="A short talk, followed by questions" ko="짧은 발표와 질의응답" %}</td></tr>
+</tbody></table></div>
+<p>{% include t.html en="Based on the examples on page 23. The last row is our suggestion." ko="23쪽의 예시를 바탕으로 했으며 마지막 줄은 저희 제안입니다." %}</p>
+<p>{% include t.html en="If AI is allowed, you can ask students to state the tool, the stage where they used it, their prompts, and how they reworked the answer." ko="AI를 허용했다면 사용한 도구, 사용 단계, 프롬프트, 결과를 어떻게 고쳤는지 밝히도록 요구할 수 있습니다." %} <span class="pg">(p. 11)</span></p>
+
+<h2>{% include t.html en="3. Check understanding in person" ko="3. 이해했는지 직접 확인하세요" %}</h2>
+<ul>
+<li>{% include t.html en="Offline exams are recommended. If an exam must be online, give it less weight and spread the marks across quizzes, interviews and assignments." ko="오프라인 시험을 권장합니다. 온라인으로 본다면 비중을 줄이고 퀴즈, 인터뷰, 과제로 배점을 나누세요." %} <span class="pg">(pp. 23–24)</span></li>
+<li>{% include t.html en="When needed, add a short oral check of the submitted work." ko="필요하면 제출물에 대해 짧은 구두 확인을 하세요." %} <span class="pg">(p. 25)</span></li>
+<li>{% include t.html en="Put your exam questions to the test before you use them: think about how an AI would answer, and rewrite the ones it would ace. Do not paste unpublished questions into a public tool." ko="출제 전에 AI가 어떻게 답할지 생각해 보고, 쉽게 풀 문항은 고치세요. 공개하지 않은 문제를 외부 도구에 붙여 넣지는 마세요." %} <span class="pg">(pp. 13, 24)</span></li>
+</ul>
+
+<h2>{% include t.html en="4. If you suspect misuse" ko="4. 오용이 의심될 때" %}</h2>
+<ul>
+<li><strong>{% include t.html en="An AI detector is not proof." ko="AI 탐지 결과는 증거가 아닙니다." %}</strong> {% include t.html en="Use the result as a reference only. It should not decide a misconduct case." ko="참고자료로만 쓰고, 징계의 결정적 증거로 삼지 않습니다." %} <span class="pg">(p. 27)</span></li>
+<li>{% include t.html en="A change of style or a source you cannot find is a reason to ask, not a verdict." ko="문체 변화나 찾을 수 없는 참고문헌은 물어볼 이유일 뿐 결론이 아닙니다." %} <span class="pg">(p. 26)</span></li>
+<li>{% include t.html en="Meet the student and give them a real chance to explain before you decide." ko="판단하기 전에 학생을 만나 충분히 설명할 기회를 주세요." %} <span class="pg">(p. 9)</span></li>
+</ul>
+
+<h2>{% include t.html en="5. Protect student data" ko="5. 학생 정보를 지키세요" %}</h2>
+<div class="note"><p><strong>{% include t.html en="Do not enter these into an AI tool:" ko="AI 도구에 입력하지 마세요:" %}</strong></p>
+<p>{% include t.html en="names, contact details and student numbers; student records; submitted assignments; exam questions; unpublished teaching material." ko="이름, 연락처, 학번, 학생 기록, 학생이 제출한 과제, 시험 문제, 비공개 수업 자료." %} <span class="pg">(pp. 12–13)</span></p></div>
+
+<h2 id="grading">{% include t.html en="6. AI in grading" ko="6. 채점과 AI" %}</h2>
+<p>{% include t.html en="Read plainly, the line above rules out pasting student work into an AI service, even with the name removed. The guideline does not describe an exception, so <strong>ask your university before you use AI to grade</strong>." ko="위 내용을 그대로 읽으면, 이름을 지우더라도 학생 과제를 AI 서비스에 붙여 넣을 수 없습니다. 가이드라인에는 예외가 나와 있지 않으므로 <strong>채점에 AI를 쓰기 전에 대학에 문의하세요</strong>." %}</p>
+<p>{% include t.html en="Two things need no permission: let an ordinary script count files and missing work, and let AI help you improve the rubric itself." ko="허락 없이 할 수 있는 일도 있습니다. 파일 수와 미제출은 일반 스크립트로 세고, 채점 기준표를 다듬는 데 AI의 도움을 받으세요." %}</p>
+<p>{% include t.html en="If your school does allow it:" ko="학교에서 허용한다면:" %}</p>
+<ol>
+<li>{% include t.html en="Remove names everywhere: file names, cover pages, comments and document properties." ko="이름을 모두 지웁니다. 파일 이름, 표지, 주석, 문서 속성도 확인하세요." %}</li>
+<li>{% include t.html en="Grade 10 to 15 pieces yourself first, then compare with the AI’s scores." ko="먼저 10~15개를 직접 채점한 뒤 AI의 점수와 비교하세요." %}</li>
+<li>{% include t.html en="Ask for evidence with every score, and allow the answer “unsure”." ko="점수마다 근거를 요구하고 ‘판단하기 어려움’도 허용하세요." %}</li>
+<li>{% include t.html en="Send complete work. Ours was cut short once, and the AI gave marks for parts it never saw." ko="전체 내용을 보내세요. 저희는 일부가 잘린 채 보낸 적이 있는데, AI는 보지 못한 부분에도 점수를 주었습니다." %}</li>
+<li>{% include t.html en="Read every failing score, every score near a boundary, and a random sample of the rest." ko="낙제 점수, 경계에 있는 점수, 나머지 중 일부를 직접 읽으세요." %}</li>
+<li>{% include t.html en="Tell students that AI was used and how to ask for a person to look again." ko="AI를 썼다는 사실과 재검토를 요청하는 방법을 학생에게 알리세요." %}</li>
+</ol>
+
+<h2>{% include t.html en="Before the semester starts" ko="개강 전 점검" %}</h2>
+<p>{% include t.html en="Shortened from the checklists on pages 28 and 29." ko="28~29쪽의 체크리스트를 줄인 것입니다." %}</p>
+<ul class="check">
+<li><label><input type="checkbox"><span>{% include t.html en="My AI rule is in the syllabus, with the reason" ko="AI 활용 기준과 이유를 강의계획서에 적었다" %}</span></label></li>
+<li><label><input type="checkbox"><span>{% include t.html en="Students know how to say they used AI" ko="AI 활용을 어떻게 밝히는지 안내했다" %}</span></label></li>
+<li><label><input type="checkbox"><span>{% include t.html en="Every student can use the tools I allow, at no unfair cost" ko="허용한 도구를 모든 학생이 공평하게 쓸 수 있다" %}</span></label></li>
+<li><label><input type="checkbox"><span>{% include t.html en="My marking criteria say how AI use affects the grade" ko="AI 활용이 성적에 어떻게 반영되는지 평가 기준에 적었다" %}</span></label></li>
+<li><label><input type="checkbox"><span>{% include t.html en="I warned students about private information and about relying on AI too much" ko="개인정보와 지나친 의존에 대해 주의를 주었다" %}</span></label></li>
+<li><label><input type="checkbox"><span>{% include t.html en="I know what I will do if I suspect misuse" ko="오용이 의심될 때 밟을 절차를 정했다" %}</span></label></li>
+</ul>
+
+<h2>{% include t.html en="Teaching in a school?" ko="초·중·고 교사라면" %}</h2>
+<p>{% include t.html en="The Ministry of Education’s plan for performance assessment covers five areas: how far AI may be used, noting its use, teaching students beforehand, assessment design, and personal data. It asks teachers to watch students work during class time." ko="교육부의 수행평가 관리 방안은 활용 범위 설정, 활용 과정 표기, 사전교육, 평가 설계, 개인정보보호의 다섯 영역을 다룹니다. 수업 시간에 학생의 수행 과정을 직접 관찰하도록 합니다." %} <a href="https://www.hangyo.com/news/article.html?no=106173">{% include t.html en="News report, in Korean" ko="관련 기사" %}</a></p>
+</div>
