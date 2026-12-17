@@ -7,6 +7,6 @@ permalink: /archive/
   <h1>{% include t.html en="Tools archive" ko="도구 모음" %}</h1>
   <p class="lead">{% include t.html en="Everything made for real classes since autumn 2025. Some tools are not shared, and their pages say why. Those mistakes may be the most useful part." ko="2025년 가을부터 실제 수업을 위해 만든 도구입니다. 공개하지 않은 도구는 그 이유를 적었습니다. 그 실수가 가장 도움이 될지도 모릅니다." %}</p>
 </div>
-<section class="sec tight"><div class="wrap"><div class="cards">
+<section class="sec tight"><div class="wrap">{% include filters.html scope="#archive" status=true %}<div class="cards" id="archive">
 {% assign all = site.tools | sort: "order" %}{% for tool in all %}{% include card.html tool=tool %}{% endfor %}
 </div></div></section>

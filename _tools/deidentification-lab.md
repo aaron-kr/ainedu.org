@@ -3,8 +3,9 @@ title: "De-identification lab"
 title_ko: "비식별화 실습"
 summary: "A hands-on lesson in Korean: remove personal details from medical notes, then see what still leaks."
 summary_ko: "의료 메모에서 개인정보를 지우고, 무엇이 여전히 새어 나오는지 직접 확인하는 실습입니다."
-order: 15
+order: 19
 group: privacy
+when: [anytime]
 status: ready
 shot: deidentification-lab
 shot_alt: "Made-up medical notes with details replaced by labels, and a table showing that names still leak in 8 of 12 cases"

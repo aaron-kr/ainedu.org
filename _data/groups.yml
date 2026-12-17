@@ -1,3 +1,8 @@
-- { id: repos, en: Code submissions, ko: 코드 제출물, note_en: "For classes that hand in work through GitHub.", note_ko: "GitHub으로 과제를 받는 수업용입니다." }
-- { id: class, en: Attendance and class, ko: 출석과 수업 운영, note_en: "For check-in, talks and paper tests.", note_ko: "출석, 발표, 지필 시험용입니다." }
-- { id: privacy, en: Privacy, ko: 개인정보, note_en: "To practise before any student text goes near an AI service.", note_ko: "학생 글을 AI 서비스에 넣기 전에 연습하세요." }
+# Categories, in the order a term uses them. Each tool's `group` is one of these ids.
+- { id: attendance, en: Attendance, ko: 출석, when_en: "From week 1, every class", when_ko: "1주차부터 매 수업", note_en: "Step one of grading: get attendance right before anything else.", note_ko: "채점의 첫 단계입니다. 다른 것보다 출석부터 바로잡으세요." }
+- { id: classroom, en: Google Classroom, ko: 구글 클래스룸, when_en: "Weekly", when_ko: "매주", note_en: "For classes that hand in files through Google Classroom.", note_ko: "구글 클래스룸으로 파일을 받는 수업용입니다." }
+- { id: repos, en: GitHub repos, ko: GitHub 저장소, when_en: "Weekly, for code homework", when_ko: "매주, 코드 과제", note_en: "For classes that hand in work through GitHub.", note_ko: "GitHub으로 과제를 받는 수업용입니다." }
+- { id: homework, en: Homework grading, ko: 과제 채점, when_en: "After each deadline", when_ko: "마감 후마다", note_en: "Run, sort and check submitted programs.", note_ko: "제출한 프로그램을 실행하고, 정렬하고, 확인합니다." }
+- { id: exams, en: Tests and exams, ko: 시험, when_en: "Midterm and final", when_ko: "중간·기말고사", note_en: "Paper tests, answer sheets and written answers.", note_ko: "지필 시험, 답안지, 서술형 답안." }
+- { id: feedback, en: Feedback, ko: 피드백, when_en: "Talks and team projects, end of term", when_ko: "발표와 팀 프로젝트, 학기 말", note_en: "Reports for students, from their peers and their own history.", note_ko: "동료 평가와 작업 기록으로 학생에게 돌려줄 보고서를 만듭니다." }
+- { id: privacy, en: Privacy, ko: 개인정보, when_en: "Any time, before AI touches student data", when_ko: "언제든, 학생 자료를 AI에 넣기 전", note_en: "Practise before any student text goes near an AI service.", note_ko: "학생 글을 AI 서비스에 넣기 전에 연습하세요." }

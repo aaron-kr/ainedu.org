@@ -3,8 +3,9 @@ title: "Entry project checker"
 title_ko: "엔트리 작품 확인"
 summary: "Checked students' public Entry pages for each week's block-coding project."
 summary_ko: "학생의 엔트리 공개 페이지에서 주차별 블록 코딩 작품을 확인했습니다."
-order: 16
-group: class
+order: 13
+group: homework
+when: [weekly]
 status: held
 shot: entry-grader
 shot_alt: "Illustration of made-up students with marks for three chapters"

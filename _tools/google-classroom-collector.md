@@ -3,8 +3,9 @@ title: "Google Classroom collector"
 title_ko: "구글 클래스룸 수집기"
 summary: "List every assignment and submission in your Google Classroom courses, with a preview of each file."
 summary_ko: "구글 클래스룸의 모든 과제와 제출물을 모으고 파일 미리보기를 저장합니다."
-order: 10
-group: class
+order: 4
+group: classroom
+when: [weekly]
 status: setup
 shot: google-classroom-collector
 shot_alt: "Illustration of a table of made-up students with submission marks for three weeks"

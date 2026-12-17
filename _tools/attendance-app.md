@@ -3,8 +3,9 @@ title: "QR attendance app"
 title_ko: "QR 출석 앱"
 summary: "Students scan a code on the classroom screen to check in, and the teacher exports a table."
 summary_ko: "학생이 강의실 화면의 QR 코드를 찍어 출석하고, 교수자는 표로 내려받습니다."
-order: 11
-group: class
+order: 1
+group: attendance
+when: [every-class]
 status: live
 shot: attendance-app
 shot_alt: "Attendance page showing that no session is open"

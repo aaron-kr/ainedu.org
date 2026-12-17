@@ -3,8 +3,9 @@ title: "Repo file counter"
 title_ko: "저장소 파일 수 세기"
 summary: "Compare the number of files in each student repo with the teacher repo, and flag odd cases."
 summary_ko: "학생 저장소와 교수자 저장소의 파일 수를 비교하고 이상한 경우를 표시합니다."
-order: 3
+order: 6
 group: repos
+when: [weekly]
 status: ready
 shot: repo-file-counter
 shot_alt: "Table of made-up students with a mark for each of four assignments"

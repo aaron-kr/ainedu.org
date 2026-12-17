@@ -1,0 +1,144 @@
+# AI_LOG
+
+A running record of every AI-assisted change to ainedu.org. Newest entry last.
+Each entry says what was asked, what was kept, what was changed or rejected and
+why, and what the AI got wrong that had to be caught. The private working copy
+of the tools (`ainedu-tools`) keeps its own log.
+
+---
+
+## First version of the site — 2026-12-17
+
+**Tool(s) used:** Claude Code (Opus 5.5) in VS Code. Jekyll 3.10 through the
+`github-pages` gem, Ruby 3.4, Python 3.14, Pillow, headless Chrome.
+
+**What I asked for:** A GitHub Pages site for ainedu.org (a push rebuilds it, no
+accounts) in the style of a Gemini design and slide deck I made: orange accents,
+sans-serif type, the forklift picture in the hero, a little in common with my
+other sites. Pages: a home page that explains and promotes; the tools we made
+(and good ones by others) with usage, examples and screenshots, one page per
+tool if possible; an archive with a picture and a short explanation of each; best
+practices from the Korean and US guidelines for teachers and students; links to
+courses.aaron.kr and pailab.io. Build it in the tools repo if that is safe,
+otherwise in a new repo, and write other suggestions in SITE-DESIGN.md.
+
+**What I kept as-is:** The look of the Gemini design (orange on near-black and
+off-white, sans-serif headings), the forklift picture and the deck's message
+("don't bring a forklift to the gym"), GitHub Pages with no accounts, and the
+English/Korean switch and dark mode used on my other sites.
+
+**What I changed or rejected, and why:**
+- **A separate repository.** The tools repo holds answer keys and real course
+  details, so the site lives in `ainedu.org` and a script
+  (`ainedu-tools/scripts/export_public.py`) copies only shareable tools across. It
+  stops if a file still contains a private name, path or course code.
+- **Screenshots from real runs, not mock-ups.** A script makes a made-up class
+  (`downloads/make_demo_data.py`: `demo-aspen` … `demo-oak`, ID block `2099…`),
+  the notebooks are run on it, and the pictures are drawn from their actual
+  output. Four tools that cannot run that way show labelled illustrations; three
+  web apps show their live pages.
+- **Two figures in the slide deck were wrong and were corrected on the site.**
+  The maths study (Bastani et al., PNAS 2025): an ordinary chatbot raised
+  practice scores by 48% and lowered exam scores by 17%; a tutor-style AI raised
+  practice by 127% with about the same exam result. The consulting study
+  (Dell'Acqua et al.): 19 *percentage points* less likely to be right outside the
+  AI's frontier, not 19%. The deck itself is not published.
+- **The AI graders are listed but not shared.** The 2026 Korean university
+  guideline (p. 13) says not to enter student submissions or exam questions into
+  AI tools. Their pages say why, and one of them records that it gave marks for
+  work that had been cut off and never sent.
+- **The US Department of Education site refused automated reading.** The US
+  rows on the Guidelines page are based on news reports, and the page says so.
+
+**Something the AI got wrong that I had to catch:**
+1. Running the repo scanner on the made-up class showed every student marked as
+   behind. Two patterns for the same file (`*ch1*`, `*chp1*`) counted as two
+   expected files. The expected files are now a setting, and the tool page lists
+   this as a limit.
+2. A notebook hung on `plt.show()` with no window to show it in. Rerun with a
+   non-interactive backend.
+3. `jekyll serve` failed on Ruby 3.4 (WEBrick is no longer included); `webrick`
+   was added to the Gemfile.
+4. It first read a clipped phone screenshot as a layout bug. Headless Chrome will
+   not go below about 500 px; measured in a 390 px frame, the layout was fine.
+5. Visual review found three of its own mistakes: the teacher and student pages
+   were centred instead of aligned with the header; backticks in the tool limits
+   were shown as literal backticks; ready tools showed "Download" twice.
+
+## Categories, filters, the attendance check, and two new guides — 2026-12-17
+
+**Tool(s) used:** Claude Code (Opus 5.5) in VS Code. Python 3.14 with openpyxl,
+xlrd and pdfplumber; Jekyll; headless Chrome.
+
+**What I asked for:** Put the tools into categories (GitHub repos, Google
+Classroom, attendance, homework …) in the order I would use them in a term, with
+filters by use. Build an attendance check first: compare my own attendance files
+(the reference) with each school system's export, list every mark that does not
+match and which side it is on, anonymise the data on the way, and save something
+like a coloured spreadsheet. Split the teacher guide into "building things" and
+"grading things". On the student page, contrast deeper learning with cognitive
+offloading, say what to try before asking AI and how to ask it (step by step,
+explained like to a middle-schooler, with a concept check at the end). Add AI
+logs and code quality, accessibility and security/privacy audits to the best
+practices. Apply the MIT and CC BY 4.0 licences, write the go-live steps in their
+own file, list the US Department of Education PDFs to download by hand, and
+start this log.
+
+**What I kept as-is:** The page layout, the made-up class, the export guard, and
+the held status of the AI graders. My notation for attendance (`.` present, `x`
+late, `/` absent, `e` or `♦` excused) is what the tool reads.
+
+**What I changed or rejected, and why:**
+- **Seven categories in term order**: attendance (from week 1), Google
+  Classroom, GitHub repos (weekly), homework grading, tests and exams, feedback,
+  privacy. Each tool also says when in the term it is used. The Tools page
+  filters by category and time, the Archive also by status, and a filter can be
+  opened from a link (`/tools/?group=exams`).
+- **The attendance check reads each system's own layout** instead of asking me to
+  reformat exports: period-split grids, circle marks, a PDF, one code string per
+  student, and a printed form. Columns in my files without a date get the day
+  that agrees best with the system, keeping their order; the Summary sheet lists
+  every column, its date, how it was found and how well it fits, and marks the
+  doubtful ones. It writes two workbooks, one with names for me and one with
+  codes to share.
+- **The public copy names the layouts by shape** (`six_cells`, `circles`,
+  `pdf_grid`, `code_string`, `print_form`), not by school. The made-up class now
+  includes an attendance example with six planted differences and one student
+  in only one roster; the tool must report exactly those, and its output is the
+  tool page's picture.
+- **Teacher guide in two parts**: "Teaching and grading" (with grading in order:
+  attendance, submissions, exams, feedback) and a new page, "Building tools with
+  AI": the AI log, a made-up class, and three audit check lists.
+- **Licences**: `LICENSE` (MIT, code) and `LICENSE-CONTENT.md` (CC BY 4.0, text
+  and pictures). The hero image is included, flagged in GO-LIVE.md as a choice.
+- **GO-LIVE.md**: privacy checks, going public, Pages, the domain's DNS records,
+  and what to check on the live site.
+
+**Something the AI got wrong that I had to catch:**
+1. **Student data reached the AI's screen four times** while it worked out the
+   layout of the real files, through gaps in its own masking script: short names
+   counted as "short marks"; a PDF cell holding department, name and number
+   together; a name containing a syllable that was on its list of header words;
+   and phone numbers read as dates. Nothing was written to any file. Each gap was
+   closed before the next file was opened, and the lesson is on the Building page:
+   hide any cell that *contains* an ID, not only cells that *are* one.
+2. Its first date-fitting put one class a week off for five columns, because it
+   forced every column onto a later date than the one before; that class splits
+   a day over two columns. Allowing neighbours to share a date then let two
+   separate weeks share one. The rule now uses the distance between the columns.
+3. Its "too few marks to date this column" rule counted the overlap with the
+   system rather than my own marks, and dropped a correct date on a day the
+   system had recorded nothing.
+4. The anonymous codes skipped numbers, because a student in two classes was
+   coded twice. Codes are now one per student.
+5. It wrote "one in twelve men" for colour blindness, a figure for people of
+   European descent, on a page for Korean classrooms, without checking. Reworded
+   without a number.
+6. It put `\"` inside a Liquid include parameter, which Liquid does not
+   understand. Rewritten with the link outside the translated text.
+7. The export guard stopped the public copy of the attendance check because a
+   usage example still named a class at one university. The guard worked; the
+   example now says `ClassA`.
+8. Found while writing GO-LIVE.md: the first commit has my personal email as its
+   author. Making the repository public would publish it. Not yet changed: a
+   history rewrite is my decision.

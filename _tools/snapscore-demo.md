@@ -4,7 +4,8 @@ title_ko: "SnapScore 체험판"
 summary: "Grade a stack of scanned answer sheets in the browser, using a made-up class."
 summary_ko: "가상 학급의 스캔한 답안지를 브라우저에서 직접 채점해 봅니다."
 order: 14
-group: class
+group: exams
+when: [midterm, final]
 status: live
 shot: snapscore-demo
 shot_alt: "SnapScore grading page with a list of made-up answer sheets"

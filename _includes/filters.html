@@ -1,0 +1,18 @@
+{%- comment -%} Filter bar. include.scope = CSS selector of the area holding the cards; include.status = show status filters {%- endcomment -%}
+<div class="filters" data-filters="{{ include.scope }}" role="group" aria-label="Filter tools">
+  <div class="frow"><span class="flabel">{% include t.html en="What" ko="분류" %}</span>
+    <button type="button" data-k="group" data-v="" aria-pressed="true">{% include t.html en="All" ko="전체" %}</button>
+    {%- for g in site.data.groups %}<button type="button" data-k="group" data-v="{{ g.id }}" aria-pressed="false">{% include t.html en=g.en ko=g.ko %}</button>{% endfor %}
+  </div>
+  <div class="frow"><span class="flabel">{% include t.html en="When" ko="시기" %}</span>
+    <button type="button" data-k="when" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
+    {%- for w in site.data.when %}<button type="button" data-k="when" data-v="{{ w.id }}" aria-pressed="false">{% include t.html en=w.en ko=w.ko %}</button>{% endfor %}
+  </div>
+  {%- if include.status %}
+  <div class="frow"><span class="flabel">{% include t.html en="Status" ko="상태" %}</span>
+    <button type="button" data-k="status" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
+    {%- for s in "ready,live,setup,held" | split: "," %}<button type="button" data-k="status" data-v="{{ s }}" aria-pressed="false">{% include status.html status=s plain=true %}</button>{% endfor %}
+  </div>
+  {%- endif %}
+  <p class="fcount" aria-live="polite"><span data-count></span> {% include t.html en="shown" ko="개 표시" %}</p>
+</div>

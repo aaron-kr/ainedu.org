@@ -3,8 +3,9 @@ title: "SQL project grader (AI)"
 title_ko: "SQL 프로젝트 채점 (AI)"
 summary: "Asked Claude to score database projects on eight points."
 summary_ko: "데이터베이스 프로젝트를 8개 항목으로 채점하도록 Claude에게 요청했습니다."
-order: 18
-group: class
+order: 16
+group: exams
+when: [final]
 status: held
 shot: db-final-grader
 shot_alt: "Illustration of AI draft scores for three coded students, with a note about what went wrong"

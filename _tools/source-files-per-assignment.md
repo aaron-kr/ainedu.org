@@ -3,8 +3,9 @@ title: "Source files per assignment"
 title_ko: "과제별 소스 파일 수"
 summary: "A table of students by assignments, showing how many source files each one wrote."
 summary_ko: "학생별, 과제별 소스 파일 수를 표로 보여 줍니다."
-order: 4
+order: 8
 group: repos
+when: [weekly]
 status: ready
 shot: source-files-per-assignment
 shot_alt: "Table of made-up students showing the number of C files in each of four assignments"

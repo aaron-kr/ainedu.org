@@ -6,7 +6,7 @@
 Nothing here is a real student. Every name starts with "demo-".
 Then point the tools at it:   set AINEDU_PRIVATE=<FOLDER>/private   (Windows)
                            export AINEDU_PRIVATE=<FOLDER>/private   (Mac, Linux)
-Python 3.9 or later, no packages needed. Git is needed only for the repo_stats example.
+Python 3.9 or later. Git is needed only for the repo_stats example, openpyxl only for the attendance example.
 """
 import csv, json, os, random, shutil, subprocess, sys
 from pathlib import Path
@@ -155,4 +155,40 @@ config = {
 }
 put(private / "config.json", json.dumps(config, indent=2))
 put(private / "php_roster.tsv", "\n".join(f"{s}\t{i}" for s, i in zip(STUDENTS, IDS)) + "\n")
+# 9. Attendance: your file and a system export, with planted differences --------
+try:
+    import openpyxl
+except ImportError:
+    openpyxl = None
+    print("Skipped the attendance example: pip install openpyxl")
+if openpyxl:
+    att = ROOT / "attendance"; att.mkdir(exist_ok=True)
+    days = ["09-01", "09-08", "09-15", "09-22", "09-29", "10-06", "10-13"]
+    roster = list(zip(STUDENTS, [f"2099{n:04d}" for n in range(101, 109)]))
+    mine = {s: ["."] * 7 for s in STUDENTS}
+    system = {s: ["······"] * 7 for s in STUDENTS}
+    for s, k in [("demo-maple", 1), ("demo-maple", 2), ("demo-oak", 4), ("demo-aspen", 6), ("demo-elm", 6), ("demo-oak", 6)]:
+        mine[s][k] = "/"; system[s][k] = "//////"            # real absences, the same on both sides
+    mine["demo-birch"][1] = "e"; system["demo-birch"][1] = "//////"    # excuse only in your file
+    mine["demo-cedar"][2] = "/"                                         # you: absent, system: present
+    mine["demo-elm"][3] = ""; system["demo-elm"][3] = "X·····"          # your file is blank
+    mine["demo-fir"][4] = "x"; system["demo-fir"][4] = "      "         # the system is blank
+    system["demo-hazel"][5] = "○○○○○○"                                  # excuse only in the system
+    system["demo-maple"][3] = "··////"                                  # left at the break
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "attendance"
+    ws.append(["Department", "Demo Engineering", "Section", 1]); ws.append(["Course", "Demo Circuits"])
+    ws.append(["Marks", "·:present  X:late  /:absent  ○:excused"])
+    ws.append(["No", "학번", "성명", "Dept"] + [f"{d[:2]}/{d[3:]} (Tue) {p}" for d in days for p in (1, 1, 2, 2, 3, 3)])
+    for n, (s, i) in enumerate(roster + [("demo-pine", "20990109")], 1):
+        ws.append([n, i, s, "Demo Engineering"] + [c if c != " " else None for k in range(7) for c in system.get(s, ["······"] * 7)[k]])
+    wb.save(att / "system export - Demo Circuits.xlsx")
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "my marks"
+    ws.append(["No", "학번", "성명"] + days[:6] + [None, None])    # the last column has no date: the tool works it out
+    for n, (s, i) in enumerate(roster, 1):
+        ws.append([n, i, s] + [m or None for m in mine[s][:6]] + [None, mine[s][6]])
+    wb.save(att / "my attendance - Demo Circuits.xlsx")
+    put(att / "attendance_classes.json", json.dumps({"year": 2026, "classes": [
+        {"name": "Demo-Circuits", "mine": "my attendance - Demo Circuits.xlsx",
+         "system": "system export - Demo Circuits.xlsx", "system_format": "six_cells", "truth": "mine"}]}, indent=2))
+
 print(f"Made-up class written to {ROOT}\nSet AINEDU_PRIVATE to {private}")

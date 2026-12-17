@@ -1,12 +1,13 @@
 ---
 title: AI guide for teachers
-description: Set an AI rule for your course, copy a syllabus statement, design better assignments, and handle suspected misuse fairly.
+description: Set an AI rule for your course, copy a syllabus statement, design better assignments, grade fairly, and handle suspected misuse.
 permalink: /best-practices/teachers/
 ---
 {%- capture src -%}https://www.kcue.or.kr/notice/sub06.php?pagenumber=1&amp;at=view&amp;idx=658867{%- endcapture -%}
 <div class="wrap head">
   <h1>{% include t.html en="For teachers" ko="교수자를 위한 안내" %}</h1>
   <p class="lead">{% include t.html en="Decide what AI is for in your course, tell students why, and ask for work you can talk about together." ko="내 수업에서 AI를 어디까지 쓸지 정하고, 이유를 설명하고, 함께 이야기할 수 있는 과제를 내세요." %}</p>
+  {% include teacher-tabs.html on="grading" %}
 </div>
 <div class="wrap prose page">
 <p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026). Advice without a page number is ours." ko="(2026년 8월). 쪽수가 없는 조언은 저희 의견입니다." %}</p>
@@ -59,7 +60,15 @@ permalink: /best-practices/teachers/
 <div class="note"><p><strong>{% include t.html en="Do not enter these into an AI tool:" ko="AI 도구에 입력하지 마세요:" %}</strong></p>
 <p>{% include t.html en="names, contact details and student numbers; student records; submitted assignments; exam questions; unpublished teaching material." ko="이름, 연락처, 학번, 학생 기록, 학생이 제출한 과제, 시험 문제, 비공개 수업 자료." %} <span class="pg">(pp. 12–13)</span></p></div>
 
-<h2 id="grading">{% include t.html en="6. AI in grading" ko="6. 채점과 AI" %}</h2>
+<h2 id="grading">{% include t.html en="6. Grading, step by step" ko="6. 채점 순서" %}</h2>
+<ol>
+<li><strong>{% include t.html en="Attendance first." ko="출석부터." %}</strong> {% include t.html en="Compare your own record with the school system and settle every difference before adding up anything else." ko="내 기록과 학교 시스템을 대조해 차이를 모두 정리한 뒤에 다른 점수를 합산하세요." %} <a href="{{ '/tools/attendance-compare/' | relative_url }}">{% include t.html en="Attendance check" ko="출석 대조" %}</a></li>
+<li><strong>{% include t.html en="Then what was handed in." ko="다음은 제출 여부." %}</strong> {% include t.html en="Let a script count files and find missing work; read the work yourself." ko="파일 수와 미제출은 스크립트로 세고, 내용은 직접 읽으세요." %} <a href="{{ '/tools/?group=repos' | relative_url }}">{% include t.html en="Homework tools" ko="과제 도구" %}</a></li>
+<li><strong>{% include t.html en="Then tests and exams," ko="그다음 시험," %}</strong> {% include t.html en="with the answer key kept on your own computer." ko="정답지는 내 컴퓨터에만 둡니다." %} <a href="{{ '/tools/?group=exams' | relative_url }}">{% include t.html en="Exam tools" ko="시험 도구" %}</a></li>
+<li><strong>{% include t.html en="Last, feedback," ko="마지막으로 피드백." %}</strong> {% include t.html en="and a way for students to ask a person to look again." ko="학생이 재검토를 요청할 방법도 알려 주세요." %}</li>
+</ol>
+
+<h3>{% include t.html en="AI in grading" ko="채점과 AI" %}</h3>
 <p>{% include t.html en="Read plainly, the line above rules out pasting student work into an AI service, even with the name removed. The guideline does not describe an exception, so <strong>ask your university before you use AI to grade</strong>." ko="위 내용을 그대로 읽으면, 이름을 지우더라도 학생 과제를 AI 서비스에 붙여 넣을 수 없습니다. 가이드라인에는 예외가 나와 있지 않으므로 <strong>채점에 AI를 쓰기 전에 대학에 문의하세요</strong>." %}</p>
 <p>{% include t.html en="Two things need no permission: let an ordinary script count files and missing work, and let AI help you improve the rubric itself." ko="허락 없이 할 수 있는 일도 있습니다. 파일 수와 미제출은 일반 스크립트로 세고, 채점 기준표를 다듬는 데 AI의 도움을 받으세요." %}</p>
 <p>{% include t.html en="If your school does allow it:" ko="학교에서 허용한다면:" %}</p>
@@ -71,6 +80,8 @@ permalink: /best-practices/teachers/
 <li>{% include t.html en="Read every failing score, every score near a boundary, and a random sample of the rest." ko="낙제 점수, 경계에 있는 점수, 나머지 중 일부를 직접 읽으세요." %}</li>
 <li>{% include t.html en="Tell students that AI was used and how to ask for a person to look again." ko="AI를 썼다는 사실과 재검토를 요청하는 방법을 학생에게 알리세요." %}</li>
 </ol>
+
+<div class="note"><p>{% include t.html en="Building your own grading tools with AI? Keep an AI log, test on a made-up class, and audit for privacy, accessibility and code quality." ko="AI로 채점 도구를 직접 만든다면 AI 작업 기록, 가상 학급 시험, 개인정보·접근성·코드 품질 점검을 챙기세요." %} <a href="{{ '/best-practices/building/' | relative_url }}">{% include t.html en="Building tools with AI" ko="AI로 도구 만들기" %}</a></p></div>
 
 <h2>{% include t.html en="Before the semester starts" ko="개강 전 점검" %}</h2>
 <p>{% include t.html en="Shortened from the checklists on pages 28 and 29." ko="28~29쪽의 체크리스트를 줄인 것입니다." %}</p>

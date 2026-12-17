@@ -3,12 +3,12 @@ title: "Weekly repo checker"
 title_ko: "주차별 저장소 확인"
 summary: "See who handed in which week, for a class with one repo per assignment."
 summary_ko: "과제마다 저장소가 하나인 수업에서 주차별 제출 여부를 한눈에 봅니다."
-order: 1
+order: 7
 group: repos
+when: [weekly]
 status: ready
 shot: classroom-grader
 shot_alt: "Table of eight made-up students with a mark for each of four weeks and a total out of eight"
-featured: true
 file: classroom_grader.ipynb
 limits:
   - "Only file names are compared. A starter repo that nobody touched can still score `o`."

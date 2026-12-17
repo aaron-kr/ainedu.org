@@ -7,9 +7,15 @@ permalink: /tools/
   <h1>{% include t.html en="Tools" ko="도구" %}</h1>
   <p class="lead">{% include t.html en="Each one does a small, boring job: counting, sorting, finding what is missing. That leaves you more time for reading the work and talking to students." ko="세고, 정리하고, 빠진 것을 찾는 단순한 일을 대신합니다. 그만큼 학생의 글을 읽고 이야기할 시간이 늘어납니다." %}</p>
 </div>
+<div class="wrap">
+  <p class="order-note">{% include t.html en="In the order a term needs them: attendance from week 1, then weekly homework checks, then exams, then feedback at the end. Filter by what you are doing or when." ko="학기 흐름에 맞춰 정리했습니다. 1주차부터 출석, 매주 과제 확인, 시험, 학기 말 피드백 순입니다. 하는 일이나 시기로 걸러 보세요." %}</p>
+  {% include filters.html scope="#toolgroups" %}
+</div>
+<div id="toolgroups">
+{%- assign step = 0 %}
 {% for g in site.data.groups %}
-<section class="sec tight" id="{{ g.id }}"><div class="wrap">
-  <h2>{% include t.html en=g.en ko=g.ko %}</h2>
+<section class="sec tight" id="{{ g.id }}" data-section><div class="wrap">
+  <h2><span class="gnum">{{ forloop.index }}</span>{% include t.html en=g.en ko=g.ko %} <small class="gwhen">{% include t.html en=g.when_en ko=g.when_ko %}</small></h2>
   <p>{% include t.html en=g.note_en ko=g.note_ko %}</p>
   <div class="cards">
   {% assign list = site.tools | where: "group", g.id | sort: "order" %}
@@ -17,6 +23,7 @@ permalink: /tools/
   </div>
 </div></section>
 {% endfor %}
+</div>
 <section class="band" id="try"><div class="wrap sec">
   <h2>{% include t.html en="Try them on a made-up class" ko="가상 학급으로 시험해 보기" %}</h2>
   <div class="prose">

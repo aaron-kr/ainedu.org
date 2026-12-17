@@ -1,0 +1,4 @@
+<nav class="tabs" aria-label="{% if include.ko %}교수자 안내{% else %}Teacher guide{% endif %}">
+  <a href="{{ '/best-practices/teachers/' | relative_url }}"{% if include.on == 'grading' %} aria-current="page"{% endif %}>{% include t.html en="Teaching and grading" ko="수업과 채점" %}</a>
+  <a href="{{ '/best-practices/building/' | relative_url }}"{% if include.on == 'building' %} aria-current="page"{% endif %}>{% include t.html en="Building tools with AI" ko="AI로 도구 만들기" %}</a>
+</nav>

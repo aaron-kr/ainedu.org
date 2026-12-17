@@ -18,14 +18,31 @@ December 2026. The reasons behind the site, and what to decide next.
 | Page | Purpose |
 |---|---|
 | `/` | Hero with the forklift image, evidence from the two studies, routes for teachers and students, three featured tools, how we use AI, links to courses.aaron.kr and pailab.io |
-| `/tools/` | Shared tools by group, the made-up class, good tools by others |
+| `/tools/` | Shared tools in seven categories, in term order, with filters; the made-up class; good tools by others |
 | `/tools/<name>/` | One page per tool: screenshot, use, marks, settings, limits, how to run |
-| `/archive/` | Every tool, including the four not shared: picture, title, one line |
+| `/archive/` | Every tool, including the four not shared: picture, title, one line; filters by category, time and status |
 | `/best-practices/` | Which Korean and US document applies to whom, Korea's five principles |
-| `/best-practices/teachers/` | Three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, AI in grading, checklist |
-| `/best-practices/students/` | Five steps, AI-use note to copy, what counts as misconduct, three interview questions from your slides, checklist |
+| `/best-practices/teachers/` | "Teaching and grading": three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, grading step by step (attendance first) and AI in grading, checklist |
+| `/best-practices/building/` | "Building tools with AI": the AI log (template to copy), a made-up class, security/privacy, accessibility and code quality check lists, before sharing |
+| `/best-practices/students/` | Five steps, deeper learning vs cognitive offloading, what to try before asking AI, five prompts to copy, AI-use note, misconduct, interview questions, checklist |
 
-Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗. The footer links pailab.io and aaron.kr.
+Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗. The two teacher pages share a tab switch. The footer links pailab.io and aaron.kr and states the licences.
+
+## Categories and order
+
+`_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term) and `when` (tags from `_data/when.yml`: every class, weekly, midterm, final, end of term, any time).
+
+| # | Category | When | Tools |
+|---|---|---|---|
+| 1 | Attendance | From week 1 | QR check-in app, QR attendance table, attendance check |
+| 2 | Google Classroom | Weekly | Classroom collector |
+| 3 | GitHub repos | Weekly | file scanner, file counter, classroom grader, source files per assignment, README links, directory tree |
+| 4 | Homework grading | After each deadline | Python run checker, PHP grader, Entry checker (held) |
+| 5 | Tests and exams | Midterm, final | SnapScore demo, the two AI graders (held) |
+| 6 | Feedback | End of term | peer feedback app, team repo statistics |
+| 7 | Privacy | Any time | de-identification lab |
+
+Filters are plain buttons (`aria-pressed`) and work from a link: `/tools/?group=attendance`, `/tools/?when=weekly`, `/archive/?status=held`. Without JavaScript every card shows.
 
 ## Look
 
@@ -67,24 +84,45 @@ The three interview questions on slide 2 are on the students page as questions t
 |---|---|---|
 | 교육분야 인공지능 윤리원칙(2026) | Draft from 16 Dec 2026 | Replace the draft wording when the final version is out, before March 2027 |
 | 학교 생성형 AI 활용 가이드 | Announced, not yet published | Add it to the guidelines table |
-| US federal guidance | Taken from news reports, because ed.gov blocks automated reading | Open the letter yourself and check the wording |
+| US federal guidance | Taken from news reports, because ed.gov blocks automated reading | Download the documents below and check the wording |
 
 The university guideline was read in full, and page numbers on the teacher and student pages refer to its printed pages.
+
+## US documents to download yourself
+
+ed.gov refused automated reading (HTTP 403), so the US row on the Guidelines page rests on news reports. These are the documents to open and save. Titles and dates are as reported; where a document may have moved, search its exact title on ed.gov or federalregister.gov.
+
+| Document | Date | Where | Why |
+|---|---|---|---|
+| Dear Colleague Letter on using federal grant funds for AI in education | 22 Jul 2025 | ed.gov, linked from the press release on the Guidelines page | The five conditions we quote (educator-led, ethical, accessible, transparent, data-protecting) |
+| Proposed supplemental priority on advancing AI in education | Jul 2025 | Federal Register, published with the letter | What was proposed and the comments asked for |
+| Final priority on AI (Federal Register document 2026-07087) | effective 13 May 2026 | federalregister.gov, search "2026-07087" | The binding version for discretionary grants |
+| Executive Order 14277, "Advancing Artificial Intelligence Education for American Youth" | 23 Apr 2025 | federalregister.gov or whitehouse.gov | Background for both of the above |
+| *Artificial Intelligence and the Future of Teaching and Learning* (Office of Educational Technology) | May 2023 | ed.gov; the office closed in 2025, so it may only be in an archive | Older but still the most cited US report on AI in teaching |
+| *Empowering Education Leaders: A Toolkit for Safe, Ethical, and Equitable AI Integration* | Oct 2024 | as above | A policy toolkit for schools |
+
+Once you have them, check the wording of the US row and the "How we read these" paragraph, which says we could not open the originals.
 
 ## One point to raise with your universities
 
 The university guideline, published in August 2026, says teachers should not enter student submissions into AI tools (p. 13), and gives no exception for de-identified work. The two AI graders from 2026-1 would not fit it. The site tells teachers to ask their university first, and does not publish those graders.
 
-## Before the repo goes public
+## Going live
 
-1. Read the pages in both languages. The Korean was written by Claude and needs your eye, especially the syllabus statements.
-2. Choose licences. Suggestion: MIT for code, CC BY 4.0 for text.
-3. Make the repo public, then in Settings → Pages choose "Deploy from a branch", `main`, `/ (root)`. GitHub builds it on every push.
-4. For the domain: buy or point `ainedu.org` to GitHub (four A records and a `www` CNAME, as in GitHub's guide), add a `CNAME` file containing `ainedu.org`, uncomment `url` in `_config.yml`, and tick "Enforce HTTPS". Until then the site is at `https://aaron-kr.github.io/ainedu.org/`.
-5. Have one colleague try a tool with the made-up class.
+The steps (privacy checks, making the repo public, Pages, the domain, what to check) are in [GO-LIVE.md](GO-LIVE.md). One thing to settle first: the existing commits carry your personal email as author.
+
+## Licences
+
+Code under MIT (`LICENSE`), text and pictures under CC BY 4.0 (`LICENSE-CONTENT.md`), stated in the footer. Teachers can copy the syllabus statements and checklists into their own courses with credit.
+
+## AI log
+
+`AI_LOG.md` records every AI-assisted change, in the same form as the snapscore repo's log; the Building page recommends the same to readers. `ainedu-tools` has its own log for private details.
 
 ## Ideas for later
 
+- **More attendance layouts.** The attendance check reads five export layouts; a sixth school needs a small reader. A generic "one column per date" reader would cover most.
+- **Google Drive.** The claude.ai Drive and Sheets connectors can read and write sheets by file ID, but then the AI sees student names. For student data keep to: download, run the script locally (or in Colab with Drive mounted), re-upload.
 - **Executed-cell counter** for notebooks. The most wanted tool from the audit, and a good first new page.
 - **Korean tool pages.** The tool details are in English, with Korean titles and summaries.
 - **"Mistakes we made"** as its own page, from the audit without class details.

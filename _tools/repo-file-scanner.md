@@ -3,8 +3,9 @@ title: "Semester repo scanner"
 title_ko: "학기 저장소 검사"
 summary: "Check one semester-long repo per student against a list of expected files."
 summary_ko: "학생마다 한 학기용 저장소가 하나일 때, 있어야 할 파일이 있는지 확인합니다."
-order: 2
+order: 5
 group: repos
+when: [weekly]
 status: ready
 shot: repo-file-scanner
 shot_alt: "List of eight made-up students with files found out of thirteen and a mark"

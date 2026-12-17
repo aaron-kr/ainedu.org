@@ -21,3 +21,34 @@
     });
   });
 })();
+
+// Tool filters: buttons with data-k (group / when / status) and data-v; empty value = all
+document.querySelectorAll('[data-filters]').forEach(function (bar) {
+  var scope = document.querySelector(bar.getAttribute('data-filters'));
+  if (!scope) return;
+  var state = { group: '', when: '', status: '' };
+  function apply() {
+    var n = 0;
+    scope.querySelectorAll('.card').forEach(function (c) {
+      var ok = (!state.group || c.dataset.group === state.group) &&
+               (!state.when || (c.dataset.when || '').split(' ').indexOf(state.when) >= 0) &&
+               (!state.status || c.dataset.status === state.status);
+      c.hidden = !ok; if (ok) n++;
+    });
+    scope.querySelectorAll('[data-section]').forEach(function (s) { s.hidden = !s.querySelector('.card:not([hidden])'); });
+    var out = bar.querySelector('[data-count]'); if (out) out.textContent = n;
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    state[b.dataset.k] = b.dataset.v;
+    bar.querySelectorAll('button[data-k="' + b.dataset.k + '"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    apply();
+  });
+  // open with a filter from the address, e.g. /tools/?group=attendance or ?when=weekly
+  var q = new URLSearchParams(location.search);
+  ['group', 'when', 'status'].forEach(function (k) {
+    var v = q.get(k), b = v && bar.querySelector('button[data-k="' + k + '"][data-v="' + v + '"]');
+    if (b) b.click();
+  });
+  apply();
+});
