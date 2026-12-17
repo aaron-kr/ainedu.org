@@ -169,7 +169,7 @@ SYMBOLS = {
     'circles':   {'○': 'P', '△': 'L', 'X': 'A', '/': 'A', '◎': 'E', '공': 'E'},
     'pdf_grid':  {'/': 'A', 'X': 'L', '○': 'E', '△': 'L'},
     'code_string': {'.': 'P', 'X': 'A', '_': 'N', 'L': 'L', 'E': 'E', '△': 'L', 'O': 'E'},
-    'mine': {'.': 'P', '..': 'P', 'o': 'P', 'x': 'L', '/': 'A', 'e': 'E', '◆': 'E', '♦': 'E'},
+    'mine': {'.': 'P', '..': 'P', 'o': 'P', 'x': 'L', 'ㅌ': 'L', '#': 'L', '/': 'A', 'e': 'E', 'ㄷ': 'E', '◆': 'E', '♦': 'E'},
 }
 
 def student_rows(rows, idc, name_of=None):
@@ -309,6 +309,12 @@ def mine(path, cfg, sys_data):
         mine_only = sum(v in own or v.lower() in own for v in vals)
         system_like = sum(v in ('·', 'X', '○') for v in vals) if sym is SYMBOLS['mine'] else 0
         if in_sym >= 0.6 * len(vals) and mine_only > system_like: markcols.append(j)
+    # ainedu.org template: a "kind" row (A = class hour, H = homework, ...) says exactly which columns are hours
+    for i in range(first):
+        kinds = [s(c) for c in rows[i]]
+        if kinds.count('A') >= 4 and any(k in kinds for k in ('H', 'MID', 'FIN')):
+            markcols = [j for j, k in enumerate(kinds) if k == 'A']
+            break
     # header dates
     hdates = {}
     for j in markcols:

@@ -1,4 +1,5 @@
 # "When in the term" tags for the tool filters
+- { id: start, en: Start of term, ko: 학기 초 }
 - { id: every-class, en: Every class, ko: 매 수업 }
 - { id: weekly, en: Weekly, ko: 매주 }
 - { id: midterm, en: Midterm, ko: 중간고사 }

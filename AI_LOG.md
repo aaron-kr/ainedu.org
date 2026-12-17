@@ -190,3 +190,46 @@ for teachers in Korea.
 3. Checking the links, federalregister.gov switched to a bot-check page after a
    few requests, and ed.gov and regulations.gov refuse scripts. Those links are
    built from the documents' own numbers; check them once in a browser.
+
+## A standard attendance and grade sheet — 2026-12-18
+
+**Tool(s) used:** Claude Code (Opus 5.5), ExcelJS, HyperFormula 2.7 (testing only),
+the claude.ai Google Drive and Sheets connectors (one test upload), Chrome headless.
+
+**What I asked for:** Tips on standardising my attendance sheets, and a 16-week
+template (3 hours + 1 homework a week, exams in weeks 8 and 16, my formulas and
+colours, a total-absences column by the names) where I only paste class info and
+the roster and set the start date. A tool page for it in first place, built for
+Google Drive.
+
+**What I kept as-is:** My marks (`. x / o ~ \`), my colours for marks, totals and
+grades, the Q/C/Note/Ttl exam blocks, the raw → weighted → given → grade order,
+and the homework column at the start of each week.
+
+**What I changed or rejected, and why:**
+- The AI read five of my end-of-term sheets with names, IDs and GitHub columns
+  masked (formulas, headers, colour rules and anonymous total/given/grade
+  triples only).
+- Excused is now `e`, which I can type; `◆` and `♦` still count. Korean-keyboard
+  slips (`ㅌ ㄷ ㅐ`) count, and so does `#` for late.
+- A "kind" row replaces relying on unique symbols, so formulas never mix homework
+  and attendance and a cancelled hour is just `-`.
+- Weights, costs, full marks and the absence limit are Setup cells. My old sheets
+  had them typed into formulas, and they differed between classes (excused cost
+  0, 0.25 or 0.75).
+- New: a Blank count for unmarked hours on past dates, holiday highlighting, the
+  absence-limit F, a grade table with counts against caps, an Override column,
+  and a Student view with masked IDs.
+- Rejected a Google "Save to Drive" button: it needs an API key and sign-in,
+  and Google retired the old widget. The page explains the upload, and a
+  "Make a copy" button appears once a public blank copy exists.
+
+**Something the AI got wrong that I had to catch:**
+1. Its first test said every score was 0. That was its own test harness (a
+   sparse array turned into an empty sheet), not the template. It found and
+   fixed this before trusting any number.
+2. With "no homework" the homework weight stayed at 40, so nobody could pass 60.
+   Now the weight moves to the exams.
+3. `0.##` showed "12." in Google Sheets; it is now the General format.
+4. Running the export script with `--help` treated it as an output folder and
+   wrote a stray copy; deleted.

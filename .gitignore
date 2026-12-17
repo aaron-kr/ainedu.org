@@ -17,3 +17,6 @@ token*.json
 *.xlsx
 *.docx
 *.pptx
+
+# Blank templates built by scripts/build_attendance_template.js (no student data)
+!downloads/attendance-template-*.xlsx

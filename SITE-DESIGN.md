@@ -30,11 +30,11 @@ Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗.
 
 ## Categories and order
 
-`_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term) and `when` (tags from `_data/when.yml`: every class, weekly, midterm, final, end of term, any time).
+`_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term) and `when` (tags from `_data/when.yml`: start of term, every class, weekly, midterm, final, end of term, any time).
 
 | # | Category | When | Tools |
 |---|---|---|---|
-| 1 | Attendance | From week 1 | QR check-in app, QR attendance table, attendance check |
+| 1 | Attendance | From week 1 | attendance and grade sheet (order 0, set up before week 1), QR check-in app, QR attendance table, attendance check |
 | 2 | Google Classroom | Weekly | Classroom collector |
 | 3 | GitHub repos | Weekly | file scanner, file counter, classroom grader, source files per assignment, README links, directory tree |
 | 4 | Homework grading | After each deadline | Python run checker, PHP grader, Entry checker (held) |
@@ -120,6 +120,20 @@ Code under MIT (`LICENSE`), text and pictures under CC BY 4.0 (`LICENSE-CONTENT.
 ## AI log
 
 `AI_LOG.md` records every AI-assisted change, in the same form as the snapscore repo's log; the Building page recommends the same to readers. `ainedu-tools` has its own log for private details.
+
+## The attendance and grade sheet
+
+`assets/js/attendance-template.js` builds the workbook with ExcelJS, in the browser (the form on the tool page; `assets/vendor/exceljs.min.js` is loaded only when the button is pressed) and in Node (`scripts/build_attendance_template.js` writes the four files in `downloads/`; `.gitignore` lets only `attendance-template-*.xlsx` through). After changing the generator, rebuild the downloads and the screenshot (`scripts/shot_attendance_sheet.js`).
+
+Choices behind it, from five real end-of-term sheets:
+- **A "kind" row** (A, H, MID, FIN, N, T, -) instead of unique symbols per purpose. Formulas use `SUMPRODUCT` with exact comparison, which avoids `COUNTIF`'s wildcards (`~ * ?`) and lets homework sit inside each week.
+- **Rules in Setup cells,** not numbers typed into formulas (the old sheets had `× 0.385`, `/ 2.25`, `× 1.67`, and excused costs of 0, 0.25 and 0.75 in different classes).
+- **`e` for excused** (typeable) with `◆ ♦` still counted; Korean-keyboard slips `ㅌ ㄷ ㅐ` counted as `x e o`; `#` as late.
+- **Given score** = total stretched into the grade's band, which matches how the GIVEN columns were filled by hand.
+- **Student view** with masked IDs, for sharing through `IMPORTRANGE`; the sheet itself is never shared.
+- Tested by computing a hand-made student in HyperFormula and by converting the demo in Google Sheets (formulas, 29 colour rules and freezes all survived).
+
+`sheet_copy` in the tool's front matter takes the ID of a public, blank Google Sheets copy of the template; when set, the page shows a **Make a copy** button (`docs.google.com/spreadsheets/d/<ID>/copy`).
 
 ## Ideas for later
 
