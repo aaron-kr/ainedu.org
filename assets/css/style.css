@@ -100,3 +100,21 @@ details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:point
 .builder .sum{grid-column:1/-1;margin:0;font-weight:600;color:var(--ink)}.builder .sum.bad{color:var(--red)}
 .builder .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:0}.builder-msg{font-weight:600}
 .builder .small{font-size:.9rem;margin:0}
+.seg{border:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.seg legend{font-weight:600;color:var(--ink);margin-bottom:.4rem;padding:0}
+.seg label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem 1rem;border:2px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;color:var(--ink)}
+.seg label:has(input:checked){border-color:var(--sun);background:var(--soft)}
+.seg input{accent-color:var(--sun);width:1.1rem;height:1.1rem;margin:0}
+.sheet-copy .small{font-size:.9rem}
+/* search */
+.sec.alt{background:var(--paper);border-top:1px solid var(--line)}
+.search{max-width:40rem;margin:0 0 1.5rem}
+.search label{display:block;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.search input{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.65rem .9rem;min-height:48px}
+.search input:focus-visible{border-color:var(--sun);outline-offset:1px}
+.search-count{margin:.5rem 0 0;font-size:.92rem;min-height:1.2em}
+.search-results{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:.4rem}
+.search-results a{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--text)}
+.search-results a:hover,.search-results a:focus-visible{border-color:var(--sun)}
+.search-results .sk{grid-row:span 2;align-self:start;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);background:var(--soft);border-radius:4px;padding:.1rem .4rem;margin-top:.2rem}
+.search-results b{color:var(--ink)}.search-results .ss{font-size:.9rem;grid-column:2}

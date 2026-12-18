@@ -13,10 +13,12 @@ A Jekyll site for GitHub Pages: a push to `main` rebuilds it.
 
 ```
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --config _config.yml,_config.local.yml
 ```
 
-Then open http://localhost:4000.
+Then open http://localhost:4000. (Plain `bundle exec jekyll serve` also works but
+serves at http://localhost:4000/ainedu.org/, the same sub-folder as the GitHub
+preview address. `_config.local.yml` only changes that for your computer.)
 
 ## Add or change a tool
 

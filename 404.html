@@ -3,6 +3,24 @@ title: Page not found
 permalink: /404.html
 sitemap: false
 ---
-<div class="wrap head sec"><h1>{% include t.html en="That page is not here" ko="페이지를 찾을 수 없습니다" %}</h1>
-<p class="lead">{% include t.html en="It may have moved. Try one of these instead." ko="주소가 바뀌었을 수 있습니다. 아래에서 찾아보세요." %}</p>
-<p class="actions more"><a class="btn" href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a><a class="btn ghost" href="{{ '/' | relative_url }}">{% include t.html en="Home" ko="홈" %}</a></p></div>
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1>{% include t.html en="That page is not here" ko="페이지를 찾을 수 없습니다" %}</h1>
+    <p>{% include t.html en="The forklift may have moved it. Search below, or start from one of these." ko="지게차가 옮겨 놓았나 봅니다. 아래에서 검색하거나 여기서 시작하세요." %}</p>
+    <div class="actions">
+      <a class="btn" href="{{ '/tools/' | relative_url }}">{% include t.html en="Browse the tools" ko="도구 보기" %}</a>
+      <a class="btn ghost" href="{{ '/best-practices/' | relative_url }}">{% include t.html en="Read the guidelines" ko="지침 보기" %}</a>
+      <a class="btn ghost" href="{{ '/' | relative_url }}">{% include t.html en="Home" ko="홈" %}</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/img/forklift-800.webp' | relative_url }}" srcset="{{ '/assets/img/forklift-800.webp' | relative_url }} 800w, {{ '/assets/img/forklift.webp' | relative_url }} 1408w" sizes="(max-width:800px) 92vw, 620px" width="1408" height="768" alt="A forklift lifts a heavy barbell in a gym while a man stands beside it with an A+ on his clipboard">
+</div></section>
+
+<section class="sec"><div class="wrap">
+  {% include search.html from_path=true %}
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <h2>{% include t.html en="Where most teachers start" ko="많은 교사가 여기서 시작합니다" %}</h2>
+  <div class="cards">{% assign f = site.tools | where: "featured", true | sort: "order" %}{% for tool in f limit:3 %}{% include card.html tool=tool %}{% endfor %}</div>
+</div></section>

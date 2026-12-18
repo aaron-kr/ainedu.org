@@ -1,0 +1,26 @@
+{%- assign ids = include.ids -%}{%- assign hours = "2h,3h,4h" | split: "," -%}
+<div class="sheet-copy" id="sheet-copy">
+  <fieldset class="seg">
+    <legend><span class="lang-en">Class hours per week</span><span class="lang-ko" lang="ko">주당 시수</span></legend>
+    {%- for h in hours %}
+    <label><input type="radio" name="copy-hours" value="{{ h }}" data-id="{{ ids[h] }}"{% if h == "3h" %} checked{% endif %}> {{ h | remove: "h" }}<span class="lang-en"> hours</span><span class="lang-ko" lang="ko">시간</span></label>
+    {%- endfor %}
+  </fieldset>
+  <p class="actions">
+    <a class="btn" data-copy href="https://docs.google.com/spreadsheets/d/{{ ids['3h'] }}/copy">{% include t.html en="Make a copy in Google Sheets" ko="구글 시트로 사본 만들기" %} <span aria-hidden="true">↗</span></a>
+    <a class="btn ghost" data-xlsx href="{{ '/downloads/attendance-template-3h.xlsx' | relative_url }}" download>{% include t.html en="Download .xlsx" ko=".xlsx 내려받기" %}</a>
+  </p>
+  <p class="small">{% include t.html en="Google asks you to sign in, then puts your own private copy in your Drive. The original stays blank and nobody sees your copy." ko="구글 로그인 후 내 드라이브에 나만의 비공개 사본이 만들어집니다. 원본은 비어 있는 채로 남고, 내 사본은 아무도 볼 수 없습니다." %}</p>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('sheet-copy'); if (!box) return;
+  var copy = box.querySelector('[data-copy]'), xlsx = box.querySelector('[data-xlsx]');
+  var base = xlsx.getAttribute('href').replace(/3h\.xlsx$/, '');
+  box.addEventListener('change', function (e) {
+    if (!e.target.matches('input[name=copy-hours]')) return;
+    copy.href = 'https://docs.google.com/spreadsheets/d/' + e.target.getAttribute('data-id') + '/copy';
+    xlsx.href = base + e.target.value + '.xlsx';
+  });
+})();
+</script>

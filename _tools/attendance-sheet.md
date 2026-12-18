@@ -11,7 +11,10 @@ featured: true
 shot: attendance-sheet
 shot_alt: "The attendance sheet with eight made-up students: weeks 4 to 8 with homework and three class hours each, a greyed-out holiday week, the midterm block, and the total, absences, grade and given score on the right, all coloured."
 file: attendance-template-3h.xlsx
-sheet_copy: ""
+sheet_copy:
+  2h: "1_UByFIoNw_QjZI6qlDmpjnSYk7Us2WgyIv0Nl8oUSuc"
+  3h: "1UUnM1dHcJoGBpS6hAwURcf0wBFT2-8ITbOdfrprr_cw"
+  4h: "1smg9mC3QzLCAnMFNkDtNadDaNepmyrQQo51e-J5vn90"
 limits:
   - "It cannot know your school's rules. The absence limit, the cost of a late, the grade cut-offs and the share of each grade are all settings: check them against your school's rules every term."
   - "The grade it suggests is a starting point. Relative grading quotas, make-up work and special cases are your decision; use the Override column."
@@ -28,6 +31,10 @@ Every school gives you a different attendance sheet, and turning it into one you
 
 At the end of term, type the exam scores and adjust the grade cut-offs. The totals, the given scores and the grade counts follow.
 
+## Get your copy
+
+{% include sheet-copy.html ids=page.sheet_copy %}
+
 ## Ready-made files
 
 | File | For |
@@ -43,9 +50,9 @@ Choose the hours, the homework layout, the exam parts and the weights. Everythin
 
 {% include sheet-builder.html %}
 
-## Put it in Google Drive
+## Put a downloaded file in Google Drive
 
-<p class="actions">{% if page.sheet_copy != "" %}<a class="btn" href="https://docs.google.com/spreadsheets/d/{{ page.sheet_copy }}/copy">{% include t.html en="Make a copy in Google Sheets" ko="구글 시트로 사본 만들기" %}</a>{% endif %}<a class="btn ghost" href="https://drive.google.com/drive/my-drive">{% include t.html en="Open Google Drive" ko="구글 드라이브 열기" %} <span aria-hidden="true">↗</span></a></p>
+<p class="actions"><a class="btn ghost" href="https://drive.google.com/drive/my-drive">{% include t.html en="Open Google Drive" ko="구글 드라이브 열기" %} <span aria-hidden="true">↗</span></a></p>
 
 1. In Google Drive choose **New → File upload** and pick the `.xlsx` file.
 2. Right-click it and choose **Open with → Google Sheets**, then **File → Save as Google Sheets**. To have this done every time, turn on **Settings → Convert uploads** in Drive.

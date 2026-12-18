@@ -72,8 +72,14 @@ else needs to change.
 
 ## 5. The ainedu.org domain
 
-On 2026-12-17 `ainedu.org` had no DNS address. If you have not registered it
-yet, do that first.
+The domain is registered at Dreamhost. Dreamhost only needs to hand out DNS
+records; GitHub does the hosting.
+
+0. **Dreamhost:** in the panel, open Websites → Manage Websites for
+   `ainedu.org`. If it has Dreamhost hosting attached, change it to **DNS only**
+   (otherwise Dreamhost keeps its own A records and they clash with GitHub's).
+   Then add the records below under **DNS → Manage DNS → Add Record** (Dreamhost
+   calls the root name `@` "leave blank").
 
 1. **Verify the domain with GitHub first** (prevents someone else's repository
    claiming it): your GitHub profile → Settings → Pages → Add a domain. GitHub
@@ -98,6 +104,10 @@ yet, do that first.
    commits a `CNAME` file to the repository; pull it afterwards.
 4. When the certificate is ready (minutes to a day), tick **Enforce HTTPS**.
 5. In `_config.yml`: `url: "https://ainedu.org"` and `baseurl: ""`. Push.
+   Do steps 3 and 5 together: between them, links on the site point at
+   `/ainedu.org/…` on the new domain and break. After this, the old
+   `aaron-kr.github.io/ainedu.org/` address redirects to `ainedu.org` by itself.
+   `_config.local.yml` can then be deleted.
 
 ## 6. Check the live site
 

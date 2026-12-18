@@ -233,3 +233,13 @@ and the homework column at the start of each week.
 3. `0.##` showed "12." in Google Sheets; it is now the General format.
 4. Running the export script with `--help` treated it as an output folder and
    wrote a stray copy; deleted.
+
+**Follow-up, same day:** I asked for a 2/3/4-hour choice on the copy button, the
+hero picture, featured tools and a search on the 404 page, and why the local
+preview moved to `localhost:4000/ainedu.org`. The three blank templates are now
+public, view-only Google Sheets in my Drive behind a "Make a copy" button. The
+sub-folder comes from `baseurl: /ainedu.org`, which the GitHub preview address
+needs. `_config.local.yml` serves at the root locally, and GO-LIVE step 5 now
+covers Dreamhost and switching `baseurl` back to `""`. The AI's first chooser
+showed one button reading "2,3,4 hours": Jekyll's Liquid does not allow a filter
+inside a `for` tag. It caught this in its own screenshot.

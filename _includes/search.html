@@ -1,0 +1,55 @@
+<div class="search" data-index="{{ '/search.json' | relative_url }}"{% if include.from_path %} data-from-path="{{ site.baseurl }}"{% endif %}>
+  <label for="site-search"><span class="lang-en">Search tools and guides</span><span class="lang-ko" lang="ko">도구와 안내 검색</span></label>
+  <input id="site-search" type="search" autocomplete="off" spellcheck="false" placeholder="attendance, grading, 출석…" aria-describedby="search-count">
+  <p id="search-count" class="search-count" role="status" aria-live="polite"></p>
+  <ul class="search-results"></ul>
+</div>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling, input = box.querySelector('input'),
+    list = box.querySelector('.search-results'), count = box.querySelector('.search-count'), data = null, pending = null;
+  var ko = function () { return document.documentElement.getAttribute('data-lang') === 'ko'; };
+  var KIND = { tool: ['Tool', '도구'], page: ['Page', '페이지'], section: ['Section', '부분'] };
+  function load(cb) {
+    if (data) return cb();
+    fetch(box.getAttribute('data-index')).then(function (r) { return r.json(); }).then(function (d) {
+      data = d.map(function (x) { x.h = [x.t, x.tk, x.s, x.sk, x.g || ''].join(' ').toLowerCase(); x.ht = (x.t + ' ' + x.tk).toLowerCase(); return x; });
+      cb();
+    }).catch(function () { count.textContent = ''; });
+  }
+  function words(q) { return q.toLowerCase().split(/[\s\-_/.,]+/).filter(function (w) { return w.length > 1; }); }
+  function score(x, ws) {
+    var s = 0, n = 0;   // words that match count most; a typo in one word does not hide everything
+    for (var i = 0; i < ws.length; i++) {
+      var w = ws[i], hit = x.h.indexOf(w) >= 0, stem = !hit && w.length > 4 && x.h.indexOf(w.slice(0, 4)) >= 0;
+      if (!hit && !stem) continue;
+      n++; s += (hit ? 2 : 1) + (x.ht.indexOf(w) >= 0 || (stem && x.ht.indexOf(w.slice(0, 4)) >= 0) ? 3 : 0);
+    }
+    return n ? n * 10 + s + (x.k === 'tool' && x.st === 'ready' ? 1 : 0) : 0;
+  }
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function run() {
+    var ws = words(input.value); list.innerHTML = '';
+    if (!ws.length) { count.textContent = ''; return; }
+    var hits = data.map(function (x) { return [score(x, ws), x]; }).filter(function (p) { return p[0] > 0; })
+      .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8);
+    var k = ko();
+    count.textContent = hits.length ? (k ? hits.length + '개 결과' : hits.length + (hits.length === 1 ? ' result' : ' results')) : (k ? '결과가 없습니다. 다른 낱말로 찾아보세요.' : 'Nothing found. Try another word.');
+    hits.forEach(function (p) {
+      var x = p[1], t = (k && x.tk) ? x.tk : x.t, s = (k && x.sk) ? x.sk : x.s;
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="' + esc(x.u) + '"><span class="sk">' + KIND[x.k][k ? 1 : 0] + '</span> <b>' + esc(t) + '</b><span class="ss">' + esc(s) + '</span></a>';
+      list.appendChild(li);
+    });
+  }
+  input.addEventListener('input', function () { clearTimeout(pending); pending = setTimeout(function () { load(run); }, 120); });
+  input.addEventListener('focus', function () { load(function () {}); }, { once: true });
+  var base = box.getAttribute('data-from-path');
+  if (base !== null) {   // 404 page: search for the words in the missing address
+    var path = decodeURIComponent(location.pathname);
+    if (base && path.indexOf(base) === 0) path = path.slice(base.length);
+    var guess = path.replace(/\.(html?|php)$/, '').split('/').filter(Boolean).filter(function (w) { return w !== 'tools'; }).join(' ').replace(/[-_]+/g, ' ').trim();
+    if (guess) { input.value = guess; load(run); }
+  }
+})();
+</script>

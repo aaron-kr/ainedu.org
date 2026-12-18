@@ -1,0 +1,33 @@
+---
+permalink: /search.json
+layout: null
+sitemap: false
+---
+{%- assign out = "" | split: "" -%}
+[
+{%- assign tools = site.tools | sort: "order" -%}
+{%- for t in tools -%}
+{%- assign g = site.data.groups | where: "id", t.group | first -%}
+{"k":"tool","t":{{ t.title | jsonify }},"tk":{{ t.title_ko | jsonify }},"s":{{ t.summary | jsonify }},"sk":{{ t.summary_ko | jsonify }},"g":{{ g.en | append: " " | append: g.ko | jsonify }},"st":{{ t.status | jsonify }},"u":{{ t.url | relative_url | jsonify }}},
+{%- endfor -%}
+{%- assign kos = "Tools archive:도구 보관함|Guidelines:지침|AI guide for teachers:교사용 AI 안내|AI guide for students:학생용 AI 안내|Building tools with AI:AI로 도구 만들기|Tools:도구" | split: "|" -%}
+{%- assign pages = site.html_pages | where_exp: "p", "p.title" | where_exp: "p", "p.sitemap != false" -%}
+{%- for p in pages -%}
+{%- assign tk = "" -%}{%- for pair in kos -%}{%- assign kv = pair | split: ":" -%}{%- if kv[0] == p.title -%}{%- assign tk = kv[1] -%}{%- endif -%}{%- endfor -%}
+{"k":"page","t":{{ p.title | jsonify }},"tk":{{ tk | jsonify }},"s":{{ p.description | jsonify }},"sk":"","u":{{ p.url | relative_url | jsonify }}},
+{%- assign parts = p.content | split: '<h2 id="' -%}
+{%- for part in parts offset:1 -%}
+{%- assign id = part | split: '"' | first -%}
+{%- assign h = part | split: '</h2>' | first -%}
+{%- if h contains 'en="' -%}
+{%- assign en = h | split: 'en="' -%}{%- assign en = en[1] | split: '"' | first -%}
+{%- assign ko = h | split: 'ko="' -%}{%- assign ko = ko[1] | split: '"' | first -%}
+{%- elsif h contains 'class="lang-en"' -%}
+{%- assign en = h | split: 'class="lang-en">' -%}{%- assign en = en[1] | split: '</span>' | first -%}
+{%- assign ko = h | split: 'lang="ko">' -%}{%- assign ko = ko[1] | split: '</span>' | first -%}
+{%- else -%}{%- assign en = h | split: '>' | shift | join: '>' -%}{%- assign ko = "" -%}{%- endif -%}
+{"k":"section","t":{{ en | strip_html | jsonify }},"tk":{{ ko | strip_html | jsonify }},"s":{{ p.title | jsonify }},"sk":{{ tk | jsonify }},"u":{{ p.url | relative_url | append: "#" | append: id | jsonify }}},
+{%- endfor -%}
+{%- endfor -%}
+{"k":"page","t":"Home","tk":"홈","s":{{ site.description | jsonify }},"sk":"","u":{{ "/" | relative_url | jsonify }}}
+]

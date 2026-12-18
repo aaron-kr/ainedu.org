@@ -133,7 +133,15 @@ Choices behind it, from five real end-of-term sheets:
 - **Student view** with masked IDs, for sharing through `IMPORTRANGE`; the sheet itself is never shared.
 - Tested by computing a hand-made student in HyperFormula and by converting the demo in Google Sheets (formulas, 29 colour rules and freezes all survived).
 
-`sheet_copy` in the tool's front matter takes the ID of a public, blank Google Sheets copy of the template; when set, the page shows a **Make a copy** button (`docs.google.com/spreadsheets/d/<ID>/copy`).
+`sheet_copy` in the tool's front matter maps `2h`, `3h`, `4h` to public, blank Google Sheets copies of the templates in the owner's Drive ("anyone with the link can view"). The page's hour buttons switch the **Make a copy** link (`docs.google.com/spreadsheets/d/<ID>/copy`) and the download. After changing the generator, replace those three sheets' contents too (same file IDs), or the copy button hands out the old version.
+
+## Search and the 404 page
+
+`search.json` is built by Liquid: every tool, every page with a title, and each `<h2 id>` section of those pages (English and Korean). `_includes/search.html` loads it on first use and ranks by how many words match, so a typo in one word does not hide everything. It is on the Tools page and the 404 page; on the 404 page it searches the words of the missing address. The 404 page also has the hero picture and the featured tools.
+
+## Local preview
+
+`bundle exec jekyll serve --config _config.yml,_config.local.yml` serves at `localhost:4000/`, as on the real domain. Plain `jekyll serve` uses the GitHub preview's `/ainedu.org` sub-folder.
 
 ## Ideas for later
 

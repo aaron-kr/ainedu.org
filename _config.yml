@@ -4,9 +4,10 @@ description: Free tools and plain guidance for teachers and students who want AI
 author: Aaron Snowberger
 og_image: /assets/img/og.jpg
 
-# Turn these on when the ainedu.org domain points at GitHub Pages (see SITE-DESIGN.md)
 # Served at aaron-kr.github.io/ainedu.org until the ainedu.org domain points here.
 # Then: url: "https://ainedu.org" and baseurl: "" (see GO-LIVE.md, step 5).
+# Locally, serve at localhost:4000/ with:
+#   bundle exec jekyll serve --config _config.yml,_config.local.yml
 url: "https://aaron-kr.github.io"
 baseurl: "/ainedu.org"
 
@@ -25,4 +26,4 @@ defaults:
   - scope: { path: "" }
     values: { layout: default }
 
-exclude: [README.md, SITE-DESIGN.md, GO-LIVE.md, AI_LOG.md, LICENSE-CONTENT.md, scripts, Gemfile, Gemfile.lock]
+exclude: [README.md, _config.local.yml, SITE-DESIGN.md, GO-LIVE.md, AI_LOG.md, LICENSE-CONTENT.md, scripts, Gemfile, Gemfile.lock]
