@@ -49,10 +49,12 @@ Or open `pre_archive_cleanup.ipynb`, which runs the same steps cell by cell. You
 | `SHRINK` | JPEG photos over 500 KB, resized to 2000 px; a photo is replaced only if this saves 20% or more | in the plan |
 | `TOJPG` | BMP and TIFF files, and photo-like PNGs outside code projects, saved as JPEG | in the plan |
 | `DELETE` | `build`, `dist`, `out`, `_site`, `bin`, `obj` folders inside code projects; `.exe`, `.o`, `.class` files | *review* |
-| `DELETE` | Exact copies of a file over 1 MB in the same class (the one with the shortest path is kept) | *review* |
+| `DELETE` | Exact copies of a file over 1 MB inside one repo (the one with the shortest path is kept) | *review* |
 | `GITLOG` | A repo's `.git` over 5 MB: the commit history is written to `GIT_HISTORY.txt`, then `.git` is removed | *review* |
 
 The savings for photos are estimated by shrinking a sample of each class in memory.
+
+The same file in *different* students' folders, or in two snapshots of a class (midterm and final), is never offered for deletion: it is part of each submission, and identical work from two students is something you may want to see. The scan counts these as "same file, several folders (kept)". It also counts sign-in files (`credentials.json`, `token.json`, `.env`), which should be moved out before you ZIP anything.
 
 ## Archive
 

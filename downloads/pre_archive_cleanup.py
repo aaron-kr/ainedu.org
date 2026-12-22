@@ -84,6 +84,9 @@ JUNK_FILE_EXT = {  # compiler / IDE intermediates
 }
 REVIEW_FILE_EXT = {".exe", ".o", ".class", ".dll", ".so", ".a", ".lib", ".out"}
 
+# Reported, never deleted: they should not travel inside an archive or a ZIP.
+SECRET_NAMES = {"credentials.json", "token.json", ".env", "id_rsa", "id_ed25519", "service_account.json"}
+
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 VIDEO_EXT = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v", ".wmv"}
 NO_DEFLATE_EXT = IMAGE_EXT | VIDEO_EXT | {".zip", ".7z", ".rar", ".gz", ".mp3",
@@ -184,6 +187,26 @@ def in_code_repo(dirpath: str, root: str, cache: dict) -> bool:
     return result
 
 
+def repo_root(dirpath: str, root: str, cache: dict) -> str | None:
+    """Nearest folder at or above dirpath (below root) that holds .git, else None."""
+    d, seen = dirpath, []
+    while True:
+        if d in cache:
+            result = cache[d]
+            break
+        seen.append(d)
+        if os.path.isdir(os.path.join(d, ".git")):
+            result = d
+            break
+        if os.path.normcase(d) == os.path.normcase(root) or os.path.dirname(d) == d:
+            result = None
+            break
+        d = os.path.dirname(d)
+    for x in seen:
+        cache[x] = result
+    return result
+
+
 def has_vs_markers(path: str) -> bool:
     for _, _, fs in os.walk(path):
         if any(os.path.splitext(f)[1].lower() in VS_MARKERS for f in fs):
@@ -268,6 +291,9 @@ def scan(root: str, max_edge: int, min_image_kb: int, quality: int, dup_min_mb: 
             totals[c][1] += size
             low = f.lower()
             ext = os.path.splitext(low)[1]
+            if low in SECRET_NAMES or ext in {".pem", ".key"} or low.startswith("client_secret"):
+                report[c]["sign-in/secret files: move out"][0] += 1
+                report[c]["sign-in/secret files: move out"][1] += size
             if low in JUNK_FILE_NAMES or f.startswith("~$") or f.startswith(".~lock."):
                 plan.add(True, "DELETE", rel, "os-junk", c, size, size)
                 stats[c]["os-junk"][0] += 1
@@ -370,6 +396,7 @@ def scan(root: str, max_edge: int, min_image_kb: int, quality: int, dup_min_mb: 
 
     # --- exact duplicates (same size, then same SHA-256), within one class
     planned = {r[2] for r in plan.rows if r[0] and r[1] == "DELETE"}
+    root_cache: dict = {}
     for size, items in by_size.items():
         if len(items) < 2:
             continue
@@ -385,11 +412,24 @@ def scan(root: str, max_edge: int, min_image_kb: int, quality: int, dup_min_mb: 
         for (c, _), rels in hashes.items():
             if len(rels) < 2:
                 continue
-            rels.sort(key=lambda r: (r.count(os.sep), len(r)))
-            for r in rels[1:]:
-                plan.add(False, "DELETE", r, "duplicate (review)", c, size, size, f"same as: {rels[0]}")
-                stats[c]["duplicate (review)"][0] += 1
-                stats[c]["duplicate (review)"][1] += size
+            # Only copies inside one repo are safe to drop. The same file in two
+            # students' folders (a starter file, or one copied from another) or in
+            # two snapshots of a class (midterm / FINAL) is part of each submission.
+            units = defaultdict(list)
+            for r in rels:
+                units[repo_root(os.path.join(root, os.path.dirname(r)), root, root_cache)].append(r)
+            kept = len(rels) - sum(len(g) - 1 for u, g in units.items() if u is not None)
+            if kept > 1:
+                report[c]["same file, several folders (kept)"][0] += 1
+                report[c]["same file, several folders (kept)"][1] += size * (kept - 1)
+            for unit, group in units.items():
+                if unit is None or len(group) < 2:
+                    continue
+                group.sort(key=lambda r: (r.count(os.sep), len(r)))
+                for r in group[1:]:
+                    plan.add(False, "DELETE", r, "duplicate (review)", c, size, size, f"same as: {group[0]}")
+                    stats[c]["duplicate (review)"][0] += 1
+                    stats[c]["duplicate (review)"][1] += size
 
     return plan, stats, totals, git, report
 

@@ -270,3 +270,28 @@ runs on made-up data.
    `Classes/`. The example now says `D:/Teaching/…`.
 2. See the ainedu-tools log for the tool's own fixes (Visual Studio folders,
    re-encoding on a second run).
+
+## Excuse finder; safer duplicates in the clean-up — 2026-12-22
+
+**Tool(s) used:** Claude Code (Opus 5.5), Python 3.14, openpyxl, Jekyll, headless Chrome.
+
+**What I asked for:** A tool to go back through a term's KakaoTalk chats and
+email and confirm excused absences, which usually takes me hours; a local Gmail
+script like the Classroom collector.
+
+**What I changed or rejected, and why:**
+- **Tool page `excuse-finder`** in Attendance, before the attendance check, with
+  `excuse_finder.py` and `gmail_fetch.py` in `downloads/`. The picture comes from
+  `scripts/shot_excuses.py` (three made-up chats in the KakaoTalk export format).
+- The page reports how it did on one real term, checked against a full reading:
+  12 of 12 requests, one false alarm, one photo-only message missed.
+- **Pre-archive clean-up**: duplicates are now dropped only inside one repo. In a
+  real term many "duplicates" were the same file in different students' repos or
+  in a midterm and a final snapshot of the class. The page explains why, and that
+  sign-in files are now reported.
+
+**Something the AI got wrong that I had to catch:**
+1. Drawing the picture showed "November 4 and 5" giving only 4 November; the
+   follow-on day was read only after day-first dates. Fixed before publishing.
+2. See the ainedu-tools log for the parser's other first-version mistakes and for
+   two moments when student identifiers reached the AI's screen.
