@@ -1,0 +1,98 @@
+{
+  "name": "ML / data science team project (proposal, 4 notebooks, report, slides, talk)",
+  "readme_template": "ml-team-project.README.md",
+  "partial": 0.75,
+  "teacher_weight": 0.6,
+  "talk_full_at": 4.5,
+  "talk_points": 25,
+  "extra_points": 5,
+  "extra": "(streamlit|gradio|flask|fastapi|demo_?app|(^|/)app\\.py$|index\\.html$|\\.apk$)",
+  "extra_note": "built an app or demo",
+  "items": [
+    {
+      "key": "readme",
+      "label": "README",
+      "points": 5,
+      "kind": "readme",
+      "min_lines": 5
+    },
+    {
+      "key": "proposal",
+      "label": "Proposal",
+      "points": 5,
+      "name": "제안서|proposal|계획서",
+      "ext": [
+        ".pdf",
+        ".docx",
+        ".hwp",
+        ".hwpx",
+        ".md",
+        ".pptx"
+      ],
+      "content": "제안서|제안 배경|proposal"
+    },
+    {
+      "key": "eda",
+      "label": "EDA",
+      "points": 10,
+      "kind": "notebook",
+      "name": "eda|탐색",
+      "content": "\\.describe\\(|\\.info\\(|heatmap|countplot|\\.hist\\(|\\.corr\\("
+    },
+    {
+      "key": "model",
+      "label": "Model choice",
+      "points": 10,
+      "kind": "notebook",
+      "name": "first.?train|baseline|모델|training|model",
+      "content": "RandomForest|LogisticRegression|XGB|LGBM|SVC|DecisionTree|Sequential|KNeighbors|GradientBoosting|resnet|efficientnet"
+    },
+    {
+      "key": "features",
+      "label": "Features",
+      "points": 10,
+      "kind": "notebook",
+      "name": "feature|특징|특성",
+      "content": "feature_importances_|SelectKBest|PolynomialFeatures|OneHotEncoder|StandardScaler|ImageDataGenerator|augment"
+    },
+    {
+      "key": "final",
+      "label": "Final tuning",
+      "points": 10,
+      "kind": "notebook",
+      "name": "final.?tun|최종|tuning|튜닝",
+      "not": "feature",
+      "content": "GridSearchCV|RandomizedSearchCV|optuna|cross_val_score|keras_tuner|kerastuner"
+    },
+    {
+      "key": "report",
+      "label": "Report",
+      "points": 15,
+      "name": "report|보고서",
+      "not": "present|발표|ppt|slide",
+      "ext": [
+        ".pdf",
+        ".docx",
+        ".hwp",
+        ".hwpx",
+        ".md"
+      ],
+      "min_chars": 3000,
+      "needs": "역할|기여|담당|role|contribut",
+      "needs_note": "report: no member roles found (check)"
+    },
+    {
+      "key": "slides",
+      "label": "Slides",
+      "points": 10,
+      "name": "present|발표|ppt|slide|deck",
+      "ext": [
+        ".pptx",
+        ".ppt",
+        ".pdf",
+        ".key"
+      ],
+      "links": "docs\\.google\\.com/presentation|canva\\.com|gamma\\.app|miricanvas"
+    }
+  ]
+}

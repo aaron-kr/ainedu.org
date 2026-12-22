@@ -3,6 +3,7 @@
     python final_sheet.py SEMESTER_FOLDER                 # every class in SEMESTER_FOLDER/attendance_classes.json
     python final_sheet.py SEMESTER_FOLDER --only ClassA
     python final_sheet.py SEMESTER_FOLDER --only ClassA --keep-edits   # refresh marks inside a FINAL file you edited
+    python final_sheet.py SEMESTER_FOLDER --only ClassA --rebuild      # new layout, keeps names, typed scores, notes, Settings
     python final_sheet.py SEMESTER_FOLDER --restyle                    # colours only, nothing else changes
 
 Writes <class folder>/FINAL_attendance_<class>.xlsx (names: keep it private) with, left to right:
@@ -114,7 +115,7 @@ def read_homework(folder, cfg, students, class_dir=None):
                     if k == 'email': v = v.split('@')[0]
                     acc.setdefault(v.lower(), sid); names.setdefault(norm(v), sid); names.setdefault(tokens_key(v), sid)
     main_cols, bonus_cols, marks, unmatched, sources = [], [], collections.defaultdict(dict), 0, []
-    fuzzy = set()
+    fuzzy = set(); accounts = {}                          # student number -> account seen in a homework file
     def place(title, role):
         """Which column an assignment goes to: (list, key)."""
         key = norm(title)
@@ -152,6 +153,10 @@ def read_homework(folder, cfg, students, class_dir=None):
         keys = {t: place(t[len(strip):] if strip and t.startswith(strip) else t, src.get('role', 'main')) for t in titles}
         got = miss = 0
         found = {}
+        for _d in (Path(__file__).resolve().parent, Path(__file__).resolve().parents[1]): sys.path.insert(0, str(_d))
+        try: from teachers import is_teacher
+        except ImportError: is_teacher = lambda name: False
+        rows = [r for r in rows if not is_teacher(r.get(src.get('account', 'account')))]   # your own accounts
         for i, r in enumerate(rows):
             sid = (r.get(src.get('id', 'id')) or '').strip()
             if sid not in ids:
@@ -174,13 +179,15 @@ def read_homework(folder, cfg, students, class_dir=None):
             if not sid:
                 miss += 1; continue
             got += 1
+            a = (r.get(src.get('account', 'account')) or '').strip()
+            if a and not re.fullmatch(r'\d{6,}', a): accounts.setdefault(sid, a)
             for t in titles:
                 v = HW_MARK.get((r.get(t) or '').strip(), '')
                 k = keys[t]
                 if RANK[v] > RANK.get(marks[sid].get(k, ''), 0): marks[sid][k] = v
         unmatched += miss
         sources.append((src['file'], src.get('role', 'main'), got, miss))
-    return main_cols, bonus_cols, marks, sources, fuzzy
+    return main_cols, bonus_cols, marks, sources, fuzzy, accounts
 
 # ---------------------------------------------------------------- tests
 def read_tests(folder, cfg, students, sheet_rows):
@@ -204,6 +211,8 @@ def read_tests(folder, cfg, students, sheet_rows):
             for st in students:
                 r = by.get(st['id'])
                 vals[st['id']] = {k: (num(r.get(c)) if r and c else None) for k, c in cols.items()}
+                if rows and not isinstance(vals[st['id']].get(t['score']), (int, float)):
+                    vals[st['id']][t['score']] = 0; vals[st['id']]['_none'] = True   # nothing submitted: 0 (red)
         else:
             for st in students:
                 vals[st['id']] = {k: (num(cell(sheet_rows, st['row'], col_index(c))) if st['row'] is not None else None)
@@ -213,7 +222,8 @@ def read_tests(folder, cfg, students, sheet_rows):
             sc = v.get(t['score'])
             if isinstance(sc, (int, float)) and scale != 1: v[t['score']] = round(sc * scale, 2)
         tests.append({'name': t['name'], 'kind': t.get('kind', 'FIN'), 'manual': bool(t.get('manual')), 'parts': parts, 'score': t['score'],
-                      'max': t.get('max', 100), 'vals': vals, 'found': sum(1 for v in vals.values() if isinstance(v.get(t['score']), (int, float)))})
+                      'max': t.get('max', 100), 'vals': vals, 'from_file': bool(t.get('file')),
+                      'found': sum(1 for v in vals.values() if isinstance(v.get(t['score']), (int, float)) and not v.get('_none'))})
     return tests
 
 def num(v):
@@ -239,7 +249,10 @@ ZEBRA = 'F1F5F9'
 MARK = {'blue': ('1D4ED8', True, False), 'red': ('DC2626', True, False), 'grey': ('9CA3AF', False, True)}
 LEGEND = ('attendance: red / absent, yellow x late, blue e excused, purple ◆ · blue bold mark with a blue edge = change the system, '
           'red bold mark with a red edge = update your sheet, grey italic = no attendance in the system that day · '
+          'homework: o done, ~ half, \\ not turned in (pink) · a red test score = 0 (nothing submitted: check) · '
           'total and grade: green 90+, yellow 80s, orange 70s, red 60s, black under 60')
+HW_NONE = 'FBCFE8'                                                              # \ not turned in
+ZERO = ('DC2626', 'FFFFFF')                                                     # a test score of 0
 
 def mark_change(c, col):
     """Show a change marker on an attendance cell without using its background."""
@@ -261,7 +274,7 @@ def layout(ws):
         if s(ws.cell(r, 2).value): last = r
         else: break
     weeks = [j for j in att if re.fullmatch(r'W\d+', s(ws.cell(2, j).value))]
-    return {'att': att, 'hw': [j for j in lab if kind[j] in ('H', 'BON')], 'weeks': weeks, 'total': find('Total'),
+    return {'att': att, 'hw': [j for j in lab if kind[j] in ('H', 'BON')], 'tests': [j for j in lab if kind[j] in ('MID', 'FIN', 'PROJ')], 'weeks': weeks, 'total': find('Total'),
             'grade': find('Grade'), 'id': find('ID') or 2, 'first': first, 'last': last, 'ncol': max(lab), 'lab': lab, 'kind': kind}
 
 def style_sheet(ws):
@@ -287,6 +300,14 @@ def style_sheet(ws):
         a, b = CL(L_['att'][0]), CL(L_['att'][-1]); rng = f'{a}{r0}:{b}{r1}'
         for mark, rgb in CF_ATT.items():
             ws.conditional_formatting.add(rng, FormulaRule(formula=[f'{a}{r0}="{mark}"'], fill=fill(rgb), stopIfTrue=True))
+    # homework not turned in, and test scores of 0
+    for j in L_['hw']:
+        a = f'{CL(j)}{r0}'
+        ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'{a}="\\"'], fill=fill(HW_NONE), stopIfTrue=True))
+    for j in L_['tests']:
+        a = f'{CL(j)}{r0}'
+        ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'AND(ISNUMBER({a}),{a}=0)'], fill=fill(ZERO[0]),
+                                                                      font=Font(color=ZERO[1], bold=True), stopIfTrue=True))
     # total and grade bands
     if L_['total']:
         t = f'{CL(L_["total"])}{r0}'
@@ -348,7 +369,11 @@ def build(cls, folder, out_path=None):
     known = {st['id'] for st in students}
     for sid, (nm, _) in att['rows'].items():                  # in the system only: add at the end
         if sid not in known: students.append({'id': sid, 'name': nm, 'row': None, 'keep': {}, 'system_only': True})
-    main_cols, bonus_cols, hw, sources, fuzzy = read_homework(folder, fin, students, folder / cfg.get('folder', '.'))
+    main_cols, bonus_cols, hw, sources, fuzzy, accounts = read_homework(folder, fin, students, folder / cfg.get('folder', '.'))
+    keep = list((fin.get('keep_cols') or {}).keys())
+    if accounts and not any('git' in k.lower() or 'account' in k.lower() for k in keep):
+        keep.append('GitHub')                                  # names and accounts side by side, to check in one sheet
+        for st in students: st['keep'].setdefault('GitHub', accounts.get(st['id']))
     tests = read_tests(folder, fin, students, sheet_rows)
     n_hours = len(att['dates']) * att['hours']
     W = dict({'att': 20, 'hw': 20, 'mid': 30, 'fin': 30, 'proj': 0}, **fin.get('weights', {}))
@@ -377,7 +402,6 @@ def build(cls, folder, out_path=None):
     se.column_dimensions['A'].width = 44
 
     # ---- column plan ----
-    keep = list((fin.get('keep_cols') or {}).keys())
     cols = [('No', 'id', None), ('ID', 'id', None), ('Name', 'id', None)] + [(k, 'id', None) for k in keep] + [('Abs', 'abs', None)]
     c_att0 = len(cols) + 1
     for d in att['dates']:
@@ -442,8 +466,8 @@ def build(cls, folder, out_path=None):
             c = ws.cell(r, c_att0 + k, ac.PERIOD_SHOW[f]); c.alignment = Alignment(horizontal='center')
             if col: mark_change(c, col)
         for i, (k, t) in enumerate(main_cols):
-            v = hw.get(sid, {}).get(k, '')
-            ws.cell(r, c_hw0 + i, v or None).alignment = Alignment(horizontal='center')
+            v = hw.get(sid, {}).get(k, '') or '\\'                  # no file found = not turned in
+            ws.cell(r, c_hw0 + i, v).alignment = Alignment(horizontal='center')
         for i, (k, t) in enumerate(bonus_cols):
             v = hw.get(sid, {}).get(k, '')
             ws.cell(r, c_bon0 + i, v or None).alignment = Alignment(horizontal='center')
@@ -477,8 +501,12 @@ def build(cls, folder, out_path=None):
         notes = []
         if st.get('system_only'): notes.append('only in the system')
         if main_cols and not hw.get(sid): notes.append('no homework record: check the account')
+        held = [f for f, *_ in out if f != 'N']
+        if held and sum(f == 'A' for f in held) >= 0.8 * len(held): notes.append('absent from almost every class (dropped?)')
+        none = [t['name'] for t in tests if t['vals'].get(sid, {}).get('_none')]
+        if none: notes.append('nothing submitted (0): ' + ', '.join(none))
         if sid in fuzzy: notes.append('homework matched by a similar account or name: check')
-        missing = [t['name'] for t in tests if not t.get('manual') and not isinstance(t['vals'].get(sid, {}).get(t['score']), (int, float))]
+        missing = [t['name'] for t in tests if not t.get('manual') and not t['vals'].get(sid, {}).get('_none') and not isinstance(t['vals'].get(sid, {}).get(t['score']), (int, float))]
         if missing: notes.append('no score: ' + ', '.join(missing))
         ws.cell(r, C['Note'], '; '.join(notes) or None)
         for k, (f, col, m, sv) in enumerate(out):
@@ -593,6 +621,69 @@ def keep_edits(cls, folder):
     wb.save(path)
     return dict(r, path=path, copied=copied, new_cols=new_cols, missing_rows=missing_rows, backup=bk)
 
+TYPED = ('Name', 'No')                                  # columns you fill in by hand
+
+def rebuild(cls, folder):
+    """A fresh layout (new columns, new marks) that keeps what you typed in your FINAL file: names, scores of tests
+    you type yourself (manual or from your sheet), extra note text and the Settings values. Attendance, homework
+    and CSV test scores come fresh from their sources. Your old file is backed up first."""
+    import openpyxl, tempfile
+    cfg = dict(cls); path = final_path(cfg, folder)
+    if not path.exists(): return dict(build(cls, folder), kept=0, backup=None, lost=[])
+    bk = backup(path)
+    old = openpyxl.load_workbook(path)
+    tmp = Path(tempfile.mkdtemp()) / path.name
+    r = build(cls, folder, out_path=tmp)
+    new = openpyxl.load_workbook(tmp)
+    fin = cfg.get('final', {})
+    typed_tests = {t['name'] for t in fin.get('tests', []) if t.get('manual') or not t.get('file')}
+    def keys(ws):
+        out, grp = {}, ''
+        for j in range(1, ws.max_column + 1):
+            k = s(ws.cell(5, j).value); grp = s(ws.cell(2, j).value) or (grp if k in ('MID', 'FIN', 'PROJ', 'N') else '')
+            out[j] = (grp, s(ws.cell(4, j).value))
+        return out
+    wo, wn = old['FINAL'], new['FINAL']
+    ko, kn = keys(wo), keys(wn); where = {v: j for j, v in ko.items()}
+    Lo, Ln = layout(wo), layout(wn)
+    rows_o = {clean_id(wo.cell(rr, Lo['id']).value): rr for rr in range(Lo['first'], Lo['last'] + 1)}
+    kept = 0
+    for rr in range(Ln['first'], Ln['last'] + 1):
+        ro = rows_o.get(clean_id(wn.cell(rr, Ln['id']).value))
+        if not ro: continue
+        for j, (grp, lab) in kn.items():
+            jo = where.get((grp, lab))
+            if not jo: continue
+            ov = wo.cell(ro, jo).value; nv = wn.cell(rr, j).value
+            if ov in (None, '') or (isinstance(ov, str) and ov.startswith('=')): continue
+            typed_over = isinstance(nv, str) and nv.startswith('=')        # a number you typed over one of our formulas
+            if lab in TYPED or grp in typed_tests or typed_over or (lab in fin.get('keep_cols', {}) and nv in (None, '')):
+                if s(ov) != s(nv): wn.cell(rr, j).value = ov; kept += 1
+            elif lab == 'Note':                                   # your own words in the note stay
+                mine = [x for x in s(ov).split('; ') if x and x not in s(nv).split('; ') and not re.match(
+                    r'(no homework record|homework matched|no score|only in the system|absent from|nothing submitted)', x)]
+                if mine: wn.cell(rr, j).value = '; '.join([x for x in [s(nv)] + mine if x]); kept += 1
+    for j, key in kn.items():                                    # row 6 (full marks, weights) typed over formulas
+        jo = where.get(key)
+        if not jo: continue
+        ov, nv = wo.cell(6, jo).value, wn.cell(6, j).value
+        if ov not in (None, '') and not str(ov).startswith('=') and s(ov) != s(nv): wn.cell(6, j).value = ov; kept += 1
+    so, sn = old['Settings'], new['Settings']                     # your weights, costs and cutoffs
+    lab_o = {s(so.cell(i, 1).value): so.cell(i, 2).value for i in range(1, so.max_row + 1) if s(so.cell(i, 1).value)}
+    for i in range(1, sn.max_row + 1):
+        k = s(sn.cell(i, 1).value)
+        if k in lab_o and lab_o[k] is not None and not str(lab_o[k]).startswith('=') and s(lab_o[k]) != s(sn.cell(i, 2).value):
+            sn.cell(i, 2).value = lab_o[k]; kept += 1
+    lost = sorted({f'{g} {l}'.strip() for (g, l) in ko.values()} - {f'{g} {l}'.strip() for (g, l) in kn.values()})
+    extra = [n for n in old.sheetnames if n not in new.sheetnames]   # your own tabs (and Project) come along as values
+    for n in extra:
+        src, dst = old[n], new.create_sheet(n)
+        for row in src.iter_rows():
+            for c in row:
+                if c.value is not None: dst.cell(c.row, c.column, c.value)
+    new.save(path)
+    return dict(r, path=path, kept=kept, backup=bk, lost=lost, tabs=extra)
+
 def restyle(cls, folder):
     import openpyxl
     path = final_path(dict(cls), folder)
@@ -610,6 +701,12 @@ def main():
         if '--restyle' in sys.argv:
             r = restyle(cls, folder)
             print(f"== {r['name']}: restyled {r['rows']} rows in place (backup in {r['backup'].parent})"); continue
+        if '--rebuild' in sys.argv:
+            r = rebuild(cls, folder); done.append(r)
+            print(f"== {r['name']}: rebuilt with {r['students']} students, {r['hw']} homework columns; kept {r['kept']} cells you typed"
+                  + (f"; backup in {r['backup'].parent}" if r.get('backup') else ''))
+            if r['lost']: print(f"     columns in your file that the new layout lacks: {len(r['lost'])} (their values are in the backup)")
+            continue
         if '--keep-edits' in sys.argv:
             r = keep_edits(cls, folder); done.append(r)
             print(f"== {r['name']}: kept your edits, refreshed {r['copied']} attendance / homework / GitHub cells"

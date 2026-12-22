@@ -50,11 +50,11 @@ It is the last week. The attendance is in two places, the homework in three, the
 
 | Block | What it holds |
 |---|---|
-| **No, ID, Name** | from your own sheet, in its order, plus any columns you name (GitHub account, team). Students only in the system come last. |
+| **No, ID, Name, GitHub** | from your own sheet, in its order, plus any columns you name (team). When a homework file has GitHub accounts, a GitHub column is added next to the name, so names and accounts can be checked in one place. The name is found even when the school export puts it left of the student number. Students only in the system come last. |
 | **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Absences red, lates yellow, excused blue, `◆` purple. Changes by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences) show in the mark itself: **blue bold** with a blue edge = change the system, **red bold** = update your sheet, grey italic = the system has no attendance that day. A darker line frames each week. |
-| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. A student with no record at all says so in the Note column. |
+| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. No file found is `\` (pink), never a blank. A student with no record at all says so in the Note column. |
 | **Bonus work** | assignments with "bonus" in the title, and extra Classroom work that matches no homework column. It can only add points. |
-| **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. |
+| **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. A test read from a CSV with no row for a student (nothing submitted) gets 0, and every 0 is red, so you know where to check. |
 | **Points** | absences, lates, attendance points, homework, bonus, midterm, final, project. |
 | **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total. |
 | **Grade** | the letter from the cut-offs, or F when absences reach the limit. |
@@ -78,9 +78,12 @@ Typed in scores or changed the weights in row 6? A rebuild would overwrite that.
 ```
 python final_sheet.py "path/to/semester" --only ClassA --keep-edits   # new attendance, homework and GitHub cells, by student number
 python final_sheet.py "path/to/semester" --restyle                    # the colours only
+python final_sheet.py "path/to/semester" --only ClassA --rebuild      # a new layout that keeps what you typed
 ```
 
 `--keep-edits` builds a fresh sheet aside and copies only the attendance, homework and GitHub cells into your file, matched by student number and by column title. Your scores, weights, formulas and extra columns stay. Columns that are new in the fresh build are listed; rebuild to add them.
+
+`--rebuild` is for a new layout (a GitHub column, new tests, new marks). It builds a fresh sheet and brings back what you typed: names, the scores of tests you type yourself, your own words in the Note column, any number typed over one of the formulas (row-6 weights, a final score), the Settings values and any extra tabs (such as the [team project check]({{ '/tools/project-check/' | relative_url }})'s Project tab, as values). Attendance, homework and CSV scores come fresh from their files.
 
 ## Matching students across files
 

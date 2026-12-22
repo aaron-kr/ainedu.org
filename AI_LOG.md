@@ -411,3 +411,20 @@ comment and "ut-" in "cut-offs"; both reworded.
 - SITE-DESIGN: the script-tool picture scripts.
 **Something the AI got wrong that I had to catch:** the export guard stopped `sql_grade.py` on
 "users/privileges/files" (looks like a path); reworded.
+
+## Grade check, team project check, final-sheet layout — 2026-12-22 (night)
+
+**Tool(s) used:** Claude Code (Opus 5.5), Python 3.14, Excel (recalculating copies), Chrome headless.
+**What I asked for:** a tool to check grade distributions and scores that do not fit (cheating signs);
+a way to score team projects (repo parts + presentation ratings, generously, same score per team until
+the team-member feedback is in); names and GitHub accounts in the same final sheet; `\` for missing
+homework; 0 in red when nothing was submitted.
+**What I changed or rejected, and why:**
+- New `_tools/grade-check.md` (exams, order 14.7) and `_tools/project-check.md` (repos, order 10.5),
+  with `downloads/grade_check.py`, `project_check.py`, `ml-team-project.json` and `teachers.py`
+  (the teacher's own accounts are never counted as students; the real account names stay in the private config).
+- `scripts/shot_grades.py` draws both pictures from real runs on made-up data.
+- `_tools/final-sheet.md`: the GitHub column, `\` for missing homework, red zeros, and `--rebuild`.
+**Something the AI got wrong that I had to catch:** the first project tab wrote its header one row
+too low, so the first team overwrote the points row; found when the recalculated scores came out wrong.
+

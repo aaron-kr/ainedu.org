@@ -75,7 +75,7 @@ Every tool picture is real output: `downloads/make_demo_data.py` builds a made-u
 
 To redo them after a tool changes: run `make_demo_data.py`, run each notebook with `scripts/run_tool.py`, then draw the pictures with `scripts/make_shots.py`. The instructions are at the top of each script.
 
-Script tools have their own picture scripts (`scripts/shot_*.py`), each a real run on made-up data. `shot_final.py` draws the FINAL sheet with the same conditional colours as the workbook (marks red / yellow / blue / purple, changes as coloured bold text, banded total and grade, zebra rows, week lines). `shot_sql.py` needs a local throwaway MariaDB on port 3399 (see the SQL exam grader page): it writes five made-up repos with typical mistakes and grades them with the demo exam in `downloads/demo-shop.*`.
+Script tools have their own picture scripts (`scripts/shot_*.py`), each a real run on made-up data. `shot_final.py` draws the FINAL sheet with the same conditional colours as the workbook (marks red / yellow / blue / purple, changes as coloured bold text, banded total and grade, zebra rows, week lines). `shot_sql.py` needs a local throwaway MariaDB on port 3399 (see the SQL exam grader page): it writes five made-up repos with typical mistakes and grades them with the demo exam in `downloads/demo-shop.*`. `shot_grades.py` draws two: the grade check on 32 made-up students (a CSV run with `--out` so nothing goes to the private folder) and the team project check on four made-up git repos with made-up talk ratings.
 
 ## The slides
 

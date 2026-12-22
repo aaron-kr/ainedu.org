@@ -289,7 +289,10 @@ def comment_points(chk, text):
 
 # ---------------------------------------------------------------- repos and files
 def repos(folder, prefix):
-    return sorted(p for p in Path(folder).iterdir() if p.is_dir() and p.name.startswith(prefix))
+    for _d in (Path(__file__).resolve().parent, Path(__file__).resolve().parents[1]): sys.path.insert(0, str(_d))
+    try: from teachers import is_teacher                  # your own accounts are never graded as students
+    except ImportError: is_teacher = lambda name: False
+    return sorted(p for p in Path(folder).iterdir() if p.is_dir() and p.name.startswith(prefix) and not is_teacher(p.name[len(prefix):]))
 
 def account_ids(folder):
     p = Path(folder) / 'account_fixes.csv'
@@ -412,8 +415,8 @@ def cmd_homework(folder, prefix, start, min_lines=10, grace_days=28, exclude=Non
     for acc, v in per.items():
         marks = ['o' if not late else '~' for late in sorted(v['good'])][:full]
         row = {'account': acc, 'id': ids.get(acc.lower(), '')}
-        for i in range(full): row[f'SQL{i + 1}'] = marks[i] if i < len(marks) else ''
-        row['ERD'] = 'o' if v['imgs'] >= erd_images else ('~' if v['imgs'] else '')
+        for i in range(full): row[f'SQL{i + 1}'] = marks[i] if i < len(marks) else '\\'     # \\ = not turned in
+        row['ERD'] = 'o' if v['imgs'] >= erd_images else ('~' if v['imgs'] else '\\')
         late = sum(v['good']); notes = []
         if late: notes.append(f'{late} files uploaded more than {grace_days} days after the week')
         if v['short']: notes.append(f"{v['short']} near-empty files not counted")

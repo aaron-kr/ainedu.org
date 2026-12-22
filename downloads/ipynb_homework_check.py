@@ -38,6 +38,12 @@ Output, written into <folder>:
 
 The console shows counts only, never names.
 """
+import sys as _sys
+from pathlib import Path as _P
+for _d in (_P(__file__).resolve().parent, _P(__file__).resolve().parents[1]): _sys.path.insert(0, str(_d))
+try: from teachers import is_teacher
+except ImportError: is_teacher = lambda name: False
+
 import argparse
 import collections
 import csv
@@ -328,6 +334,7 @@ def main():
         links = {}
         for d in dirs:
             repos = [r for r in d.iterdir() if r.is_dir() and (r / ".git").exists()]
+            repos = [r for r in repos if not is_teacher(r.name)]          # your own accounts: never a student
             prefix = ""
             if len(repos) > 1:
                 cp = _os.path.commonprefix([r.name for r in repos])

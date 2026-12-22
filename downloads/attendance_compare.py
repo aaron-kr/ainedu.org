@@ -181,7 +181,16 @@ def name_column(rows, hdr, idc):
     if hdr is not None:
         for j, c in enumerate(rows[hdr]):
             if s(c).replace(' ', '') in ('성명', '이름', 'Name'): return j
-    return idc + 1
+    # no exact header: the column next to the student numbers that holds the most name-like text
+    # (some school exports put the name to the left, under "학과 / 이름(학번)")
+    looks = lambda v: bool(re.fullmatch(r'[가-힣]{2,5}|[A-Za-z][A-Za-z .,\'-]{2,40}', s(v)))
+    sid_rows = [i for i, r in enumerate(rows) if idc < len(r) and re.fullmatch(r'\d{6,}(\.0)?', s(r[idc]))]
+    best, score = idc + 1, 0
+    for j in (idc + 1, idc - 1, idc + 2, idc - 2):
+        if j < 0: continue
+        n = sum(1 for i in sid_rows if j < len(rows[i]) and looks(rows[i][j]))
+        if n > score: best, score = j, n
+    return best
 
 # ---------------------------------------------------------------- reducing marks
 def reduce(vals):
