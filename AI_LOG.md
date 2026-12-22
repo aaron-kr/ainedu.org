@@ -309,3 +309,19 @@ described the summary on the tool page.
 **Something the AI got wrong that I had to catch:** the export guard stopped the
 clean-up script: the checksum example in the summary used a real class's ZIP name.
 It now uses the first ZIP actually written.
+
+## Classroom collector: several classes, files named by student — 2026-12-22 (evening)
+
+**What I asked for:** run the collector on several classes at once, with the classes
+given as one entry whose fields are lists, and an output folder per class. My
+downloaded Classroom folders could not be matched to students without reading the
+pictures, which I did not want.
+
+**What the AI did:** the collector now takes a list of classes, a single class, or one
+entry of parallel lists (single values apply to all); `output_path` per class; and
+`"save_files": true` downloads each submitted file named `학번_이름_<original name>`,
+using who Classroom says submitted it, so no OCR. One more read-only permission
+(student emails, for the 학번) means one new sign-in.
+
+**Not checked yet:** a real run against Classroom; the list handling and the naming
+were tested offline on my real config shape.

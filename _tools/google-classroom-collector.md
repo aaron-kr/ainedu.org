@@ -1,8 +1,8 @@
 ---
 title: "Google Classroom collector"
 title_ko: "구글 클래스룸 수집기"
-summary: "List every assignment and submission in your Google Classroom courses, with a preview of each file."
-summary_ko: "구글 클래스룸의 모든 과제와 제출물을 모으고 파일 미리보기를 저장합니다."
+summary: "List every assignment and submission in one or several Google Classroom courses, with a preview of each file and, if you want, the file itself named by student."
+summary_ko: "구글 클래스룸 수업 하나 또는 여러 개의 모든 과제와 제출물을 모으고, 파일 미리보기와 (원하면) 학번_이름으로 바꾼 원본 파일을 저장합니다."
 order: 4
 group: classroom
 when: [weekly]
@@ -12,7 +12,7 @@ shot_alt: "Illustration of a table of made-up students with submission marks for
 shot_kind: illustration
 file: google_classroom_collector.ipynb
 limits:
-  - "It saves previews, not the files themselves."
+  - "The 학번 in file names comes from the school email address. Students who joined with a personal Gmail get their display name only."
   - "Two students with the same display name overwrite each other."
   - "`o` means that a file was attached, nothing more."
 config: |
@@ -24,8 +24,17 @@ config: |
         "expected_types": [],
         "weekly": false,
         "notes": "one DOCX per student"
+      },
+      {
+        "id": ["COURSE_ID_2", "COURSE_ID_3"],
+        "label": ["AC", "Info"],
+        "expected_types": [],
+        "weekly": false,
+        "notes": ["photos of handwritten homework", "ipynb files"],
+        "output_path": ["D:/Teaching/Spring-2026/AC", "D:/Teaching/Spring-2026/Info"]
       }
     ],
+    "save_files": false,
     "rerun": {}
   }
 ---
@@ -35,6 +44,10 @@ You collect weekly work in Google Classroom and are tired of opening files one a
 ## What you get
 - The first page of every attached file, saved as a picture and sorted by class and assignment
 - One CSV per class showing who submitted, who did not, and who sent the wrong type of file
+- With `"save_files": true`, the submitted files themselves, renamed `학번_이름_<original name>` (Google Docs saved as PDF, Sheets as XLSX). Classroom knows who handed in each file even when the file is called `IMG_2041.jpg`, so nothing has to be read from the picture.
+
+## Several classes at once
+List one entry per class, or, as in the second entry above, give one entry whose fields are lists in the same order as `id`. A field with one value (`expected_types: []`, `weekly: false`) applies to every class. `output_path` puts each class's results in `<output_path>/_classroom` instead of the private folder.
 
 ## One-time setup
 The notebook explains how to create a free Google sign-in for yourself. While your Google app is in "Testing", Google ends the sign-in after 7 days, so you will need to sign in again from time to time.

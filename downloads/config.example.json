@@ -60,8 +60,29 @@
         "expected_types": [],
         "weekly": false,
         "notes": "one DOCX per student"
+      },
+      {
+        "id": [
+          "COURSE_ID_2",
+          "COURSE_ID_3"
+        ],
+        "label": [
+          "AC",
+          "Info"
+        ],
+        "expected_types": [],
+        "weekly": false,
+        "notes": [
+          "photos of handwritten homework",
+          "ipynb files"
+        ],
+        "output_path": [
+          "D:/Teaching/Spring-2026/AC",
+          "D:/Teaching/Spring-2026/Info"
+        ]
       }
     ],
+    "save_files": false,
     "rerun": {}
   },
   "attendance": {
