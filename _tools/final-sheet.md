@@ -8,7 +8,7 @@ group: attendance
 when: [final]
 status: ready
 shot: final-sheet
-shot_alt: "A final sheet for nine made-up students: the last two class days with one day coloured blue for the system to change, six homework marks, midterm and final scores, attendance and homework points, the total and the grade."
+shot_alt: "A final sheet for nine made-up students: the last two class days with absences in red and one day's marks in blue bold for the system to change, six homework marks, midterm and final scores, points, and the total and grade coloured green, yellow, orange or black."
 file: final_sheet.py
 run_stats:
   - { n: "9", label: "classes" }
@@ -51,13 +51,15 @@ It is the last week. The attendance is in two places, the homework in three, the
 | Block | What it holds |
 |---|---|
 | **No, ID, Name** | from your own sheet, in its order, plus any columns you name (GitHub account, team). Students only in the system come last. |
-| **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Coloured by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences): **blue** = change the system, **red** = update your sheet, grey = the system has no attendance that day. |
-| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. Yellow = no record found for that student. |
+| **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Absences red, lates yellow, excused blue, `◆` purple. Changes by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences) show in the mark itself: **blue bold** with a blue edge = change the system, **red bold** = update your sheet, grey italic = the system has no attendance that day. A darker line frames each week. |
+| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. A student with no record at all says so in the Note column. |
 | **Bonus work** | assignments with "bonus" in the title, and extra Classroom work that matches no homework column. It can only add points. |
 | **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. |
 | **Points** | absences, lates, attendance points, homework, bonus, midterm, final, project. |
 | **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total. |
 | **Grade** | the letter from the cut-offs, or F when absences reach the limit. |
+
+The total and the grade are coloured: green from 90 (A), yellow in the 80s (B), orange in the 70s (C), red in the 60s (D), black under 60 (F). Every second row is light grey. The colours are conditional formatting, so they follow the marks and scores you change.
 
 The formulas follow the **Settings** tab: change a weight or a cut-off and every row follows.
 
@@ -69,9 +71,20 @@ The formulas follow the **Settings** tab: change a weight or a cut-off and every
 | Midterm, final | the score used (several tests in one part are added up) ÷ full marks × weight |
 | Grade | F when absences ≥ ¼ of the hours; otherwise the highest grade whose cut-off the total reaches |
 
+## When you have already edited the file
+
+Typed in scores or changed the weights in row 6? A rebuild would overwrite that. Two modes change your file in place instead, after copying it to a backups folder:
+
+```
+python final_sheet.py "path/to/semester" --only ClassA --keep-edits   # new attendance, homework and GitHub cells, by student number
+python final_sheet.py "path/to/semester" --restyle                    # the colours only
+```
+
+`--keep-edits` builds a fresh sheet aside and copies only the attendance, homework and GitHub cells into your file, matched by student number and by column title. Your scores, weights, formulas and extra columns stay. Columns that are new in the fresh build are listed; rebuild to add them.
+
 ## Matching students across files
 
-Rows are matched by student number first. A file without numbers is matched by account (a GitHub column in your sheet), then by name (word order does not matter), then by the account maps the Classroom collector writes (`account_map.csv`, `*_roster_match.csv`). Whatever is left is paired by similar spelling, but only when one row fits exactly one student who has no work yet; those students are marked **check**. The Notes tab lists every file with how many rows it matched.
+Rows are matched by student number first. A file without numbers is matched by account (a GitHub column in your sheet; a GitHub account typed in `account_fixes.csv` also replaces what your sheet says), then by name (word order does not matter), then by the account maps the Classroom collector writes (`account_map.csv`, `*_roster_match.csv`). Whatever is left is paired by similar spelling, but only when one row fits exactly one student who has no work yet; those students are marked **check**. The Notes tab lists every file with how many rows it matched.
 
 ## Settings for the final sheet
 
@@ -96,7 +109,7 @@ Add a `"final"` section to a class in `attendance_classes.json`. Paths are relat
 |---|---|
 | `keep_cols` | columns of your sheet to copy next to the name, by letter. A label with "git" or "account" in it is also used to match homework files. |
 | `homework` | marks files (`o ~ \` per assignment). `main` files make the columns; `upgrade` files can only raise a mark, matched by title or by chapter number. `strip` removes a prefix from titles, such as `"knut-2-am-"`. |
-| `tests` | from your sheet (`parts` are column letters; `scale: 100` turns 0.87 into 87) or from a CSV (`parts` are header names or their beginnings; `id` is the student-number column). `score` is the part that counts; `kind` is `MID` or `FIN`. Several `FIN` tests are added up. |
+| `tests` | from your sheet (`parts` are column letters; `scale: 100` turns 0.87 into 87) or from a CSV (`parts` are header names or their beginnings; `id` is the student-number column). `score` is the part that counts; `kind` is `MID` or `FIN`. Several `FIN` tests are added up. `"manual": true` makes blank columns for scores you will type in later (an online quiz, say); its full marks still count. |
 | `weights` | the five weights; change them later in the Settings tab too. |
 
 ## Try it on the made-up class

@@ -2,6 +2,8 @@
 
     python final_sheet.py SEMESTER_FOLDER                 # every class in SEMESTER_FOLDER/attendance_classes.json
     python final_sheet.py SEMESTER_FOLDER --only ClassA
+    python final_sheet.py SEMESTER_FOLDER --only ClassA --keep-edits   # refresh marks inside a FINAL file you edited
+    python final_sheet.py SEMESTER_FOLDER --restyle                    # colours only, nothing else changes
 
 Writes <class folder>/FINAL_attendance_<class>.xlsx (names: keep it private) with, left to right:
     No, ID, name (and any columns you list, such as GitHub), absences
@@ -34,6 +36,10 @@ def norm(t):
 
 def chapter(t):
     m = re.search(r'(\d+)', str(t)); return int(m.group(1)) if m else None
+
+def clean_id(v):
+    """'2212345.0' (a number saved by a spreadsheet) -> '2212345'."""
+    v = s(v); return v[:-2] if re.fullmatch(r'\d+\.0', v) else v
 
 def col_index(letter):
     j = 0
@@ -136,8 +142,9 @@ def read_homework(folder, cfg, students, class_dir=None):
         fixes = p.parent / 'account_fixes.csv'          # filled in by you for ipynb_homework_check.py
         if fixes.exists():
             for fx in csv.DictReader(open(fixes, encoding='utf-8-sig')):
-                if (fx.get('id') or '').strip() in ids and (fx.get('account') or '').strip():
-                    acc[fx['account'].strip().lower()] = fx['id'].strip(); names[norm(fx['account'])] = fx['id'].strip()
+                fid = clean_id(fx.get('id'))
+                if fid in ids and (fx.get('account') or '').strip():
+                    acc[fx['account'].strip().lower()] = fid; names[norm(fx['account'])] = fid
         skip = set(src.get('skip', [])) | {src.get('id', 'id'), src.get('name', 'name'), src.get('account', 'account'),
                                           'points', 'note', 'total_points', 'roster_name', 'student_name'}
         titles = [c for c in rows[0].keys() if c not in skip and not c.lower().startswith('points')]
@@ -178,11 +185,14 @@ def read_homework(folder, cfg, students, class_dir=None):
 # ---------------------------------------------------------------- tests
 def read_tests(folder, cfg, students, sheet_rows):
     """Each test: {"name", "kind": MID|FIN|PROJ, "parts": {"Ver": col, ...}, "score": part, "max", "scale"} from
-    your sheet (columns by letter) or {"file": csv, "id": "학번", "parts": {"Ver": "version", ...}} by header."""
+    your sheet (columns by letter) or {"file": csv, "id": "학번", "parts": {"Ver": "version", ...}} by header,
+    or {"manual": true, "parts": {"Quiz": ""}} for scores you will type in later (blank columns, full marks counted)."""
     tests = []
     for t in cfg.get('tests', []):
         parts = list(t['parts'].keys()); vals = {}
-        if t.get('file'):
+        if t.get('manual'):                                   # scores you will type in later: blank columns
+            vals = {st['id']: {k: None for k in parts} for st in students}
+        elif t.get('file'):
             p = folder / t['file']
             rows = list(csv.DictReader(open(p, encoding='utf-8-sig'))) if p.exists() else []
             hdr = list(rows[0].keys()) if rows else []
@@ -202,7 +212,7 @@ def read_tests(folder, cfg, students, sheet_rows):
         for v in vals.values():
             sc = v.get(t['score'])
             if isinstance(sc, (int, float)) and scale != 1: v[t['score']] = round(sc * scale, 2)
-        tests.append({'name': t['name'], 'kind': t.get('kind', 'FIN'), 'parts': parts, 'score': t['score'],
+        tests.append({'name': t['name'], 'kind': t.get('kind', 'FIN'), 'manual': bool(t.get('manual')), 'parts': parts, 'score': t['score'],
                       'max': t.get('max', 100), 'vals': vals, 'found': sum(1 for v in vals.values() if isinstance(v.get(t['score']), (int, float)))})
     return tests
 
@@ -218,7 +228,115 @@ GRADES = [('A+', 95), ('A0', 90), ('B+', 85), ('B0', 80), ('C+', 75), ('C0', 70)
 FILLS = {'blue': 'BFDBFE', 'red': 'FECACA', 'grey': 'E5E7EB', 'yellow': 'FDE68A', 'head': 'F3F4F6', 'att': 'FFF7ED',
          'hw': 'ECFDF5', 'bon': 'FEF9C3', 'mid': 'EDE9FE', 'fin': 'EDE9FE', 'proj': 'EDE9FE', 'pts': 'F3F4F6', 'pct': 'E0F2FE', 'grade': 'FCE7F3'}
 
-def build(cls, folder):
+# ---------------------------------------------------------------- look: conditional formatting
+# Backgrounds come from conditional formatting, so they follow the marks when you edit them.
+# The "change" markers are therefore not fills but font + a coloured bottom edge.
+CF_ATT = {'/': 'F87171', 'x': 'FDE047', 'e': '93C5FD', '◆': 'C4B5FD'}            # absent, late, excused, ◆
+BANDS = [(90, None, '4ADE80', '000000'), (80, 90, 'FDE047', '000000'), (70, 80, 'FDBA74', '000000'),
+         (60, 70, 'F87171', '000000'), (None, 60, '111111', 'FFFFFF')]          # total out of 100
+LETTER = {'A': BANDS[0], 'B': BANDS[1], 'C': BANDS[2], 'D': BANDS[3], 'F': BANDS[4]}
+ZEBRA = 'F1F5F9'
+MARK = {'blue': ('1D4ED8', True, False), 'red': ('DC2626', True, False), 'grey': ('9CA3AF', False, True)}
+LEGEND = ('attendance: red / absent, yellow x late, blue e excused, purple ◆ · blue bold mark with a blue edge = change the system, '
+          'red bold mark with a red edge = update your sheet, grey italic = no attendance in the system that day · '
+          'total and grade: green 90+, yellow 80s, orange 70s, red 60s, black under 60')
+
+def mark_change(c, col):
+    """Show a change marker on an attendance cell without using its background."""
+    from openpyxl.styles import Font, Border, Side
+    rgb, b, it = MARK[col]
+    c.font = Font(bold=b, italic=it, color=rgb, underline='single' if col == 'blue' else None)
+    if col in ('blue', 'red'):
+        old = c.border
+        c.border = Border(left=old.left, right=old.right, top=old.top, bottom=Side(style='medium', color=rgb))
+
+def layout(ws):
+    """Read a FINAL tab's layout from its header rows: works on a fresh build and on a file you edited."""
+    lab = {j: s(ws.cell(4, j).value) for j in range(1, ws.max_column + 1)}
+    kind = {j: s(ws.cell(5, j).value) for j in range(1, ws.max_column + 1)}
+    att = [j for j in lab if kind[j] == 'A']
+    find = lambda name: max((j for j in lab if lab[j] == name), default=None)     # the last one: tests may have a 'Total' part
+    first, last = 7, 6
+    for r in range(7, ws.max_row + 1):
+        if s(ws.cell(r, 2).value): last = r
+        else: break
+    weeks = [j for j in att if re.fullmatch(r'W\d+', s(ws.cell(2, j).value))]
+    return {'att': att, 'hw': [j for j in lab if kind[j] in ('H', 'BON')], 'weeks': weeks, 'total': find('Total'),
+            'grade': find('Grade'), 'id': find('ID') or 2, 'first': first, 'last': last, 'ncol': max(lab), 'lab': lab, 'kind': kind}
+
+def style_sheet(ws):
+    """Conditional formatting, zebra rows and week borders on a FINAL tab (rerunnable)."""
+    from openpyxl.styles import PatternFill, Font, Border, Side
+    from openpyxl.formatting.rule import FormulaRule
+    from openpyxl.formatting.formatting import ConditionalFormattingList
+    from openpyxl.utils import get_column_letter as CL
+    L_ = layout(ws); r0, r1 = L_['first'], L_['last']
+    if r1 < r0: return L_
+    fill = lambda rgb: PatternFill(start_color=rgb, end_color=rgb, fill_type='solid')
+    ws.conditional_formatting = ConditionalFormattingList()                # ours only: rebuilt every time
+    # old static fills in student rows (change markers, "no homework" yellow) -> markers / nothing
+    back = {v: k for k, v in FILLS.items() if k in ('blue', 'red', 'grey', 'yellow')}
+    for r in range(r0, r1 + 1):
+        for j in L_['att'] + L_['hw']:
+            c = ws.cell(r, j); rgb = (c.fill.fgColor.rgb or '')[-6:] if c.fill and c.fill.fill_type == 'solid' else ''
+            if rgb in back:
+                c.fill = PatternFill(fill_type=None)
+                if j in L_['att'] and back[rgb] in MARK: mark_change(c, back[rgb])
+    # attendance marks
+    if L_['att']:
+        a, b = CL(L_['att'][0]), CL(L_['att'][-1]); rng = f'{a}{r0}:{b}{r1}'
+        for mark, rgb in CF_ATT.items():
+            ws.conditional_formatting.add(rng, FormulaRule(formula=[f'{a}{r0}="{mark}"'], fill=fill(rgb), stopIfTrue=True))
+    # total and grade bands
+    if L_['total']:
+        t = f'{CL(L_["total"])}{r0}'
+        for lo, hi, bg, fg in BANDS:
+            cond = [f'ISNUMBER({t})'] + ([f'{t}>={lo}'] if lo is not None else []) + ([f'{t}<{hi}'] if hi is not None else [])
+            ws.conditional_formatting.add(f'{t}:{CL(L_["total"])}{r1}', FormulaRule(
+                formula=[f'AND({",".join(cond)})'], fill=fill(bg), font=Font(color=fg, bold=True), stopIfTrue=True))
+    if L_['grade']:
+        g = f'{CL(L_["grade"])}{r0}'
+        for letter, (lo, hi, bg, fg) in LETTER.items():
+            ws.conditional_formatting.add(f'{g}:{CL(L_["grade"])}{r1}', FormulaRule(
+                formula=[f'LEFT({g},1)="{letter}"'], fill=fill(bg), font=Font(color=fg, bold=True), stopIfTrue=True))
+    # zebra last = lowest priority, so the marks above win
+    ws.conditional_formatting.add(f'A{r0}:{CL(L_["ncol"])}{r1}', FormulaRule(formula=['MOD(ROW(),2)=0'], fill=fill(ZEBRA)))
+    # darker border around each week's hours
+    med = Side(style='medium', color='374151')
+    edges = set(L_['weeks']); right = L_['att'][-1] if L_['att'] else None
+    for j in L_['att']:
+        for r in range(2, r1 + 1):
+            c = ws.cell(r, j); o = c.border
+            c.border = Border(left=med if j in edges else (o.left if o.left and o.left.style != 'medium' else None),
+                              right=med if j == right else None, top=o.top, bottom=o.bottom)
+    if L_['att'] and right + 1 <= L_['ncol']:
+        for r in range(2, r1 + 1):
+            c = ws.cell(r, right + 1); o = c.border
+            c.border = Border(left=med, right=o.right, top=o.top, bottom=o.bottom)
+    # legend in A1 (only when it is still our own text)
+    a1 = s(ws['A1'].value)
+    if a1.startswith('FINAL ·'):
+        ws['A1'] = ' · '.join(a1.split(' · ')[:3]) + ' · ' + LEGEND
+    return L_
+
+def final_path(cfg, folder):
+    return folder / cfg.get("folder", ".") / f"FINAL_attendance_{cfg['name']}.xlsx"
+
+def fix_accounts(students, class_dir, fin):
+    """account_fixes.csv rows with a student number also correct the GitHub column shown in the FINAL tab."""
+    p = class_dir / 'account_fixes.csv'
+    git = [k for k in (fin.get('keep_cols') or {}) if 'git' in k.lower()]
+    if not p.exists() or not git: return 0
+    by_id = {clean_id(r.get('id')): s(r.get('account')) for r in csv.DictReader(open(p, encoding='utf-8-sig'))
+             if clean_id(r.get('id')) and s(r.get('kind', 'github')).lower() in ('github', 'account', '')}
+    n = 0
+    for st in students:
+        acc = by_id.get(st['id'])
+        if acc and norm(acc) not in norm(st['keep'].get(git[0])):
+            st['keep'][git[0]] = acc; st.setdefault('fixed', True); n += 1
+    return n
+
+def build(cls, folder, out_path=None):
     import openpyxl
     from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
     from openpyxl.utils import get_column_letter as CL
@@ -226,6 +344,7 @@ def build(cls, folder):
     fin = cfg.get('final', {})
     att = ac.update_absences(cfg, folder)                     # version 2 merge, one mark per hour
     students, sheet_rows = roster(folder / cfg['mine'], dict(cfg, **fin), att['rows'].keys())
+    fix_accounts(students, folder / cfg.get('folder', '.'), fin)
     known = {st['id'] for st in students}
     for sid, (nm, _) in att['rows'].items():                  # in the system only: add at the end
         if sid not in known: students.append({'id': sid, 'name': nm, 'row': None, 'keep': {}, 'system_only': True})
@@ -284,8 +403,7 @@ def build(cls, folder):
 
     # ---- header rows 1-6, students from row 7 ----
     R0 = 7
-    ws['A1'] = (f"FINAL · {cfg['name']} · built {datetime.date.today().isoformat()} · attendance: blue = change the system, "
-                f"red = update your sheet, grey = no attendance in the system that day · homework: yellow = no record found")
+    ws['A1'] = f"FINAL · {cfg['name']} · built {datetime.date.today().isoformat()} · {LEGEND}"
     ws['A1'].font = Font(bold=True)
     for j, (lab, kind, extra) in enumerate(cols, 1):
         ws.cell(4, j, lab); ws.cell(5, j, kind if kind in ('A', 'H', 'BON', 'MID', 'FIN', 'PROJ', 'N') else '')
@@ -322,11 +440,10 @@ def build(cls, folder):
         out = att['rows'].get(sid, (st['name'], []))[1]
         for k, (f, col, m, sv) in enumerate(out):
             c = ws.cell(r, c_att0 + k, ac.PERIOD_SHOW[f]); c.alignment = Alignment(horizontal='center')
-            if col: c.fill = F(col)
+            if col: mark_change(c, col)
         for i, (k, t) in enumerate(main_cols):
             v = hw.get(sid, {}).get(k, '')
-            c = ws.cell(r, c_hw0 + i, v or None); c.alignment = Alignment(horizontal='center')
-            if not hw.get(sid): c.fill = F('yellow')
+            ws.cell(r, c_hw0 + i, v or None).alignment = Alignment(horizontal='center')
         for i, (k, t) in enumerate(bonus_cols):
             v = hw.get(sid, {}).get(k, '')
             ws.cell(r, c_bon0 + i, v or None).alignment = Alignment(horizontal='center')
@@ -361,7 +478,7 @@ def build(cls, folder):
         if st.get('system_only'): notes.append('only in the system')
         if main_cols and not hw.get(sid): notes.append('no homework record: check the account')
         if sid in fuzzy: notes.append('homework matched by a similar account or name: check')
-        missing = [t['name'] for t in tests if not isinstance(t['vals'].get(sid, {}).get(t['score']), (int, float))]
+        missing = [t['name'] for t in tests if not t.get('manual') and not isinstance(t['vals'].get(sid, {}).get(t['score']), (int, float))]
         if missing: notes.append('no score: ' + ', '.join(missing))
         ws.cell(r, C['Note'], '; '.join(notes) or None)
         for k, (f, col, m, sv) in enumerate(out):
@@ -420,12 +537,67 @@ def build(cls, folder):
                               'HW % = min(1, (HW + bonus) / HW full marks) x weight;  Grade = F when absences >= limit, else the cutoffs'])
     nt.column_dimensions['A'].width = 40; nt.column_dimensions['B'].width = 120
 
-    out_path = folder / cfg.get("folder", ".") / f"FINAL_attendance_{cfg['name']}.xlsx"
+    style_sheet(ws)
+    out_path = out_path or final_path(cfg, folder)
     wb.save(out_path)
     k = collections.Counter(x[0] for x in changes)
     return {'name': cfg['name'], 'path': out_path, 'students': len(students), 'hours': n_hours, 'blue': k['blue'], 'red': k['red'],
             'hw': len(main_cols), 'bonus': len(bonus_cols), 'tests': [(t['name'], t['found']) for t in tests],
             'no_hw': sum(1 for st in students if main_cols and not hw.get(st['id'])), 'sources': sources, 'fuzzy': len(fuzzy)}
+
+def backup(path):
+    """Copy a file you may have edited before changing it in place: ~/ainedu-private/out/backups/<name>.<time>.xlsx"""
+    import shutil
+    d = Path.home() / 'ainedu-private' / 'out' / 'backups'; d.mkdir(parents=True, exist_ok=True)
+    dst = d / f"{path.stem}.{datetime.datetime.now():%Y%m%d-%H%M%S}{path.suffix}"
+    shutil.copy2(path, dst); return dst
+
+def col_keys(ws):
+    """Column -> key that survives your edits: ('A', date, hour), ('H', title), ('G', label) for the GitHub column."""
+    L_ = layout(ws); keys = {}; day = None
+    for j in L_['att']:
+        day = s(ws.cell(3, j).value) or day; keys[j] = ('A', day[:10], L_['lab'][j])
+    for j in L_['hw']: keys[j] = (L_['kind'][j], s(ws.cell(3, j).value))
+    for j, lab in L_['lab'].items():
+        if 'git' in lab.lower() or 'account' in lab.lower(): keys[j] = ('K', lab)
+    return keys, L_
+
+def keep_edits(cls, folder):
+    """Build a fresh sheet aside, then copy only attendance, homework and GitHub cells into your file by student
+    number, so your typed scores, weights and formulas stay. Columns that are new in the fresh build are listed."""
+    import openpyxl, copy, tempfile
+    cfg = dict(cls); path = final_path(cfg, folder)
+    tmp = Path(tempfile.mkdtemp()) / path.name
+    r = build(cls, folder, out_path=tmp)
+    if not path.exists():
+        path.write_bytes(tmp.read_bytes()); return dict(r, copied=0, new_cols=[], backup=None)
+    bk = backup(path)
+    wb = openpyxl.load_workbook(path); ws = wb['FINAL']
+    fw = openpyxl.load_workbook(tmp)['FINAL']
+    k_old, L_old = col_keys(ws); k_new, L_new = col_keys(fw)
+    where_old = {v: j for j, v in k_old.items()}
+    rows_old = {s(ws.cell(rr, L_old['id']).value): rr for rr in range(L_old['first'], L_old['last'] + 1)}
+    copied = 0; missing_rows = 0
+    for rr in range(L_new['first'], L_new['last'] + 1):
+        ro = rows_old.get(s(fw.cell(rr, L_new['id']).value))
+        if not ro: missing_rows += 1; continue
+        for j, key in k_new.items():
+            jo = where_old.get(key)
+            if not jo: continue
+            src, dst = fw.cell(rr, j), ws.cell(ro, jo)
+            if s(src.value) != s(dst.value): copied += 1
+            dst.value = src.value
+            if key[0] == 'A': dst.font = copy.copy(src.font); dst.border = copy.copy(src.border)
+    new_cols = sorted({' '.join(map(str, k)) for k in k_new.values() if k not in where_old})
+    style_sheet(ws)
+    wb.save(path)
+    return dict(r, path=path, copied=copied, new_cols=new_cols, missing_rows=missing_rows, backup=bk)
+
+def restyle(cls, folder):
+    import openpyxl
+    path = final_path(dict(cls), folder)
+    bk = backup(path); wb = openpyxl.load_workbook(path); L_ = style_sheet(wb['FINAL']); wb.save(path)
+    return {'name': cls['name'], 'path': path, 'rows': L_['last'] - L_['first'] + 1, 'backup': bk}
 
 def main():
     folder = Path(sys.argv[1]).expanduser()
@@ -435,12 +607,23 @@ def main():
     for cls in conf['classes']:
         if only and cls['name'] != only: continue
         cls.setdefault('year', conf.get('year', 2026))
+        if '--restyle' in sys.argv:
+            r = restyle(cls, folder)
+            print(f"== {r['name']}: restyled {r['rows']} rows in place (backup in {r['backup'].parent})"); continue
+        if '--keep-edits' in sys.argv:
+            r = keep_edits(cls, folder); done.append(r)
+            print(f"== {r['name']}: kept your edits, refreshed {r['copied']} attendance / homework / GitHub cells"
+                  + (f", {r['missing_rows']} students not in your file" if r.get('missing_rows') else '')
+                  + (f"; backup in {r['backup'].parent}" if r.get('backup') else ''))
+            if r['new_cols']: print(f"     columns in a fresh build that your file lacks: {len(r['new_cols'])} (rebuild to add them)")
+            continue
         r = build(cls, folder); done.append(r)
         print(f"== {r['name']}: {r['students']} students, {r['hours']} hours (blue {r['blue']}, red {r['red']}), "
               f"{r['hw']} homework + {r['bonus']} bonus columns, no homework record {r['no_hw']}, similar-name matches {r['fuzzy']}, "
               f"tests {', '.join(f'{n} {c}' for n, c in r['tests']) or 'none'}")
         for f_, role, got, miss in r['sources']: print(f'     {role:8} {got:3} matched, {miss:3} not matched  ({Path(f_).name})')
         print(f"     -> {r['path'].relative_to(folder)}")
+    if not done: return
     rec = record_run('final_sheet', near=folder, classes=len(done), students=sum(r['students'] for r in done),
                      hours=sum(r['students'] * r['hours'] for r in done), homework_columns=sum(r['hw'] for r in done),
                      blue=sum(r['blue'] for r in done), red=sum(r['red'] for r in done))

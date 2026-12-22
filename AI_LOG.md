@@ -392,3 +392,22 @@ homework, then tests, then points, %, grade; real stats on the pages.
 - Collector run stats: the first full real run took 168 minutes.
 **Something the AI got wrong that I had to catch:** the export guard caught "WKU" in a code
 comment and "ut-" in "cut-offs"; both reworded.
+
+## Final-sheet colours and the SQL exam grader — 2026-12-22 (evening)
+
+**Tool(s) used:** Claude Code (Opus 5.5), Python 3.14, Chrome headless, MariaDB 11.4 (local, for the picture).
+**What I asked for:** conditional colours in the final sheets and the tool; a grader for SQL practicals
+(file in the right folder, runs, right results, screenshots) and for weekly SQL homework; update both repos.
+**What I changed or rejected, and why:**
+- `_tools/final-sheet.md`: the colour scheme (marks by background, changes as blue / red bold text,
+  banded total and grade, zebra rows, week lines), a section on `--keep-edits` / `--restyle` for a file
+  you already edited, `"manual": true` tests, account fixes correcting the GitHub column.
+  `scripts/shot_final.py` redraws the picture with the new look; `downloads/final_sheet.py` updated.
+- New `_tools/sql-exam-grader.md` (exams group, order 14.5) with real run stats from one class,
+  `downloads/sql_grade.py` and a made-up demo exam (`demo-shop.json` / `.sql`); the real specs are answer
+  keys and stay private. `scripts/shot_sql.py` grades five made-up repos with typical mistakes.
+- The demo picture showed an UPDATE without WHERE still getting full marks on its own question;
+  the demo spec now also checks that only one row changed.
+- SITE-DESIGN: the script-tool picture scripts.
+**Something the AI got wrong that I had to catch:** the export guard stopped `sql_grade.py` on
+"users/privileges/files" (looks like a path); reworded.

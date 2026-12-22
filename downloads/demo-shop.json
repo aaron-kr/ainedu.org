@@ -1,0 +1,24 @@
+{
+  "name": "Demo exam (made-up shop DB)",
+  "solution": "demo-shop.sql",
+  "find": {"words": ["shop_db", "product"], "folders": ["midterm"]},
+  "folder": "midterm", "folder_penalty": 1,
+  "main_table": "product",
+  "table_aliases": {"product": ["products"]}, "alias_penalty": 2,
+  "max": 30,
+  "checks": [
+    {"id": "1", "pts": 2, "type": "db", "name": "shop_db"},
+    {"id": "1", "pts": 2, "type": "column", "table": "product", "column": "product_id", "need": {"type": "int", "key": "PRI", "auto": true}},
+    {"id": "1", "pts": 2, "type": "column", "table": "product", "column": "name", "need": {"type": "varchar", "len": 30, "null": false, "key": "UNI"}},
+    {"id": "1", "pts": 2, "type": "column", "table": "product", "column": "price", "need": {"type": "int", "null": false, "default": "0"}},
+    {"id": "2", "pts": 4, "type": "state", "query": "SELECT name, price FROM product WHERE product_id <> 1 ORDER BY product_id"},
+    {"id": "2", "pts": 2, "type": "output", "query": "SELECT name, price FROM product", "order": false, "before": "UPDATE"},
+    {"id": "3", "pts": 5, "type": "output", "query": "SELECT name, price FROM product WHERE price >= 1000 ORDER BY price DESC",
+     "order": true, "unordered_pts": 3, "keyword": "where", "attempt_pts": 1},
+    {"id": "4", "pts": 2, "type": "state", "query": "SELECT price FROM product WHERE product_id = 1"},
+    {"id": "4", "pts": 2, "type": "state", "query": "SELECT COUNT(*) FROM product WHERE price = 600"},
+    {"id": "5", "pts": 5, "type": "view", "name": "v_cheap"},
+    {"id": "5", "pts": 1, "type": "output", "query": "SELECT * FROM v_cheap", "order": false, "from_view": "v_cheap"},
+    {"id": "shots", "pts": 1, "type": "images", "expect": 2}
+  ]
+}
