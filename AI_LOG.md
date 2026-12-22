@@ -325,3 +325,18 @@ using who Classroom says submitted it, so no OCR. One more read-only permission
 
 **Not checked yet:** a real run against Classroom; the list handling and the naming
 were tested offline on my real config shape.
+
+## Forms homework check; Classroom collector matches the roster — 2026-12-22 (night)
+
+**What I asked for:** a completion check for Google Forms homework quizzes (who and
+when, after 1 Sept; half credit for a last score of half or less or a month late),
+mapped to student numbers for the gradebook; and a way to match Classroom accounts
+(odd and toy names) to the roster.
+
+**What the AI did:** `forms_homework_check.py` (new page, made-up screenshot): roster
+order from the attendance export, typed-number fixes (number typed in the Name box,
+one wrong digit, two swapped, close name: only when exactly one student fits, and
+listed), an `id_fixes.csv` to fill in once, guessed due dates in `quiz_settings.csv`.
+On my two real classes about 1 in 20 submissions needed a fix by hand. The collector
+now saves each assignment's instructions and writes a roster match and a grade table
+by 학번, with an `account_map.csv` for the accounts it cannot match.
