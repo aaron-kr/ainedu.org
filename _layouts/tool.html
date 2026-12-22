@@ -6,6 +6,13 @@ layout: default
   <p class="crumb"><a href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a></p>
   <h1>{% include t.html en=p.title ko=p.title_ko %}</h1>
   <p class="lead">{% include t.html en=p.summary ko=p.summary_ko %}</p>
+  {%- if p.run_stats %}
+  <div class="runstats">
+    <span class="runstats-k">{% include t.html en="Example run" ko="실제 실행 예" %}</span>
+    <ul>{% for s in p.run_stats %}<li><b>{{ s.n }}</b>{{ s.label }}</li>{% endfor %}</ul>
+    {%- if p.run_note %}<span class="runstats-note">{{ p.run_note }}</span>{% endif %}
+  </div>
+  {%- endif %}
   <div class="actions">
     {%- if p.file %}<a class="btn" href="{{ '/downloads/' | append: p.file | relative_url }}" download>{% include t.html en="Download the tool" ko="도구 내려받기" %}</a>{% endif %}
     {%- if p.link %}<a class="btn" href="{{ p.link }}">{{ p.link_label | default: "Open it" }} <span aria-hidden="true">↗</span></a>{% endif %}

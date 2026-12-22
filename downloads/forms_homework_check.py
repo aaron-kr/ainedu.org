@@ -39,6 +39,39 @@ import statistics
 import sys
 from pathlib import Path
 
+# ---- run statistics (the same block in every ainedu tool) -------------------
+# Each run adds one line (tool, date, seconds, counts; never names) to a stats file:
+# $AINEDU_STATS, else the nearest _tool_stats.jsonl in the data folder or above it,
+# else ainedu-private/run_stats.jsonl. Set AINEDU_STATS=off to turn it off.
+import os as _os, time as _time, json as _json, datetime as _dt
+from pathlib import Path as _Path
+_T0 = _time.time()
+def record_run(tool, near=None, **counts):
+    where = _os.environ.get("AINEDU_STATS", "")
+    if where.lower() == "off":
+        return None
+    path = _Path(where) if where else None
+    try:
+        near = str(near) if near else None
+    except Exception:
+        near = None
+    if path is None and near:
+        for d in [_Path(near).resolve(), *_Path(near).resolve().parents]:
+            if (d / "_tool_stats.jsonl").exists():
+                path = d / "_tool_stats.jsonl"; break
+    if path is None:
+        path = _Path(_os.environ.get("AINEDU_PRIVATE", _Path.home() / "ainedu-private")) / "run_stats.jsonl"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = {"tool": tool, "when": _dt.datetime.now().isoformat(timespec="seconds"),
+                "seconds": round(_time.time() - _T0, 1), "folder": _Path(near).name if near else "", **counts}
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(_json.dumps(line, ensure_ascii=False) + "\n")
+        return path
+    except OSError:
+        return None
+# -----------------------------------------------------------------------------
+
 NO_SUB, HALF, FULL = "\\", "~", "o"
 POINTS = {FULL: 2, HALF: 1, NO_SUB: 0}
 ID_RE = re.compile(r"(?<!\d)(\d{8,10})(?!\d)")
@@ -319,6 +352,11 @@ def main():
         print(f"{len(new_unmatched)} typed values matched no one: fill in their 학번 in id_fixes.csv and run again.")
     if any(s["due_date_guessed"] == "yes" for s in new_settings):
         print("Due dates are guesses: check quiz_settings.csv, set the real dates, change 'yes' to 'no', and run again.")
+    rec = record_run("forms_homework_check", near=folder, quizzes=len(quizzes), students=len(roster),
+                     marks={FULL: counts[FULL], HALF: counts[HALF], NO_SUB: counts[NO_SUB]},
+                     unmatched_submissions=unm, submitted_nothing=nothing)
+    if rec:
+        print(f"Run statistics added to {rec}")
 
 
 if __name__ == "__main__":

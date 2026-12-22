@@ -19,7 +19,7 @@ December 2026. The reasons behind the site, and what to decide next.
 |---|---|
 | `/` | Hero with the forklift image, evidence from the two studies, routes for teachers and students, three featured tools, how we use AI, links to courses.aaron.kr and pailab.io |
 | `/tools/` | Shared tools in seven categories, in term order, with filters; the made-up class; good tools by others |
-| `/tools/<name>/` | One page per tool, always in this order: title, one line, button, screenshot, the teal **How to use it** box, *Use it when*, *What you get*, reference sections, Settings, *What it cannot tell you* |
+| `/tools/<name>/` | One page per tool, always in this order: title, one line, the teal **Example run** strip (when there is one), button, screenshot, the purple **How to use it** box, *Use it when*, *What you get*, reference sections, Settings, *What it cannot tell you* |
 | `/archive/` | Every tool, including the four not shared: picture, title, one line; filters by category, time and status |
 | `/best-practices/` | Which Korean and US document applies to whom, Korea's five principles |
 | `/best-practices/teachers/` | "Teaching and grading": three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, grading step by step (attendance first) and AI in grading, checklist |
@@ -56,11 +56,14 @@ From the Gemini slides and image: warm off-white, near-black text, amber accents
 | Headings | `#18181b` | `#fafaf9` |
 | Accent fill (forklift yellow) | `#f5a804` | `#f5a804` |
 | Accent text and links | `#b45309` | `#fbbf24` |
-| Second accent, the "How to use it" box only (teal) | `#0f766e` text, `#0d9488` border | `#5eead4` text, `#2dd4bf` border |
+| Second accent, the "How to use it" box (purple, as on courses.aaron.kr) | `#ddd7ff` fill, `#8b5cf6` border, `#5b21b6` heading | `#2b2547` fill, `#a78bfa` border, `#c4b5fd` heading |
+| Third accent, the "Example run" figures (teal) | `#0f766e` numbers, `#0d9488` border, 10% fill | `#5eead4` numbers, `#2dd4bf` border |
 
 The forklift yellow is too light for text on white (about 2:1), so links use the darker amber, which passes WCAG AA.
 
-**The How to use it box** (`_includes/howto.html`, added December 2026): a rounded box with a 2px teal border and the same teal at 10% as its background, right under the screenshot. Teal sits opposite the yellow, so the box never looks like a warning or a button. Its content comes from each page's front matter: `needs` (one line), `howto_first`, `howto`, `howto_out`; a page with `config:` also gets the three standard notebook steps (private folder, `config.json`, Run All) in the middle. Write site links in steps as `](~/tools/…)`. Held tools have no box. Keep running steps out of the page body: they belong in the box.
+**The How to use it box** (`_includes/howto.html`, added December 2026): a rounded purple box (2px border) right under the screenshot, the same purple as courses.aaron.kr. It also tells the visitor where the run statistics go.
+
+**Example run** (front matter `run_stats:` list of `{ n, label }`, plus `run_note`): a teal strip between the summary and the download button, numbers larger than their labels. Only real runs: the numbers come from `_tool_stats.jsonl` via `ainedu-tools/scripts/stats_report.py`, which suggests a block per tool. A page with no real run yet shows no strip. Its content comes from each page's front matter: `needs` (one line), `howto_first`, `howto`, `howto_out`; a page with `config:` also gets the three standard notebook steps (private folder, `config.json`, Run All) in the middle. Write site links in steps as `](~/tools/…)`. Held tools have no box. Keep running steps out of the page body: they belong in the box.
 
 **Type:** Space Grotesk for headings (also used on kspai.org and in your slides), Inter for text, Noto Sans KR for Korean, JetBrains Mono for code.
 

@@ -17,6 +17,39 @@ Statuses after reading:  P present  L late  A absent  E excused  M partly absent
 import csv, json, re, sys, datetime, collections, xml.etree.ElementTree as ET
 from pathlib import Path
 
+# ---- run statistics (the same block in every ainedu tool) -------------------
+# Each run adds one line (tool, date, seconds, counts; never names) to a stats file:
+# $AINEDU_STATS, else the nearest _tool_stats.jsonl in the data folder or above it,
+# else ainedu-private/run_stats.jsonl. Set AINEDU_STATS=off to turn it off.
+import os as _os, time as _time, json as _json, datetime as _dt
+from pathlib import Path as _Path
+_T0 = _time.time()
+def record_run(tool, near=None, **counts):
+    where = _os.environ.get("AINEDU_STATS", "")
+    if where.lower() == "off":
+        return None
+    path = _Path(where) if where else None
+    try:
+        near = str(near) if near else None
+    except Exception:
+        near = None
+    if path is None and near:
+        for d in [_Path(near).resolve(), *_Path(near).resolve().parents]:
+            if (d / "_tool_stats.jsonl").exists():
+                path = d / "_tool_stats.jsonl"; break
+    if path is None:
+        path = _Path(_os.environ.get("AINEDU_PRIVATE", _Path.home() / "ainedu-private")) / "run_stats.jsonl"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = {"tool": tool, "when": _dt.datetime.now().isoformat(timespec="seconds"),
+                "seconds": round(_time.time() - _T0, 1), "folder": _Path(near).name if near else "", **counts}
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(_json.dumps(line, ensure_ascii=False) + "\n")
+        return path
+    except OSError:
+        return None
+# -----------------------------------------------------------------------------
+
 ID_RE = re.compile(r'(?<!\d)(\d{7,10})(?!\d)')
 NAME = {'P': 'present', 'L': 'late', 'A': 'absent', 'E': 'excused', 'M': 'partly absent', 'N': 'no mark', '?': 'unknown mark'}
 
@@ -613,6 +646,11 @@ def main():
                 print('      fit with each date:', {d: v for d, v in b['scores'].items() if v >= 0.5})
         for sid, nm, where in r['roster']: print(f'   roster: {anon[sid]} {where}')
     print(f'\nWrote {out}')
+    rec = record_run('attendance_compare', near=folder, classes=len(results),
+                     students=sum(len(r['grid']) for r in results), issues=sum(len(r['issues']) for r in results),
+                     roster_differences=sum(len(r['roster']) for r in results))
+    if rec:
+        print(f'Run statistics added to {rec}')
 
 if __name__ == '__main__':
     main()

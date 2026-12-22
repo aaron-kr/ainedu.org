@@ -51,6 +51,12 @@ howto:
     Open each class's CSV, and the pictures or files sorted by assignment.
 howto_out: |
   `ainedu-private/out/classroom/`, or `<output_path>/_classroom` for a class that sets `output_path`.
+run_stats:
+  - { n: "4", label: "classes" }
+  - { n: "155", label: "students" }
+  - { n: "40", label: "assignments" }
+  - { n: "75+", label: "minutes, files saved" }
+run_note: "One real term with \"save_files\": true, December 2026: still on the third class after 75 minutes. Later runs skip what is already saved."
 ---
 ## Use it when
 You collect weekly work in Google Classroom and are tired of opening files one at a time.
@@ -59,6 +65,7 @@ You collect weekly work in Google Classroom and are tired of opening files one a
 - The first page of every attached file, saved as a picture and sorted by class and assignment
 - One CSV per class showing who submitted, who did not, and who sent the wrong type of file
 - With `"save_files": true`, the submitted files themselves, renamed `학번_이름_<original name>` (Google Docs saved as PDF, Sheets as XLSX). Classroom knows who handed in each file even when the file is called `IMG_2041.jpg`, so nothing has to be read from the picture.
+- In each assignment folder, `_instructions.md` (your instructions, due date and materials) and `_submissions.csv` (when each student turned it in, and whether Classroom calls it late). The [notebook homework check](../ipynb-homework-check/) reads the turn-in times.
 
 ## Several classes at once
 List one entry per class, or, as in the second entry above, give one entry whose fields are lists in the same order as `id`. A field with one value (`expected_types: []`, `weekly: false`) applies to every class. `output_path` puts each class's results in `<output_path>/_classroom` instead of the private folder.

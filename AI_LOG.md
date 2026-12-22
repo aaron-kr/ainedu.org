@@ -356,3 +356,18 @@ system, explains `m` (partly absent), and the workbook's grid and Summary say so
 
 **Checked:** site build; every shared page has the box; light and dark screenshots;
 the changed attendance check run on the made-up class.
+
+## Purple How-to box, teal Example run, notebook homework check — 2026-12-22 (evening)
+
+**What I asked for:** purple (like courses.aaron.kr) for the How to use it box; teal for
+something else, such as real run figures above the download button with larger numbers;
+statistics collected automatically so pages can show real runs; and a notebook homework
+checker.
+
+**What the AI did:** purple box (`#ddd7ff` light), teal *Example run* strip from new
+`run_stats` front matter, filled in only where a real run exists (Forms check, excuse
+finder, clean-up, collector, notebook check); a line in each How-to box saying where run
+statistics go. New page and made-up screenshot for `ipynb_homework_check.py`.
+
+**Checked:** build, light and dark screenshots, the made-up run (every planted case got
+its intended mark).

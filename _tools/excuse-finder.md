@@ -36,6 +36,11 @@ howto:
     Copy the excused days into your attendance file as `e`, then run the [attendance check](~/tools/attendance-compare/).
 howto_out: |
   A workbook in `ainedu-private/out/excuses/` with a **requests** sheet and an **all_messages** sheet.
+run_stats:
+  - { n: "18", label: "KakaoTalk chats" }
+  - { n: "151", label: "messages" }
+  - { n: "12 of 12", label: "requests found" }
+run_note: "One real term, December 2026, checked against a full reading: one false alarm, no request missed."
 ---
 ## Use it when
 

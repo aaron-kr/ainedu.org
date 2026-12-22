@@ -44,6 +44,11 @@ howto:
     ```
 howto_out: |
   The plan file next to the term folder; the ZIPs, `ARCHIVE-SUMMARY.md` and `checksums.sha256` in `DEST/<term>/`.
+run_stats:
+  - { n: "2.77 GB", label: "before" }
+  - { n: "1.36 GB", label: "after" }
+  - { n: "51%", label: "smaller" }
+run_note: "One real term folder, December 2026 (after one large course had been moved out by hand)."
 ---
 ## Use it when
 

@@ -34,6 +34,12 @@ howto:
     Type the right 학번 for unmatched rows in `id_fixes.csv`, and the real due dates in `quiz_settings.csv`, then run again. Both are kept for every later run.
 howto_out: |
   Four CSV files in the responses folder: `homework_marks.csv`, `homework_notes.csv`, `id_fixes.csv` and `quiz_settings.csv`.
+run_stats:
+  - { n: "2", label: "classes" }
+  - { n: "90", label: "students" }
+  - { n: "14", label: "quizzes" }
+  - { n: "1", label: "second each" }
+run_note: "One real term, December 2026. About 1 in 20 submissions needed a 학번 fixed by hand."
 ---
 ## Use it when
 

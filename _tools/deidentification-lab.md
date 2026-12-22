@@ -10,6 +10,7 @@ status: ready
 shot: deidentification-lab
 shot_alt: "Made-up medical notes with details replaced by labels, and a table showing that names still leak in 8 of 12 cases"
 file: deidentification_lab_student.ipynb
+stats: false
 limits:
   - "Passing this lab's checks does not make real data safe to share."
 needs: |

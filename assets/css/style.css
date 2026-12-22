@@ -118,12 +118,20 @@ details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:point
 .search-results a:hover,.search-results a:focus-visible{border-color:var(--sun)}
 .search-results .sk{grid-row:span 2;align-self:start;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);background:var(--soft);border-radius:4px;padding:.1rem .4rem;margin-top:.2rem}
 .search-results b{color:var(--ink)}.search-results .ss{font-size:.9rem;grid-column:2}
-/* "How to use it" box: teal, the second accent next to forklift yellow */
-:root{--teal:#0f766e;--teal-line:#0d9488}[data-theme=dark]{--teal:#5eead4;--teal-line:#2dd4bf}
-.howto{border:2px solid var(--teal-line);background:color-mix(in srgb,var(--teal-line) 10%,transparent);border-radius:14px;padding:1.2rem 1.5rem 1.1rem;margin:2rem 0 2.4rem}
-.prose .howto h2{margin:0 0 .7rem;font-size:1.35rem;color:var(--teal)}
+/* "How to use it" box: purple (second accent, as on courses.aaron.kr); teal = example-run figures */
+:root{--howto-bg:#ddd7ff;--howto-line:#8b5cf6;--howto-ink:#5b21b6;--teal:#0f766e;--teal-line:#0d9488}
+[data-theme=dark]{--howto-bg:#2b2547;--howto-line:#a78bfa;--howto-ink:#c4b5fd;--teal:#5eead4;--teal-line:#2dd4bf}
+.howto{border:2px solid var(--howto-line);background:var(--howto-bg);border-radius:14px;padding:1.2rem 1.5rem 1.1rem;margin:2rem 0 2.4rem}
+.prose .howto h2{margin:0 0 .7rem;font-size:1.35rem;color:var(--howto-ink)}
 .howto h2::before{content:"▶";font-size:.8em;margin-right:.5rem}
-.howto ol{padding-left:1.4rem;margin:.4rem 0}.howto li{margin:.45rem 0}.howto li::marker{color:var(--teal);font-weight:700}
-.howto li>p{margin:.15rem 0}.howto pre{margin:.5rem 0;background:var(--card)}
+.howto ol{padding-left:1.4rem;margin:.4rem 0}.howto li{margin:.45rem 0}.howto li::marker{color:var(--howto-ink);font-weight:700}
+.howto li>p{margin:.15rem 0}.howto pre{margin:.5rem 0;background:var(--card)}.howto code{background:var(--card)}
 .howto-needs,.howto-out,.howto-try{margin:.5rem 0}.howto-try{font-size:.92rem}
-.howto a{color:var(--teal)}
+.howto a{color:var(--howto-ink)}
+/* example run figures, above the download button */
+.runstats{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.4rem;margin:1.3rem 0 0;padding:.75rem 1.1rem;max-width:60rem;
+  border:1px solid var(--teal-line);border-radius:12px;background:color-mix(in srgb,var(--teal-line) 10%,transparent)}
+.runstats-k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.runstats ul{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;list-style:none;margin:0;padding:0}
+.runstats li{color:var(--text);font-size:.98rem}.runstats b{font-size:1.4rem;font-weight:700;color:var(--teal);margin-right:.3rem;font-variant-numeric:tabular-nums}
+.runstats-note{flex-basis:100%;font-size:.85rem;color:var(--text);opacity:.85}

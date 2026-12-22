@@ -1,5 +1,5 @@
 {%- comment -%}
-  The "How to use it" box on every tool page (teal, the site's second accent).
+  The "How to use it" box on every tool page (purple, the site's second accent).
   Front matter: needs (one line), howto_first (steps before the standard ones),
   howto (steps after them), howto_out (where the results are). A page with
   `config:` gets the three standard notebook steps between howto_first and howto.
@@ -27,6 +27,13 @@
   </ol>
   {%- if p.howto_out %}
   <p class="howto-out"><strong>{% include t.html en="Results:" ko="결과:" %}</strong> {{ p.howto_out | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  {%- assign ext = p.file | split: '.' | last -%}
+  {%- assign records = false -%}
+  {%- if ext == 'py' or ext == 'ipynb' -%}{%- assign records = true -%}{%- endif -%}
+  {%- if p.stats == false -%}{%- assign records = false -%}{%- endif -%}
+  {%- if p.file and records %}
+  <p class="howto-try">{% include t.html en="Each run adds one line to <code>_tool_stats.jsonl</code>: how long it took and a few counts, never names. It goes in the nearest such file above your data folder (make an empty one in your term folder), else in <code>ainedu-private/run_stats.jsonl</code>. <code>AINEDU_STATS=off</code> turns it off." ko="실행할 때마다 걸린 시간과 몇 가지 개수(이름은 없음)가 <code>_tool_stats.jsonl</code>에 한 줄 추가됩니다. 데이터 폴더 위쪽에서 가장 가까운 파일에 기록되며(학기 폴더에 빈 파일을 만들어 두세요), 없으면 <code>ainedu-private/run_stats.jsonl</code>에 기록됩니다. <code>AINEDU_STATS=off</code>로 끌 수 있습니다." %}</p>
   {%- endif %}
   {%- if p.file %}
   <p class="howto-try">{% include t.html en="Want to try it first?" ko="먼저 시험해 보려면" %} <a href="{{ '/tools/#try' | relative_url }}">{% include t.html en="Use the made-up class." ko="가상 학급을 사용하세요." %}</a></p>
