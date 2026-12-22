@@ -16,19 +16,16 @@ layout: default
     <figcaption>{% if p.shot_kind == 'illustration' %}{% include t.html en="An illustration with made-up data, not a screenshot." ko="가상 데이터로 만든 설명용 그림이며 실제 화면이 아닙니다." %}{% elsif p.shot_kind == 'live' %}{% include t.html en="The live page." ko="실제 페이지 화면입니다." %}{% else %}{% include t.html en="What the tool printed when run on the made-up class." ko="가상 학급으로 실행했을 때의 실제 출력입니다." %}{% endif %}</figcaption>
   </figure>
   <div class="prose">
+  {%- unless p.status == 'held' %}{% include howto.html page=p %}{% endunless %}
   {{ content }}
   {%- if p.config %}
-  <h2>{% include t.html en="Settings" ko="설정" %}</h2>
+  <h2 id="settings">{% include t.html en="Settings" ko="설정" %}</h2>
   <p>{% include t.html en="Put this section in your <code>config.json</code>, with your own folders and names." ko="<code>config.json</code>에 아래 항목을 넣고 폴더와 이름을 바꾸세요." %}</p>
   <pre><code>{{ p.config | escape }}</code></pre>
   {%- endif %}
   {%- if p.limits %}
   <h2>{% include t.html en="What it cannot tell you" ko="한계" %}</h2>
   <ul>{% for l in p.limits %}<li>{{ l | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
-  {%- endif %}
-  {%- if p.file and p.config %}
-  <h2 id="run">{% include t.html en="How to run it" ko="실행 방법" %}</h2>
-  {% include run.html file=p.file %}
   {%- endif %}
   </div>
 </article>

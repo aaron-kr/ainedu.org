@@ -16,6 +16,18 @@ config: |
   "python_run_checker": {
     "root": "C:/path/to/submissions"
   }
+needs: |
+  Python 3, and **a virtual machine, container or separate account**: it runs other people's code.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+  - |
+    Change the folder and file names in the code to your assignment's (see *Make it fit your task*).
+howto:
+  - |
+    Open the results table: RUNS, ERROR, TIMEOUT or MISSING for each student.
+howto_out: |
+  `ainedu-private/out/`
 ---
 <div class="note"><p><strong>This runs code that other people wrote, on your computer.</strong> Use a virtual machine, a container, or a separate account with no access to your files. The tool hides environment variables that look like passwords or keys, but that is not enough on its own.</p></div>
 

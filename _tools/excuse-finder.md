@@ -16,24 +16,34 @@ limits:
   - "KakaoTalk names are nicknames. It does not match them to your roster; fill in the student number yourself."
   - "The workbook holds names and messages. Keep it on your computer."
   - "It suggests. Whether an absence is excused is your decision, under your school's rules."
+needs: |
+  Python 3 and `pip install openpyxl` (for Gmail also `google-api-python-client google-auth-oauthlib`).
+howto:
+  - |
+    **Export the KakaoTalk chats.** In the PC app, open a chat → menu → *Export chat* (대화 내용 내보내기). Save every `.txt` in one folder.
+  - |
+    **Download the term's email** (optional) with [`gmail_fetch.py`](~/downloads/gmail_fetch.py). The first time it asks for read-only access; see the note below for the one-time Google setup.
+  - |
+    Download `excuse_finder.py` (button above) and run it on both:
+
+    ```
+    python gmail_fetch.py --account teaching --since 2026-09-01
+    python excuse_finder.py --since 2026-09-01 --kakao "KakaoTalk chats" --gmail ainedu-private/out/messages/gmail-teaching.jsonl
+    ```
+  - |
+    Open the workbook, read the **requests** sheet, and fill in **Student no.** and **Decision** for each row.
+  - |
+    Copy the excused days into your attendance file as `e`, then run the [attendance check](~/tools/attendance-compare/).
+howto_out: |
+  A workbook in `ainedu-private/out/excuses/` with a **requests** sheet and an **all_messages** sheet.
 ---
 ## Use it when
 
 It is the end of term, attendance has to be final, and the excuses are scattered across a term of KakaoTalk chats and email: "I'm sick today", a photo of a clinic note two days later, a certificate sent a month after the event. Going back through all of it by hand takes hours.
 
-## How it works
+## Email
 
-1. **Export the KakaoTalk chats.** In the PC app, open a chat → menu → *Export chat* (대화 내용 내보내기). Save every `.txt` in one folder.
-2. **Download the term's email** with [`gmail_fetch.py`]({{ '/downloads/gmail_fetch.py' | relative_url }}) (optional). It asks for read-only access the first time, skips newsletters, no-reply senders and the Promotions, Social and Forums tabs, and keeps whole threads with your replies.
-3. **Run the finder** on both.
-
-```
-pip install openpyxl google-api-python-client google-auth-oauthlib
-python gmail_fetch.py --account teaching --since 2026-09-01
-python excuse_finder.py --since 2026-09-01 --kakao "KakaoTalk chats" --gmail ainedu-private/out/messages/gmail-teaching.jsonl
-```
-
-`gmail_fetch.py` needs a Google Cloud project with the Gmail API switched on and a *Desktop app* OAuth client saved as `credentials.json` in your private folder, the same set-up as the [Google Classroom collector](../google-classroom-collector/). Use one `--account` name per Gmail address.
+`gmail_fetch.py` skips newsletters, no-reply senders and the Promotions, Social and Forums tabs, and keeps whole threads with your replies. It needs a Google Cloud project with the Gmail API switched on and a *Desktop app* OAuth client saved as `credentials.json` in your private folder, the same set-up as the [Google Classroom collector](../google-classroom-collector/). Use one `--account` name per Gmail address.
 
 ## What you get
 
@@ -54,10 +64,6 @@ A request is the student's message *plus the next three days of the chat*, both 
 | family / funeral, job / interview, visa / immigration, transport | their usual words in both languages |
 | left early, late | 조퇴, 지각, left early, had to leave … |
 | attendance record question | "the app shows me absent", LMS, missing hours … |
-
-## Then
-
-Copy the excused days into your attendance file as `e`, and run the [attendance check](../attendance-compare/) to bring the school system into line.
 
 ## How well it works
 

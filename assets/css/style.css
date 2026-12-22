@@ -118,3 +118,12 @@ details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:point
 .search-results a:hover,.search-results a:focus-visible{border-color:var(--sun)}
 .search-results .sk{grid-row:span 2;align-self:start;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);background:var(--soft);border-radius:4px;padding:.1rem .4rem;margin-top:.2rem}
 .search-results b{color:var(--ink)}.search-results .ss{font-size:.9rem;grid-column:2}
+/* "How to use it" box: teal, the second accent next to forklift yellow */
+:root{--teal:#0f766e;--teal-line:#0d9488}[data-theme=dark]{--teal:#5eead4;--teal-line:#2dd4bf}
+.howto{border:2px solid var(--teal-line);background:color-mix(in srgb,var(--teal-line) 10%,transparent);border-radius:14px;padding:1.2rem 1.5rem 1.1rem;margin:2rem 0 2.4rem}
+.prose .howto h2{margin:0 0 .7rem;font-size:1.35rem;color:var(--teal)}
+.howto h2::before{content:"▶";font-size:.8em;margin-right:.5rem}
+.howto ol{padding-left:1.4rem;margin:.4rem 0}.howto li{margin:.45rem 0}.howto li::marker{color:var(--teal);font-weight:700}
+.howto li>p{margin:.15rem 0}.howto pre{margin:.5rem 0;background:var(--card)}
+.howto-needs,.howto-out,.howto-try{margin:.5rem 0}.howto-try{font-size:.92rem}
+.howto a{color:var(--teal)}

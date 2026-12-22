@@ -27,6 +27,16 @@ config: |
       }
     }
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+howto:
+  - |
+    Open the CSV for each class: one row per student, one column per week.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 You download every student's repo each week and want one table for the whole class.

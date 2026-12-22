@@ -31,6 +31,14 @@ config: |
       }
     ]
   }
+needs: |
+  Python 3 and `pip install pandas`.
+howto_first:
+  - |
+    Export the check-in log from the [QR attendance app](~/tools/attendance-app/) (or your own system) as a CSV.
+howto:
+  - |
+    Look in `ainedu-private/out` for one table per class.
 ---
 ## Use it when
 Your check-in system gives you a long list of times and you need one row per student.

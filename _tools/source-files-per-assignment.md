@@ -18,6 +18,18 @@ config: |
     "root": "C:/path/to/C",
     "extension": ".c"
   }
+needs: |
+  Python 3 and `pip install pandas`.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+howto:
+  - |
+    Set `extension` to the file type you teach (`.c`, `.py`, `.java`, `.sql`).
+  - |
+    Open the table: students down the side, assignments across the top.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 Every assignment asks for several small programs and you want to see quickly who finished how many.

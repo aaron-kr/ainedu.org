@@ -16,6 +16,16 @@ config: |
   "directory_tree": {
     "root": "C:/path/to/submissions"
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download or unzip the batch of submissions into one folder.
+howto:
+  - |
+    Open the saved text file (on screen, files appear above the folder they belong to).
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 You have just downloaded a batch and want to know what is in it before you choose another tool.

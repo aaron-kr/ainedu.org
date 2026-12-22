@@ -340,3 +340,19 @@ listed), an `id_fixes.csv` to fill in once, guessed due dates in `quiz_settings.
 On my two real classes about 1 in 20 submissions needed a fix by hand. The collector
 now saves each assignment's instructions and writes a roster match and a grade table
 by 학번, with an `account_map.csv` for the accounts it cannot match.
+
+## "How to use it" box on every tool page — 2026-12-22 (late)
+
+**What I asked for:** the tool pages did not say clearly how to run a tool after
+downloading it. A clearly marked box on every page, in a second accent colour that
+goes with the yellow, all pages in the same format; and on the attendance check,
+which side of a differing cell is mine and which is the system's, and what `m` means.
+
+**What the AI did:** a teal box (border, 10% fill, rounded) under every screenshot,
+built from new front matter (`needs`, `howto`, …) so all 20 shared tools follow one
+order; running steps moved out of the page bodies; the old "How to run it" section
+removed. The attendance check page now says left of the bar = your file, right = the
+system, explains `m` (partly absent), and the workbook's grid and Summary say so too.
+
+**Checked:** site build; every shared page has the box; light and dark screenshots;
+the changed attendance check run on the made-up class.

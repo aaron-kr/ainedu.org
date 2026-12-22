@@ -15,21 +15,33 @@ limits:
   - "The maximum score is the number of question columns. A quiz with ungraded questions needs its max_points corrected."
   - "A close student number (one digit wrong, two swapped) or a close name is accepted only when exactly one student fits, and is listed for you to check."
   - "The marks file holds student numbers and names. Keep it on your computer."
+needs: |
+  Python 3 and `pip install openpyxl`.
+howto:
+  - |
+    **Download each quiz's responses** into one folder: Forms → Responses → the Sheets icon → File → Download → `.xlsx`.
+  - |
+    Put your attendance export (`attendance_<anything>.csv`, columns `id` and `name`) in the folder **above** it, or name it with `--roster`.
+  - |
+    Download `forms_homework_check.py` (button above) and run:
+
+    ```
+    python forms_homework_check.py "Homework Quiz Results" --since 2026-09-01
+    ```
+  - |
+    Open `homework_marks.csv` and paste it into your gradebook. Check `homework_notes.csv` for the reasons behind each `~`.
+  - |
+    Type the right 학번 for unmatched rows in `id_fixes.csv`, and the real due dates in `quiz_settings.csv`, then run again. Both are kept for every later run.
+howto_out: |
+  Four CSV files in the responses folder: `homework_marks.csv`, `homework_notes.csv`, `id_fixes.csv` and `quiz_settings.csv`.
 ---
 ## Use it when
 
 Your homework is a Google Forms quiz used as a study guide. The score barely matters; what you grade is whether each student did it. The responses sit in one spreadsheet per quiz, with typos in the student numbers and submissions from earlier terms mixed in.
 
-## How it works
+## What you get
 
-1. **Download each quiz's responses** (Forms → Responses → the Sheets icon → File → Download → xlsx) into one folder.
-2. **Run the check** on that folder. The roster is your attendance export (`id`, `name`); the newest `attendance_*.csv` next to the folder is used if you don't name one.
-
-```
-python forms_homework_check.py "Homework Quiz Results" --since 2026-09-01
-```
-
-3. **Open `homework_marks.csv`.** One row per student in roster order, one column per quiz:
+`homework_marks.csv` has one row per student in roster order and one column per quiz:
 
 | Mark | Meaning | Points |
 |---|---|---|
@@ -37,8 +49,7 @@ python forms_homework_check.py "Homework Quiz Results" --since 2026-09-01
 | `~` | the last submission scored half or less, or the first came 30+ days after the due date | 1 |
 | `\` | nothing submitted | 0 |
 
-4. **Check `homework_notes.csv`**: why each `~` was given, submissions that matched no one, and students who submitted nothing at all.
-5. **Fix what it could not match** in `id_fixes.csv`: it lists what each unmatched student typed, with an empty `id` column. Type the 학번 once; every later run uses it. Set the real due dates in `quiz_settings.csv` the same way, then run again.
+`homework_notes.csv` says why each `~` was given and lists submissions that matched no one and students who submitted nothing at all. `id_fixes.csv` lists what each unmatched student typed, with an empty `id` column for you to fill in.
 
 ## Change the rules
 

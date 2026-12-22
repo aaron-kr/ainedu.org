@@ -15,12 +15,18 @@ link_label: "Open the check-in page"
 limits:
   - "Students who never check in do not appear in the exported table. Compare it with your class list."
   - "Week numbers in the export count weeks that had a session, so a holiday week shifts the later numbers."
+needs: |
+  A screen the class can see, and students with phones. Nothing to install.
+howto:
+  - |
+    Open a session on the teacher page and show its code on the projector.
+  - |
+    Students scan the code with a phone and enter their student number and name.
+  - |
+    After class, export one table per class, with a column for each session.
+  - |
+    To turn the export into present, late and absent, run it through the [QR attendance table](~/tools/qr-attendance-processor/).
 ---
-## How a class uses it
-1. The teacher opens a session and shows the code on the projector.
-2. Students scan it with a phone and enter their details.
-3. The teacher exports one table per class, with a column for each session.
-
 The check-in page only opens from a live code, so you will see a waiting page if you visit it now.
 
 ## Why a code, not a face

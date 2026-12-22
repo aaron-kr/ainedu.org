@@ -37,6 +37,20 @@ config: |
     "save_files": false,
     "rerun": {}
   }
+needs: |
+  Python 3, `pip install google-api-python-client google-auth-oauthlib requests pillow pdf2image`, and a free Google Cloud sign-in (one-time, explained in the notebook).
+howto_first:
+  - |
+    **One time only:** follow the notebook's first section to create a Google Cloud project with the Classroom and Drive APIs, and save its *Desktop app* sign-in file as `credentials.json` in your private folder (step 2 makes it).
+howto:
+  - |
+    Copy each class's ID from its Classroom address (`classroom.google.com/c/<ID>`) into the settings. Set `"save_files": true` if you want the files themselves.
+  - |
+    The first run opens a Google sign-in in your browser: allow **every** permission it lists. A long run can be stopped and started again; files already saved are skipped.
+  - |
+    Open each class's CSV, and the pictures or files sorted by assignment.
+howto_out: |
+  `ainedu-private/out/classroom/`, or `<output_path>/_classroom` for a class that sets `output_path`.
 ---
 ## Use it when
 You collect weekly work in Google Classroom and are tired of opening files one at a time.
@@ -49,8 +63,8 @@ You collect weekly work in Google Classroom and are tired of opening files one a
 ## Several classes at once
 List one entry per class, or, as in the second entry above, give one entry whose fields are lists in the same order as `id`. A field with one value (`expected_types: []`, `weekly: false`) applies to every class. `output_path` puts each class's results in `<output_path>/_classroom` instead of the private folder.
 
-## One-time setup
-The notebook explains how to create a free Google sign-in for yourself. While your Google app is in "Testing", Google ends the sign-in after 7 days, so you will need to sign in again from time to time.
+## Signing in again
+While your Google app is in "Testing", Google ends the sign-in after 7 days, so you will need to sign in again from time to time. If it warns that a permission is missing, delete `token.json` from your private folder and sign in again, ticking every box.
 
 ## Keep the files safe
 Pictures are saved with student names. Keep the output in your private folder and delete it when grading is over.

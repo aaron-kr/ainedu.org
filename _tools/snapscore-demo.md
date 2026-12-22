@@ -13,10 +13,17 @@ shot_kind: live
 featured: true
 link: "https://aaron-kr.github.io/snapscore-demo/"
 link_label: "Try the demo"
+needs: |
+  A web browser. Nothing to install, nothing uploaded.
+howto:
+  - |
+    Open the demo (button above) and pick an answer key.
+  - |
+    Let it grade the 17 made-up answer sheets.
+  - |
+    Fix the sheets it marks as unsure. Reloading the page starts again.
 ---
-## Try it
-Pick an answer key, let it grade 17 made-up answer sheets, then fix the ones it is unsure about.
-
+## About it
 Everything runs in your browser. Nothing is uploaded or saved, and reloading the page starts again.
 
 SnapScore is a separate project and is still being developed.

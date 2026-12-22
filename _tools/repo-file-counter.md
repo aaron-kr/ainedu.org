@@ -18,6 +18,16 @@ config: |
     "teacher_github": "your-username",
     "root": "C:/path/to/CPP"
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+howto:
+  - |
+    Open the CSV and read the flagged repos first.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 File names vary too much to compare, but the number of files is a fair first signal.

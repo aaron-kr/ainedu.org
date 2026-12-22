@@ -15,12 +15,16 @@ link_label: "Open the feedback page"
 limits:
   - "Comments reach the team as written, so read them first."
   - "Friends may rate friends highly. Use peer scores as feedback, or as a small part of the grade."
+needs: |
+  A screen the class can see, and an audience with phones. Nothing to install.
+howto:
+  - |
+    List the talks for the event, then open them one at a time.
+  - |
+    Everyone scans the code on the slide, rates the talk and writes a comment.
+  - |
+    Read the comments, then publish a private link for each team with its own results. Teams are not ranked.
 ---
-## How a class uses it
-1. The teacher lists the talks and opens one at a time.
-2. Everyone scans the code on the slide, rates the talk and writes a comment.
-3. The teacher reads the comments, then publishes a private link for each team with its own results. Teams are not ranked.
-
 The teacher can also export who took part, and the ratings with raters replaced by codes.
 
 The page only opens from a live code.

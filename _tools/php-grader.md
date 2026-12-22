@@ -21,6 +21,18 @@ config: |
     "midterm_folder": "C:/path/to/7-php-midterm-submissions",
     "final_folder": "C:/path/to/15-php-final-submissions"
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+  - |
+    Make `php_roster.tsv` (username and name) in your private folder, and change the file names and features in the code to your task.
+howto:
+  - |
+    Read the lowest scores first: a low score means *read this one*.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 A large class wrote the same few files and you want to know which ones to read first.

@@ -526,7 +526,8 @@ def write_book(results, path, codes=None):
     ws.append([]); ws.append(['Colours']); ws.cell(ws.max_row, 1).font = bold
     for k in ['different', 'your file blank', 'no column in your file for this date', 'system blank', 'excuse only in your file', 'unknown mark']:
         ws.append([k]); ws.cell(ws.max_row, 1).fill = fill(k)
-    ws.append(['Cells show "you | system" where they differ. Marks: . present  x late  / absent  e excused  m partly absent (some periods)'])
+    ws.append(['Where the two sides differ a cell shows "your file | system": LEFT of the bar = your own file, RIGHT = the school system.'])
+    ws.append(['Marks: . present  x late  / absent  e excused  m partly absent (missed some of the day\'s hours, not all)  – no mark'])
     ws.append([]); ws.append(['Your columns and the dates given to them (check the "best fit" ones)']); ws.cell(ws.max_row, 1).font = bold
     ws.append(['Class', 'Columns', 'Date', 'How', 'Agreement with system', 'Students compared', 'Margin over next-best date'])
     for r in results:
@@ -541,7 +542,7 @@ def write_book(results, path, codes=None):
     for r in results:
         nm = r['cfg']['name'][:20]
         g = wb.create_sheet(f'{nm} grid'); g.freeze_panes = 'D2'
-        g.append(['No', 'ID' if not codes else 'Code', 'Name'] + r['dates'] + ['Note'])
+        g.append(['No', 'ID' if not codes else 'Code', 'Name'] + r['dates'] + ['Note  (a differing cell = your file | system)'])
         notes = {sid: f'only {where[5:]}' for sid, _, where in r['roster']}
         for c in g[1]: c.font = bold
         for n, (sid, (name, row)) in enumerate(r['grid'].items(), 1):

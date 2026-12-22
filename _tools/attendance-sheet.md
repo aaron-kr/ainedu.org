@@ -20,16 +20,23 @@ limits:
   - "The grade it suggests is a starting point. Relative grading quotas, make-up work and special cases are your decision; use the Override column."
   - "Excel and Google Sheets both open it, but it is built and tested for Google Sheets. Old Excel versions without `SUMPRODUCT` on text will not work."
   - "The file holds names and student numbers. Keep it in your own Drive and do not share it; share the Student view through `IMPORTRANGE` instead."
+needs: |
+  Google Sheets (recommended) or a recent Excel.
+howto:
+  - |
+    **Get your copy** below: pick the class hours and make a Google Sheets copy, or download an `.xlsx` and open it in Google Sheets (see *Put a downloaded file in Google Drive*).
+  - |
+    **Setup tab:** paste the class info, type the **first class date**, and list the term's holidays. Every date in the sheet follows from these.
+  - |
+    **Attendance tab:** paste the roster from the school's sheet (department, year, ID, name).
+  - |
+    **Every class:** mark every hour (`.` present, `x` late, `/` absent, `e` excused) and each week's homework (`o`, `~`, `\`).
+  - |
+    **End of term:** type the exam scores, check the grade cut-offs against your school's caps, and use **Override** for special cases.
 ---
-## Set up once, use all term
+## Use it when
 
-Every school gives you a different attendance sheet, and turning it into one you can grade with takes an evening per class. This template is that work done once:
-
-1. **Setup tab:** paste the class info, type the **first class date**, list the term's holidays. Every date in the sheet follows from these.
-2. **Attendance tab:** paste the roster from the school's sheet (department, year, ID, name). The formulas and colours are already there for 80 students.
-3. Teach. Mark each hour, and each week's homework.
-
-At the end of term, type the exam scores and adjust the grade cut-offs. The totals, the given scores and the grade counts follow.
+Every school gives you a different attendance sheet, and turning it into one you can grade with takes an evening per class. This template is that work done once. The formulas and colours are already there for 80 students; at the end of term the totals, the given scores and the grade counts follow from the exam scores and your cut-offs.
 
 ## Get your copy
 

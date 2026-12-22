@@ -12,6 +12,15 @@ shot_alt: "Made-up medical notes with details replaced by labels, and a table sh
 file: deidentification_lab_student.ipynb
 limits:
   - "Passing this lab's checks does not make real data safe to share."
+needs: |
+  Python 3 and `pip install pandas matplotlib numpy cryptography`, or Google Colab. No API key.
+howto:
+  - |
+    Download the notebook (button above).
+  - |
+    Open it in VS Code, Jupyter or Google Colab (*File → Upload notebook*).
+  - |
+    Run it from the top, one section at a time. It takes about 90 minutes in class.
 ---
 ## Who it is for
 University students and teachers. It takes about 90 minutes, needs no API key, and is written in Korean. Every patient in it is made up by the program.
@@ -25,6 +34,3 @@ University students and teachers. It takes about 90 minutes, needs no API key, a
 
 ## The lesson
 Simple rules removed every ID number and every date, but **a name was still there in 8 of 12 notes**. Deleting names is harder than it looks, and that matters before any student work goes near an AI service.
-
-## How to run it
-Open it in VS Code, Jupyter or Google Colab and run it from the top. It needs `pandas` and `matplotlib`.

@@ -16,27 +16,40 @@ limits:
   - "Videos, PDFs, Word files and HEIC photos are counted, not changed."
   - "`GITLOG` keeps the dates and messages of every commit but not the old versions of files. Use it only once grades and appeals are settled."
   - "The plan and the log list every path, which usually means student names. Keep them on your computer."
+needs: |
+  Python 3 and `pip install pillow`.
+howto:
+  - |
+    Download `pre_archive_cleanup.py` (button above). Make a copy of the term folder the first time, to see what it does.
+  - |
+    **Scan.** Nothing is changed:
+
+    ```
+    python pre_archive_cleanup.py scan "D:/Teaching/Spring-2026"
+    ```
+  - |
+    **Edit the plan file** in any text editor. Delete a line to keep that item; remove the `#` from a *(review)* line to include it.
+  - |
+    **Apply,** first as a dry run, then for real:
+
+    ```
+    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" Spring-2026-plan.txt
+    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" Spring-2026-plan.txt --yes
+    ```
+  - |
+    **Archive:** one ZIP per class, each read back and checked:
+
+    ```
+    python pre_archive_cleanup.py archive "D:/Teaching/Spring-2026" --dest "E:/Archive"
+    ```
+howto_out: |
+  The plan file next to the term folder; the ZIPs, `ARCHIVE-SUMMARY.md` and `checksums.sha256` in `DEST/<term>/`.
 ---
 ## Use it when
 
 Grades are in and the term's folder is going to sit on an external drive for years. Student repos arrive with `node_modules` because someone forgot a `.gitignore`; Visual Studio leaves hundreds of megabytes of build files; photos of homework downloaded from Google Drive are 4–10 MB each when 300 KB would do. A ZIP of the folder keeps all of it.
 
-## How it works
-
-Three steps, each started by you:
-
-1. **Scan.** Nothing is changed. The screen shows totals per class; a plan file lists every item.
-2. **Edit the plan** in any text editor. Delete a line to keep that item. Lines offered as *(review)* start with `#`; remove it to include one.
-3. **Apply**, first as a dry run, then with `--yes`. Then **archive**.
-
-```
-python pre_archive_cleanup.py scan    "D:/Teaching/Spring-2026"
-python pre_archive_cleanup.py apply   "D:/Teaching/Spring-2026" Spring-2026-plan.txt
-python pre_archive_cleanup.py apply   "D:/Teaching/Spring-2026" Spring-2026-plan.txt --yes
-python pre_archive_cleanup.py archive "D:/Teaching/Spring-2026" --dest "E:/Archive"
-```
-
-Or open `pre_archive_cleanup.ipynb`, which runs the same steps cell by cell. You need Python and Pillow (`pip install pillow`).
+Every step is started by you, and the scan changes nothing. Prefer cells to a terminal? [`pre_archive_cleanup.ipynb`]({{ '/downloads/pre_archive_cleanup.ipynb' | relative_url }}) runs the same steps; keep it next to `pre_archive_cleanup.py`.
 
 ## What it finds
 
@@ -62,6 +75,6 @@ The same file in *different* students' folders, or in two snapshots of a class (
 
 Each ZIP gets an `ARCHIVE-README.md` inside (folders, file types, what the clean-up removed, and a keep-until date), so a ZIP sent to an office explains itself. Beside the ZIPs go `ARCHIVE-SUMMARY.md` (one row per class), `checksums.sha256` to prove years later that a copy is intact, and a copy of any loose files at the top of the term folder. For ZIPs made before this, `summarize "<term folder>" --dest "<archive folder>"` adds the same.
 
-## Try it
+## The picture
 
-Make a copy of an old term's folder and run `scan` on the copy. The picture above is a made-up term of three classes: six web repos with `node_modules`, four Visual Studio projects, and a week of homework photos with the Google Drive ZIP still beside them.
+The picture above is a made-up term of three classes: six web repos with `node_modules`, four Visual Studio projects, and a week of homework photos with the Google Drive ZIP still beside them.

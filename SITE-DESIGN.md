@@ -19,7 +19,7 @@ December 2026. The reasons behind the site, and what to decide next.
 |---|---|
 | `/` | Hero with the forklift image, evidence from the two studies, routes for teachers and students, three featured tools, how we use AI, links to courses.aaron.kr and pailab.io |
 | `/tools/` | Shared tools in seven categories, in term order, with filters; the made-up class; good tools by others |
-| `/tools/<name>/` | One page per tool: screenshot, use, marks, settings, limits, how to run |
+| `/tools/<name>/` | One page per tool, always in this order: title, one line, button, screenshot, the teal **How to use it** box, *Use it when*, *What you get*, reference sections, Settings, *What it cannot tell you* |
 | `/archive/` | Every tool, including the four not shared: picture, title, one line; filters by category, time and status |
 | `/best-practices/` | Which Korean and US document applies to whom, Korea's five principles |
 | `/best-practices/teachers/` | "Teaching and grading": three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, grading step by step (attendance first) and AI in grading, checklist |
@@ -56,8 +56,11 @@ From the Gemini slides and image: warm off-white, near-black text, amber accents
 | Headings | `#18181b` | `#fafaf9` |
 | Accent fill (forklift yellow) | `#f5a804` | `#f5a804` |
 | Accent text and links | `#b45309` | `#fbbf24` |
+| Second accent, the "How to use it" box only (teal) | `#0f766e` text, `#0d9488` border | `#5eead4` text, `#2dd4bf` border |
 
 The forklift yellow is too light for text on white (about 2:1), so links use the darker amber, which passes WCAG AA.
+
+**The How to use it box** (`_includes/howto.html`, added December 2026): a rounded box with a 2px teal border and the same teal at 10% as its background, right under the screenshot. Teal sits opposite the yellow, so the box never looks like a warning or a button. Its content comes from each page's front matter: `needs` (one line), `howto_first`, `howto`, `howto_out`; a page with `config:` also gets the three standard notebook steps (private folder, `config.json`, Run All) in the middle. Write site links in steps as `](~/tools/…)`. Held tools have no box. Keep running steps out of the page body: they belong in the box.
 
 **Type:** Space Grotesk for headings (also used on kspai.org and in your slides), Inter for text, Noto Sans KR for Korean, JetBrains Mono for code.
 

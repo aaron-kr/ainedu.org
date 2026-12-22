@@ -14,18 +14,24 @@ file: repo_stats.py
 limits:
   - "Commits and lines measure activity, not quality or effort."
   - "Pair work on one computer shows up as one person's commits."
+needs: |
+  Python 3, Git, and `pip install matplotlib`.
+howto:
+  - |
+    Clone the team's repository (or use one you already have).
+  - |
+    Download `repo_stats.py` (button above) and run it on the repository:
+
+    ```
+    python repo_stats.py path/to/repo
+    ```
+  - |
+    To mark an event on the charts, such as a design review, add `--event 2026-10-15 "Design review"`.
+  - |
+    Open the charts and the summary table, and give them to the team to write about.
 ---
 ## Use it when
 You teach a team project and want students to look at their own process, or write about it.
-
-## How to run it
-You need Python, Git and `matplotlib`.
-
-```
-pip install matplotlib
-python repo_stats.py path/to/repo
-python repo_stats.py path/to/repo --event 2026-10-15 "Design review"
-```
 
 ## What you get
 - `commits.csv` and `weekly.csv`, with developers renamed Dev1, Dev2 and so on

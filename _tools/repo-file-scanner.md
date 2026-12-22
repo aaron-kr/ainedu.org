@@ -30,6 +30,18 @@ config: |
     ],
     "students": []
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+howto:
+  - |
+    Run Part 1, read the proposed list of expected files, and copy the ones you want into `master_files` in the settings.
+  - |
+    Run Part 2 and open the CSV.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 Each student keeps all exercises in a single repo, and folder names differ from student to student. The scanner searches every folder, so layout does not matter.

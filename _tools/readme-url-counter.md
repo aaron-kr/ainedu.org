@@ -19,6 +19,16 @@ config: |
     "root": "C:/path/to/submissions",
     "slug": "assignment-slug"
   }
+needs: |
+  Python 3. Nothing else to install.
+howto_first:
+  - |
+    Download the class's repos into one folder, for example with GitHub Classroom's **Download** button or `gh classroom clone student-repos`.
+howto:
+  - |
+    Open the CSV: the links found in each README, and NO README where there is none.
+howto_out: |
+  `ainedu-private/out/`
 ---
 ## Use it when
 Students submit a web page, video or shared document by pasting its address into `README.md`.

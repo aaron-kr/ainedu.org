@@ -16,8 +16,27 @@ limits:
   - "A column with no date gets the day that agrees best with the system. In a class where almost everyone is present, several days fit equally well, so check the dates the Summary sheet marks for checking."
   - "It cannot know which side is right. It tells you which side is blank or different and suggests a fix; your messages and notes decide."
   - "The full report has names and student numbers. Share only `attendance_check_anon.xlsx`."
+needs: |
+  Python 3 and `pip install openpyxl xlrd pdfplumber`.
+howto:
+  - |
+    Make one folder for the term's attendance. Put **both files for each class** in it: your own attendance file, and the school system's export (Excel or PDF, downloaded from the school portal).
+  - |
+    Download `attendance_compare.py` (button above).
+  - |
+    In the attendance folder, make `attendance_classes.json`: one entry per class saying which file is yours (`mine`), which is the system's (`system`), and the export layout (`system_format`). See [*Settings file*](#settings-file) below.
+  - |
+    Open a terminal and run:
+
+    ```
+    python attendance_compare.py "path/to/attendance"
+    ```
+  - |
+    Open `_attendance_check/attendance_check.xlsx` in that folder. Read **Summary** first, then each class's **issues** sheet, and tick **Done?** as you fix each row.
+howto_out: |
+  `_attendance_check/` inside your attendance folder: `attendance_check.xlsx` (with names), `attendance_check_anon.xlsx` (codes only, safe to show someone) and `anon_key.csv` (keep private).
 ---
-## Step one of grading
+## Use it when
 
 Before any score is added up, the attendance has to be right. School systems drop marks, students check in on the wrong day, and you change something in the app but forget your own file. This tool lines the two up and lists **every** difference, and which side it is on.
 
@@ -29,9 +48,20 @@ A workbook with a Summary sheet, then two sheets per class:
 
 | Sheet | What it shows |
 |---|---|
-| **grid** | Students by class days. Where the two sides agree you see the mark; where they differ you see `you | system`, coloured by kind. |
+| **grid** | Students by class days. Where the two sides agree you see the mark; where they differ you see `yours | system`, coloured by kind. |
 | **issues** | One row per difference: date, both marks, the raw cells, the kind, a suggested fix and a **Done?** column to tick off. Filters are on. |
 | **Summary** | Each class, which side is the reference, the counts, and every one of your columns with the date it was given and how. |
+
+### Reading a cell that differs
+
+**Left of the bar is your own file, right of the bar is the school system.** The **issues** sheet keeps the same order: the *Your file* columns come before the *System* columns.
+
+| Cell | Your file | School system |
+|---|---|---|
+| `. | /` | present | absent |
+| `– | x` | no mark | late |
+| `e | /` | excused | absent |
+| `m | .` | partly absent | present |
 
 | Kind | Meaning | Usual fix |
 |---|---|---|
@@ -52,20 +82,18 @@ A second copy, `attendance_check_anon.xlsx`, uses codes (S001, S002 …) instead
 | `/` | absent | `/`, `X` (where `X` means absent) |
 | `e` `◆` `♦` | excused | `○`, `공결` |
 
-Some systems split a class day into periods or half-periods. The tool combines them: all absent is absent, a late first period is late, and absent for only some periods shows as `m` (partly absent).
+### What `m` means
 
-## Try it
+`m` is **partly absent**: the student missed some of that day's class hours, but not all of them. It comes from two places:
 
-```
-python make_demo_data.py
-python attendance_compare.py ainedu-demo/attendance
-```
+- **The system export splits the day into hours.** In the printed-form layout (`print_form`) every `/` is one hour absent, so `/` or `//` in a 3-hour class is `m`, and `///` is absent. A `/` plus a `#` (late) is also `m`. Set `hours_per_class` if your class is not 3 hours.
+- **Your own file has two checks on one day** (two columns next to each other, such as a check at the start and after the break). Absent in one and present or late in the other is `m`.
 
-The made-up class has six planted differences and one student who appears only in the system. The picture above is that run.
+All hours absent is `/`; late with no absence is `x`. An `m` on one side and `/` or `.` on the other usually means one side recorded the day by the hour and the other did not: check whether the student came for part of the class.
 
-## Your own classes
+## Settings file
 
-Put `attendance_classes.json` in your semester folder, one entry per class:
+Put `attendance_classes.json` in your attendance folder, one entry per class:
 
 ```json
 {
@@ -84,6 +112,15 @@ Put `attendance_classes.json` in your semester folder, one entry per class:
 | `date_header` | `nearest` if the date (or `3주`) sits once at the start of each week's block of columns |
 | `column_dates` | set a column's date by hand, for example `{"AQ": "10-27"}` |
 
+| `hours_per_class` | class hours per day in a `print_form` export (default 3) |
+
 Leave out `mine` for a class where you only have the system export: it then lists the weeks where attendance was not taken and every mark that is not "present".
 
-Needs `pip install openpyxl xlrd pdfplumber`.
+## Try it on the made-up class
+
+```
+python make_demo_data.py
+python attendance_compare.py ainedu-demo/attendance
+```
+
+The made-up class has six planted differences and one student who appears only in the system. The picture above is that run.
