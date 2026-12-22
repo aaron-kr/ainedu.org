@@ -13,10 +13,14 @@ Writes <class folder>/FINAL_attendance_<class>.xlsx (names: keep it private) wit
                 blue = change the system, red = update your own sheet, grey = no attendance in the system that day
     homework:   one column per assignment (Wk1, Wk2 ...), the best mark from every checker file you list
                 (o / ~ / \\), then bonus work
+    project:    (when the class has "project") Team, one column per project part (points), Extra, Peer factor and
+                Score: formulas that look the team's points up in the Project tab of project_check.py; type over any
+                part to change it for one student
     tests:      each test's version, parts, score used and notes, from your sheet or from a CSV by student number
     points:     attendance, homework, bonus, midterm, final, project
-    out of 100: each part times its weight, the total
-    grade:      letter from the cutoffs (F when absences reach the limit)
+    out of 100: each part times its weight, the total, and the curved total (optional curve in Settings:
+                points added to everyone, and/or a scaled curve "multiply by, then add" that lifts low totals more)
+    grade:      letter from the cutoffs on the curved total (F when absences reach the limit)
 The weights, full marks, costs and cutoffs are cells in the Settings tab, so the formulas follow your changes.
 The screen shows counts only, never names.
 
@@ -233,6 +237,20 @@ def num(v):
     try: return float(t) if '.' in t else int(t)
     except ValueError: return t or None
 
+def project_parts(fin):
+    """[(label, points)] for the class's team project: the spec's items, then Talk and Extra."""
+    pr = fin.get('project')
+    if not pr: return []
+    p = Path(pr.get('spec', ''))
+    if not p.is_absolute():
+        p = Path(__file__).resolve().parents[1] / 'repos' / 'project_specs' / (p.name if p.suffix else p.name + '.json')
+    sp = json.load(open(p, encoding='utf-8'))
+    return ([(it['label'], it['points']) for it in sp['items']] + [('Talk', sp.get('talk_points', 30))]
+            + [('Extra', sp.get('extra_points', 0))] * bool(sp.get('extra_points')))
+
+CURVE_NOTE = ('상대평가 reminder: A 25-30% · B 40-45% · rest C/D/F  |  or A 50% · B 50%  |  small class: A 70% · B 30%  ·  '
+              'F only for no attendance, D only when everything is failing')
+
 # ---------------------------------------------------------------- the workbook
 GRADES = [('A+', 95), ('A0', 90), ('B+', 85), ('B0', 80), ('C+', 75), ('C0', 70), ('D+', 65), ('D0', 60), ('F', 0)]
 FILLS = {'blue': 'BFDBFE', 'red': 'FECACA', 'grey': 'E5E7EB', 'yellow': 'FDE68A', 'head': 'F3F4F6', 'att': 'FFF7ED',
@@ -275,6 +293,7 @@ def layout(ws):
         else: break
     weeks = [j for j in att if re.fullmatch(r'W\d+', s(ws.cell(2, j).value))]
     return {'att': att, 'hw': [j for j in lab if kind[j] in ('H', 'BON')], 'tests': [j for j in lab if kind[j] in ('MID', 'FIN', 'PROJ')], 'weeks': weeks, 'total': find('Total'),
+            'curved': find('Curved'),
             'grade': find('Grade'), 'id': find('ID') or 2, 'first': first, 'last': last, 'ncol': max(lab), 'lab': lab, 'kind': kind}
 
 def style_sheet(ws):
@@ -309,11 +328,12 @@ def style_sheet(ws):
         ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'AND(ISNUMBER({a}),{a}=0)'], fill=fill(ZERO[0]),
                                                                       font=Font(color=ZERO[1], bold=True), stopIfTrue=True))
     # total and grade bands
-    if L_['total']:
-        t = f'{CL(L_["total"])}{r0}'
+    for tc in (L_['total'], L_['curved']):
+        if not tc: continue
+        t = f'{CL(tc)}{r0}'
         for lo, hi, bg, fg in BANDS:
             cond = [f'ISNUMBER({t})'] + ([f'{t}>={lo}'] if lo is not None else []) + ([f'{t}<{hi}'] if hi is not None else [])
-            ws.conditional_formatting.add(f'{t}:{CL(L_["total"])}{r1}', FormulaRule(
+            ws.conditional_formatting.add(f'{t}:{CL(tc)}{r1}', FormulaRule(
                 formula=[f'AND({",".join(cond)})'], fill=fill(bg), font=Font(color=fg, bold=True), stopIfTrue=True))
     if L_['grade']:
         g = f'{CL(L_["grade"])}{r0}'
@@ -389,11 +409,19 @@ def build(cls, folder, out_path=None):
     srows = [('Class hours', n_hours), ('Late costs', 0.5), ('◆ costs', 0.75), ('Absent costs', 1), ('Excused costs', 0),
              ('Homework o points', 2), ('Homework ~ points', 1), ('Absence limit (share of hours, F at or over)', 0.25),
              ('Weight: attendance', W['att']), ('Weight: homework', W['hw']), ('Weight: midterm', W['mid']),
-             ('Weight: final', W['fin']), ('Weight: project / other', W['proj']), ('Project full marks', fin.get('proj_max', 100))]
+             ('Weight: final', W['fin']), ('Weight: project / other', W['proj']), ('Project full marks', fin.get('proj_max', 100)),
+             ('Curve: points added to everyone', 0), ('Curve: scaled, multiply the total by', 1),
+             ('Curve: scaled, then add', 0), ('Curve: highest curved total', 100)]
     SET = {}
     for i, (k, v) in enumerate(srows, 3):
         se.cell(i, 1, k); se.cell(i, 2, v).fill = F('bon'); SET[k] = f'Settings!$B${i}'
     se.cell(3 + len(srows), 1, 'Weights add up to'); se.cell(3 + len(srows), 2, f'=SUM(B11:B15)')
+    for k, tip in (('Curve: points added to everyone', 'a blanket curve: +5 lifts everyone by 5'),
+                   ('Curve: scaled, multiply the total by', 'scaled curve: total x this + the next cell; lifts low totals more'),
+                   ('Curve: scaled, then add', 'e.g. x 0.8 + 20: 40 -> 52, 60 -> 68, 80 -> 84, 100 stays 100; x 0.5 + 62 = the AC midterm curve'),
+                   ('Curve: highest curved total', 'nobody goes over this')):
+        se.cell(int(SET[k].split('$')[-1]), 3, tip).font = Font(size=9, color='666666')
+    se.cell(1, 3, CURVE_NOTE).font = Font(size=9, color='9D174D')
     g0 = 5 + len(srows)
     se.cell(g0 - 1, 1, 'Grade cutoffs (lowest total for the grade)').font = bold
     for i, (g, cut) in enumerate(GRADES):
@@ -410,12 +438,18 @@ def build(cls, folder, out_path=None):
     for i, (k, t) in enumerate(main_cols, 1): cols.append((f'Wk{i}', 'H', t))
     c_bon0 = len(cols) + 1
     for i, (k, t) in enumerate(bonus_cols, 1): cols.append((f'B{i}', 'BON', t))
+    parts = project_parts(fin)
+    c_proj0 = len(cols) + 1
+    if parts:
+        cols.append(('Team', 'N', None))
+        for lab_, pts in parts: cols.append((lab_, 'N', pts))
+        cols += [('Peer', 'N', None), ('Score', 'PROJ', None)]
     c_test = {}
     for t in tests:
         c_test[t['name']] = len(cols) + 1
         for p in t['parts']: cols.append((p, t['kind'] if p == t['score'] else 'N', t['name']))
     POINTS = ['Abs', 'Late', 'Att', 'HW', 'Bonus', 'Mid', 'Fin', 'Proj', 'Points']
-    PCT = ['Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total']
+    PCT = ['Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total', 'Curved']
     c_pts = len(cols) + 1
     for p in POINTS: cols.append((p, 'P', None))
     c_pct = len(cols) + 1
@@ -437,11 +471,14 @@ def build(cls, folder, out_path=None):
     ws.cell(2, c_hw0, 'Homework') if main_cols else None
     ws.cell(2, c_bon0, 'Bonus work') if bonus_cols else None
     for t in tests: ws.cell(2, c_test[t['name']], t['name'])
+    if parts: ws.cell(2, c_proj0, 'Project')
+    ws.cell(1, c_pct, CURVE_NOTE).font = Font(size=9, color='9D174D')
     ws.cell(2, c_pts, 'Points'); ws.cell(2, c_pct, 'Out of 100'); ws.cell(2, c_gr, 'Grade')
     ws.cell(5, 1, 'kind'); ws.cell(6, 1, 'max')
     att_rng = lambda r: f'{CL(c_att0)}{r}:{CL(c_hw0 - 1)}{r}'
     hw_rng = lambda r: f'{CL(c_hw0)}{r}:{CL(max(c_hw0, c_bon0 - 1))}{r}'
-    bon_rng = lambda r: f'{CL(c_bon0)}{r}:{CL(max(c_bon0, (min(c_test.values()) if c_test else c_pts) - 1))}{r}'
+    bon_end = c_proj0 - 1
+    bon_rng = lambda r: f'{CL(c_bon0)}{r}:{CL(max(c_bon0, bon_end))}{r}'
     score_cells = lambda r, kind: [f'{CL(c_test[t["name"]] + t["parts"].index(t["score"]))}{r}' for t in tests if t['kind'] == kind]
     # maxes (row 6)
     ws.cell(6, C['Att'], f'={SET["Class hours"]}')
@@ -453,6 +490,10 @@ def build(cls, folder, out_path=None):
                    ('Fin %', 'Weight: final'), ('Proj %', 'Weight: project / other')):
         ws.cell(6, C[key], f'={SET[w]}')
     ws.cell(6, C['Total'], f'=SUM({CL(C["Att %"])}6:{CL(C["Proj %"])}6)')
+    if parts:
+        for i, (lab_, pts) in enumerate(parts): ws.cell(6, c_proj0 + 1 + i, pts)
+        c_peer, c_score = c_proj0 + 1 + len(parts), c_proj0 + 2 + len(parts)
+        ws.cell(6, c_score, f'={SET["Project full marks"]}')
     for t in tests:
         ws.cell(6, c_test[t['name']] + t['parts'].index(t['score']), t['max'])
 
@@ -474,6 +515,19 @@ def build(cls, folder, out_path=None):
         for t in tests:
             for p_i, p in enumerate(t['parts']):
                 ws.cell(r, c_test[t['name']] + p_i, t['vals'].get(sid, {}).get(p))
+        if parts:
+            # the team, its points per part and the peer factor come from the Project tab (project_check.py --final);
+            # whole-column lookups, so the Project tab can grow without breaking these
+            look = lambda col: f'INDEX(Project!${col}:${col},MATCH($B{r},Project!$A:$A,0))'
+            ws.cell(r, c_proj0, f'=IFERROR(IF({look("C")}="","",{look("C")}),"")')
+            tm = f'${CL(c_proj0)}{r}'
+            for i, (lab_, pts) in enumerate(parts):
+                ws.cell(r, c_proj0 + 1 + i, f'=IF({tm}="","",IFERROR(INDEX(Project!$A:$ZZ,MATCH({tm},Project!$A:$A,0),'
+                                            f'MATCH("{lab_} pts",Project!$3:$3,0)),""))')
+            ws.cell(r, c_peer, f'=IFERROR(IF({look("F")}="","",{look("F")}),"")')
+            prng = f'{CL(c_proj0 + 1)}{r}:{CL(c_peer - 1)}{r}'; pe = f'{CL(c_peer)}{r}'
+            ws.cell(r, c_score, f'=IF(COUNT({prng})=0,"",ROUND(MIN({CL(c_score)}$6,SUM({prng})*IF(ISNUMBER({pe}),{pe},1)),1))')
+            ws.cell(r, C['Proj'], f'=IF(ISNUMBER({CL(c_score)}{r}),{CL(c_score)}{r},"")')
         A = att_rng(r)
         cnt = lambda rng, mark: f'SUMPRODUCT(--({rng}="{mark}"))'
         ws.cell(r, C['Abs'], '=' + cnt(A, '/'))
@@ -496,8 +550,10 @@ def build(cls, folder, out_path=None):
         ws.cell(r, C['Fin %'], f'=IF(N({M("Fin")})>0,N({P("Fin")})/{M("Fin")}*{CL(C["Fin %"])}$6,0)')
         ws.cell(r, C['Proj %'], f'=IF(N({M("Proj")})>0,N({P("Proj")})/{M("Proj")}*{CL(C["Proj %"])}$6,0)')
         ws.cell(r, C['Total'], f'=ROUND(SUM({CL(C["Att %"])}{r}:{CL(C["Proj %"])}{r}),2)')
+        ws.cell(r, C['Curved'], f'=ROUND(MIN({SET["Curve: highest curved total"]},MAX({P("Total")},{P("Total")}*{SET["Curve: scaled, multiply the total by"]}'
+                                f'+{SET["Curve: scaled, then add"]})+{SET["Curve: points added to everyone"]}),2)')
         ws.cell(r, C['Grade'], f'=IF({P("Abs")}>={SET["Class hours"]}*{SET["Absence limit (share of hours, F at or over)"]},"F",'
-                               f'INDEX({CUTS[1]},MIN({len(GRADES)},COUNTIF({CUTS[0]},">"&{P("Total")})+1)))')
+                               f'INDEX({CUTS[1]},MIN({len(GRADES)},COUNTIF({CUTS[0]},">"&{P("Curved")})+1)))')
         notes = []
         if st.get('system_only'): notes.append('only in the system')
         if main_cols and not hw.get(sid): notes.append('no homework record: check the account')
@@ -513,12 +569,17 @@ def build(cls, folder, out_path=None):
             if col in ('blue', 'red'):
                 d = att['dates'][k // att['hours']]
                 changes.append((col, d, k % att['hours'] + 1, sid, st['name'], ac.NAME.get(m, m), ac.NAME.get(sv, sv), ac.PERIOD_SHOW[f]))
-        for key in ('Att', 'Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total', 'Mid', 'Fin'):
+        for key in ('Att', 'Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total', 'Curved', 'Mid', 'Fin', 'Proj'):
             ws.cell(r, C[key]).number_format = '0.0#'
     last = R0 + len(students) - 1
+    g = f'{CL(C["Grade"])}{R0}:{CL(C["Grade"])}{last}'
+    share = lambda pat: f'TEXT(COUNTIF({g},"{pat}")/MAX(1,COUNTA({g})),"0%")'
+    ws.cell(1, C['Note'], f'="now: A "&{share("A*")}&" · B "&{share("B*")}&" · C "&{share("C*")}&" · D "&{share("D*")}&" · F "&{share("F")}')
+    ws.cell(1, C['Note']).font = Font(size=9, bold=True, color='9D174D')
 
     # ---- styling ----
-    groups = [(c_att0, c_hw0 - 1, 'att'), (c_hw0, c_bon0 - 1, 'hw'), (c_bon0, (min(c_test.values()) if c_test else c_pts) - 1, 'bon'),
+    groups = [(c_att0, c_hw0 - 1, 'att'), (c_hw0, c_bon0 - 1, 'hw'), (c_bon0, c_proj0 - 1, 'bon'),
+              (c_proj0, (min(c_test.values()) if c_test else c_pts) - 1, 'proj'),
               (c_pts, c_pct - 1, 'pts'), (c_pct, c_gr - 1, 'pct'), (c_gr, c_gr + 1, 'grade')]
     for t in tests:
         a = c_test[t['name']]; groups.append((a, a + len(t['parts']) - 1, 'mid' if t['kind'] == 'MID' else 'fin'))
@@ -533,8 +594,9 @@ def build(cls, folder, out_path=None):
     for j in range(1, len(cols) + 1):
         lab, kind, _ = cols[j - 1]
         ws.column_dimensions[CL(j)].width = 3.2 if kind in ('A', 'H', 'BON') else (14 if j in (2, 3) else (30 if lab == 'Note' else 7))
+    if parts: ws.column_dimensions[CL(c_proj0)].width = 8
     for k in range(len(keep)): ws.column_dimensions[CL(4 + k)].width = 14
-    for j in range(c_hw0, c_test and min(c_test.values()) or c_pts):
+    for j in range(c_hw0, c_proj0):
         ws.cell(3, j).alignment = Alignment(text_rotation=90, vertical='bottom'); ws.cell(3, j).font = Font(size=7)
     ws.row_dimensions[3].height = 90
     for j in range(c_att0, c_hw0):
@@ -560,6 +622,11 @@ def build(cls, folder, out_path=None):
     for f_, role, got, miss in sources: nt.append([f_, role, got, miss])
     nt.append(['Homework columns', '; '.join(f'Wk{i}: {t}' for i, (_, t) in enumerate(main_cols, 1))])
     nt.append(['Bonus columns', '; '.join(f'B{i}: {t}' for i, (_, t) in enumerate(bonus_cols, 1))])
+    if parts: nt.append(['Project columns', 'Team, ' + ', '.join(f'{l} ({p})' for l, p in parts) + ', Peer, Score: looked up in the '
+                         'Project tab (run project_check.py --final); type a number over a part to change it for one student; '
+                         'Score = min(full marks, sum of parts x peer factor)'])
+    nt.append(['Curve', 'Curved = min(highest, max(Total, Total x multiply + add) + points for everyone); the grade uses Curved. '
+               'All curve cells in Settings start at "no change".'])
     for t in tests: nt.append([f"Test {t['name']}", f"score used: {t['score']} (full marks {t['max']}), found for {t['found']} of {len(students)}"])
     nt.append([]); nt.append(['Formulas', 'Att = hours - / x absent cost - x x late cost - ◆ x ◆ cost - e x excused cost;  HW = o x 2 + ~ x 1;  '
                               'HW % = min(1, (HW + bonus) / HW full marks) x weight;  Grade = F when absences >= limit, else the cutoffs'])
@@ -623,6 +690,10 @@ def keep_edits(cls, folder):
 
 TYPED = ('Name', 'No')                                  # columns you fill in by hand
 
+def is_formula(v):
+    """A formula, also one Excel saved as an array formula (openpyxl gives an ArrayFormula object, not text)."""
+    return (isinstance(v, str) and v.startswith('=')) or hasattr(v, 'text') and str(getattr(v, 'text', '')).startswith('=')
+
 def rebuild(cls, folder):
     """A fresh layout (new columns, new marks) that keeps what you typed in your FINAL file: names, scores of tests
     you type yourself (manual or from your sheet), extra note text and the Settings values. Attendance, homework
@@ -655,8 +726,8 @@ def rebuild(cls, folder):
             jo = where.get((grp, lab))
             if not jo: continue
             ov = wo.cell(ro, jo).value; nv = wn.cell(rr, j).value
-            if ov in (None, '') or (isinstance(ov, str) and ov.startswith('=')): continue
-            typed_over = isinstance(nv, str) and nv.startswith('=')        # a number you typed over one of our formulas
+            if ov in (None, '') or is_formula(ov): continue
+            typed_over = is_formula(nv) or (nv in (None, '') and s(wn.cell(5, j).value) != 'A')   # typed over a formula, or into a cell we leave blank
             if lab in TYPED or grp in typed_tests or typed_over or (lab in fin.get('keep_cols', {}) and nv in (None, '')):
                 if s(ov) != s(nv): wn.cell(rr, j).value = ov; kept += 1
             elif lab == 'Note':                                   # your own words in the note stay
@@ -667,12 +738,12 @@ def rebuild(cls, folder):
         jo = where.get(key)
         if not jo: continue
         ov, nv = wo.cell(6, jo).value, wn.cell(6, j).value
-        if ov not in (None, '') and not str(ov).startswith('=') and s(ov) != s(nv): wn.cell(6, j).value = ov; kept += 1
+        if ov not in (None, '') and not is_formula(ov) and s(ov) != s(nv): wn.cell(6, j).value = ov; kept += 1
     so, sn = old['Settings'], new['Settings']                     # your weights, costs and cutoffs
     lab_o = {s(so.cell(i, 1).value): so.cell(i, 2).value for i in range(1, so.max_row + 1) if s(so.cell(i, 1).value)}
     for i in range(1, sn.max_row + 1):
         k = s(sn.cell(i, 1).value)
-        if k in lab_o and lab_o[k] is not None and not str(lab_o[k]).startswith('=') and s(lab_o[k]) != s(sn.cell(i, 2).value):
+        if k in lab_o and lab_o[k] is not None and not is_formula(lab_o[k]) and s(lab_o[k]) != s(sn.cell(i, 2).value):
             sn.cell(i, 2).value = lab_o[k]; kept += 1
     lost = sorted({f'{g} {l}'.strip() for (g, l) in ko.values()} - {f'{g} {l}'.strip() for (g, l) in kn.values()})
     extra = [n for n in old.sheetnames if n not in new.sheetnames]   # your own tabs (and Project) come along as values
@@ -680,7 +751,7 @@ def rebuild(cls, folder):
         src, dst = old[n], new.create_sheet(n)
         for row in src.iter_rows():
             for c in row:
-                if c.value is not None: dst.cell(c.row, c.column, c.value)
+                if c.value is not None: dst.cell(c.row, c.column, c.value.text if hasattr(c.value, 'text') else c.value)
     new.save(path)
     return dict(r, path=path, kept=kept, backup=bk, lost=lost, tabs=extra)
 

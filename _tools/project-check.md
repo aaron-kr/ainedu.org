@@ -29,14 +29,17 @@ howto:
     python project_check.py "team repos" ml-team-project.json --ratings ratings.csv --repos-like group
     python project_check.py "team repos" ml-team-project.json --ratings ratings.csv --members participation.csv --final FINAL_attendance_Data.xlsx --repos-like group
     ```
+
+    With the team-member feedback form (Google Forms responses), add `--feedback responses.xlsx`. If one form serves two sections, add `--feedback-filter` with a word from the section answer, such as `--feedback-filter PM`. Run it again whenever more answers come in: your changes in the Project tab stay.
   - |
-    Open the **Project** tab. Check the `~` and `\` marks and the notes, change any mark you disagree with, and fill in the **peer factor** for students the team-member feedback says did more or less (blank = 1, 0 = no project points, 1.1 = 10% more, capped at 100).
+    Open the **Project** tab. Check the `~` and `\` marks and the notes, change any mark you disagree with. The **peer factor** comes from the Peer tab when you gave the feedback form; type your own over it where you know better (blank = 1, 0 = no project points, 1.1 = 10 % more, capped at 100).
 howto_out: |
   `project_check.csv` next to the repos, or with `--final` a **Project** tab in your [final sheet](~/tools/final-sheet/) (backed up first) whose scores fill the FINAL tab's Proj column.
 limits:
   - "It checks that the parts are there and were run, not that they are good. Your rating of the talk is where quality comes in, and you can change every mark."
   - "A file found only by what it says, not by its name, is noted \"check\"."
-  - "Who did what is not in one team repo, since one student often pushes everything. Commits are listed per team for context only; the peer factor is yours to set."
+  - "Who did what is not in one team repo, since one student often pushes everything. Commits are listed per team for context only; the peer factor comes from what teammates say, and you can change it."
+  - "Early in the feedback, one teammate's rating can decide a factor. Look at the number of ratings before you trust a low one."
   - "PDF and PowerPoint text is not read, only found. Reports in Word, HWPX, Markdown or a notebook are read to look for each member's role."
 ---
 ## Use it when
@@ -65,4 +68,18 @@ The ratings export has one row per rater, team and criterion (1–5). The rater 
 | Team table | the marks (coloured), the talk ratings, extra work, points, talk points, team score, commits, authors, active weeks, notes |
 | Student table | ID, name, team (your Team column first, then the participation list, then commits), commits, team score, **peer factor**, project score |
 
-A student with commits in another team's repo, or with no team at all, gets a note.
+A student with commits in another team's repo, or with no team at all, gets a note. The team table also has one "*part* pts" column per part, which the FINAL sheet's Project columns look up.
+
+## The Peer tab (team-member feedback)
+
+The form asks each student to rate every teammate, themselves first, from 1 to 5, and to say whether they met deadlines, what they did and anything else. For each student the Peer tab shows:
+
+| Column | What it holds |
+|---|---|
+| Ratings, Average, Lowest | the scores from teammates (their own rating is not counted) |
+| Self | their rating of themselves, to compare |
+| Not on time | how many teammates did not answer "yes" to the deadline question |
+| Peer factor | max(lowest, min(1, average ÷ 3.5)): 3.5 or more keeps the full team score, 2 gives 57 %. "Full at" and "lowest" are cells at the top |
+| What they did, Comments | what the teammates wrote |
+
+Names are matched to your class list, and one answer counts as one team, so a student who had no team yet is placed in it. A student named with another team gets "check the team". When a student answered twice, the latest answer counts.

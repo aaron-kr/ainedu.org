@@ -428,3 +428,12 @@ homework; 0 in red when nothing was submitted.
 **Something the AI got wrong that I had to catch:** the first project tab wrote its header one row
 too low, so the first team overwrote the points row; found when the recalculated scores came out wrong.
 
+
+## Final sheet curve and project columns; team-member feedback — 2026-12-23
+**What I asked for:** an optional curve in the final sheet, the parts of a team project as editable columns,
+and the team-member feedback form turned into peer factors.
+**What changed:** /tools/final-sheet/ explains the Project columns, the Curved column and the curve settings
+(points for everyone; multiply, then add) and the 상대평가 reminder in row 1. /tools/project-check/ has the
+`--feedback` option and a section on the Peer tab. Downloads refreshed from the private tools repo.
+**Something the AI got wrong that I had to catch:** see the tools repo log for this date (a rebuild bug with
+array formulas and blank cells, fixed before anything was published).

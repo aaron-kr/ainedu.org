@@ -54,10 +54,11 @@ It is the last week. The attendance is in two places, the homework in three, the
 | **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Absences red, lates yellow, excused blue, `◆` purple. Changes by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences) show in the mark itself: **blue bold** with a blue edge = change the system, **red bold** = update your sheet, grey italic = the system has no attendance that day. A darker line frames each week. |
 | **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. No file found is `\` (pink), never a blank. A student with no record at all says so in the Note column. |
 | **Bonus work** | assignments with "bonus" in the title, and extra Classroom work that matches no homework column. It can only add points. |
+| **Project** | only for a class with a team project (`"project": {"spec": "..."}` in its settings): Team, one column per part of the project (README, proposal, notebooks, report, slides, talk, extra), the peer factor and the score, looked up in the Project tab of the [team project check]({{ '/tools/project-check/' | relative_url }}). Type a number over any part to change it for one student. Score = sum of the parts × peer factor, at most the full marks. |
 | **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. A test read from a CSV with no row for a student (nothing submitted) gets 0, and every 0 is red, so you know where to check. |
 | **Points** | absences, lates, attendance points, homework, bonus, midterm, final, project. |
-| **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total. |
-| **Grade** | the letter from the cut-offs, or F when absences reach the limit. |
+| **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total and the **curved** total. |
+| **Grade** | the letter from the cut-offs on the curved total, or F when absences reach the limit. |
 
 The total and the grade are coloured: green from 90 (A), yellow in the 80s (B), orange in the 70s (C), red in the 60s (D), black under 60 (F). Every second row is light grey. The colours are conditional formatting, so they follow the marks and scores you change.
 
@@ -69,7 +70,17 @@ The formulas follow the **Settings** tab: change a weight or a cut-off and every
 | Homework | `o` × 2 + `~` × 1 |
 | Homework % | min(1, (homework + bonus) ÷ full marks) × weight |
 | Midterm, final | the score used (several tests in one part are added up) ÷ full marks × weight |
-| Grade | F when absences ≥ ¼ of the hours; otherwise the highest grade whose cut-off the total reaches |
+| Curved | min(highest, max(total, total × "multiply by" + "then add") + points for everyone) |
+| Grade | F when absences ≥ ¼ of the hours; otherwise the highest grade whose cut-off the curved total reaches |
+
+### The curve
+
+A curve is optional and starts at "no change". Two kinds sit in the Settings tab and can be used together:
+
+- **Points added to everyone**: a blanket curve. +5 lifts every total by 5.
+- **Scaled**: the total is multiplied by one cell, then another is added, which lifts low totals more than high ones. × 0.8 + 20 turns 40 into 52, 60 into 68 and 80 into 84, and 100 stays 100. Nobody goes down, and nobody goes over the highest curved total (100).
+
+Row 1 of the FINAL tab shows a reminder of the usual relative-grading (상대평가) patterns: A 25–30 % and B 40–45 % with the rest C, D and F; or A 50 % and B 50 %; rarely, in a small class, A 70 % and B 30 %. Next to it is the share of each letter right now, so you can see where a curve lands before you enter grades in the school system. The sheet does not choose a curve for you: which pattern applies depends on the school and the class.
 
 ## When you have already edited the file
 
