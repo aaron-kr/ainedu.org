@@ -5,6 +5,8 @@
  *   Setup      – class info, start date, holidays, scoring rules, grade table
  *   Student view – IDs masked, absences only (for sharing via IMPORTRANGE)
  *   Guide      – how to use it
+ * Layouts: homework inside each week (version 1), in a block after the weeks, none, or 'grouped'
+ * (version 2: all class hours, then all homework, then the exam blocks, then the scores and the grade).
  * Every formula reads a "kind" row (row 6: A = class hour, H = homework, MID/FIN
  * = exam score, N = note, T = exam total, - = not counted), so attendance and
  * homework marks can sit side by side without confusing the counts.
@@ -22,6 +24,8 @@
     midWeek: 8,
     finalWeek: 16,
     homework: 'weekly',  // 'weekly' (inside each week) | 'separate' (block after week 16) | 'none'
+                         // | 'grouped' (version 2: every class hour first, then all homework, then the exams)
+    hwCount: 12,         // homework columns in the 'grouped' layout
     examParts: [{ label: 'Q', max: 45 }, { label: 'C', max: 20 }],
     rows: 80,            // student rows
     start: '2027-03-02', // first class date (yyyy-mm-dd); can be changed in the sheet
@@ -71,6 +75,7 @@
   function layout(o) {
     var cols = [], c = 9; // first week column = I
     var weekSpans = [];
+    if (o.homework === 'grouped') return layoutGrouped(o);
     for (var w = 1; w <= o.weeks; w++) {
       var exam = w === o.midWeek ? 'MID' : (w === o.finalWeek ? 'FIN' : null);
       var first = c;
@@ -92,11 +97,39 @@
     return { cols: cols, weekSpans: weekSpans, hwSpan: hwSpan, last: c - 1, next: c };
   }
 
+  // Version 2: attendance together on the left (easy to paste from a system export), then every homework
+  // (Wk1, Wk2 ...), then each exam with its version, parts, note and total.
+  function layoutGrouped(o) {
+    var cols = [], c = 9, weekSpans = [];
+    for (var w = 1; w <= o.weeks; w++) {
+      var first = c;
+      for (var h = 1; h <= o.hours; h++) cols.push({ c: c++, kind: 'A', label: String(h), w: w, h: h });
+      weekSpans.push({ w: w, from: first, to: c - 1, exam: null, tag: w === o.midWeek ? 'Midterm' : (w === o.finalWeek ? 'Final' : '') });
+    }
+    var hf = c;
+    for (var k = 1; k <= o.hwCount; k++) cols.push({ c: c++, kind: 'H', label: 'Wk' + k, w: Math.min(k, o.weeks) });
+    var hwSpan = o.hwCount > 0 ? { from: hf, to: c - 1 } : null;
+    [['MID', o.midWeek], ['FIN', o.finalWeek]].forEach(function (e) {
+      var f = c;
+      cols.push({ c: c++, kind: 'N', label: 'Ver', w: e[1], exam: e[0] });
+      o.examParts.forEach(function (p) { cols.push({ c: c++, kind: e[0], label: p.label, max: p.max, w: e[1] }); });
+      cols.push({ c: c++, kind: 'N', label: 'Note', w: e[1], exam: e[0] });
+      cols.push({ c: c++, kind: 'T', label: 'Ttl', w: e[1], exam: e[0] });
+      weekSpans.push({ w: e[1], from: f, to: c - 1, exam: e[0], block: true });
+    });
+    return { cols: cols, weekSpans: weekSpans, hwSpan: hwSpan, last: c - 1, next: c, grouped: true };
+  }
+
   function build(ExcelJS, opts) {
     var o = {}, k;
     for (k in DEFAULTS) o[k] = DEFAULTS[k];
     for (k in (opts || {})) if (opts[k] !== undefined && opts[k] !== null && opts[k] !== '') o[k] = opts[k];
     o.hours = Math.max(1, Math.min(6, +o.hours || 3));
+    if (o.homework === 'grouped') {          // 15 weeks of classes; the final is in the last week
+      if (!(opts && opts.weeks)) o.weeks = 15;
+      if (!(opts && opts.finalWeek)) o.finalWeek = Math.min(18, +o.weeks || 15);
+      o.hwCount = Math.max(0, Math.min(30, +o.hwCount || 0));
+    }
     o.weeks = Math.max(o.finalWeek, Math.min(18, +o.weeks || 16));
     o.rows = Math.max(5, Math.min(300, +o.rows || 80));
     var W = o.weights || DEFAULTS.weights;
@@ -220,12 +253,13 @@
     // week label row 2
     lay.weekSpans.forEach(function (sp) {
       var a = L(sp.from) + '2';
-      var lbl = sp.exam === 'MID' ? 'Midterm' : (sp.exam === 'FIN' ? 'Final' : '');
-      ws.getCell(a).value = { formula: '"W' + sp.w + (lbl ? ' ' + lbl : '') + ' · "&TEXT(Setup!$G$' + (S.week0 + sp.w - 1) + ',"m/d")' };
+      var lbl = sp.exam === 'MID' ? 'Midterm' : (sp.exam === 'FIN' ? 'Final' : (sp.tag || ''));
+      ws.getCell(a).value = sp.block ? (sp.exam === 'MID' ? 'Midterm 중간고사' : 'Final 기말고사')
+        : { formula: '"W' + sp.w + (lbl ? ' ' + lbl : '') + ' · "&TEXT(Setup!$G$' + (S.week0 + sp.w - 1) + ',"m/d")' };
       if (sp.to > sp.from) ws.mergeCells(a + ':' + L(sp.to) + '2');
     });
     if (lay.hwSpan) {
-      ws.getCell(L(lay.hwSpan.from) + '2').value = 'Homework 과제 (by week)';
+      ws.getCell(L(lay.hwSpan.from) + '2').value = lay.grouped ? 'Homework 과제' : 'Homework 과제 (by week)';
       ws.mergeCells(L(lay.hwSpan.from) + '2:' + L(lay.hwSpan.to) + '2');
     }
 
@@ -462,5 +496,5 @@
     });
   }
 
-  return { build: build, DEFAULTS: DEFAULTS, MARKS: MARKS, layout: layout };
+  return { build: build, DEFAULTS: DEFAULTS, MARKS: MARKS, layout: layout, layoutGrouped: layoutGrouped };
 });

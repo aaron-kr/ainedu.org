@@ -55,8 +55,8 @@ run_stats:
   - { n: "4", label: "classes" }
   - { n: "155", label: "students" }
   - { n: "40", label: "assignments" }
-  - { n: "75+", label: "minutes, files saved" }
-run_note: "One real term with \"save_files\": true, December 2026: still on the third class after 75 minutes. Later runs skip what is already saved."
+  - { n: "168", label: "minutes, every file saved" }
+run_note: "One real term with \"save_files\": true, December 2026: 168 minutes for the first full run. Later runs skip what is already saved."
 ---
 ## Use it when
 You collect weekly work in Google Classroom and are tired of opening files one at a time.

@@ -371,3 +371,24 @@ statistics go. New page and made-up screenshot for `ipynb_homework_check.py`.
 
 **Checked:** build, light and dark screenshots, the made-up run (every planted case got
 its intended mark).
+
+## Final sheet page, attendance check version 2, grouped template — 2026-12-22 (night)
+
+**Tool(s) used:** Claude Code (Opus 5.5), Python, Node + ExcelJS, headless Chrome.
+**What I asked for:** a version 2 of the attendance check ("update absences": any non-absent
+mark wins; blue = change the system, red = update my sheet) next to version 1 on the same page,
+a final grading sheet tool, a grouped (version 2) attendance template with attendance, then
+homework, then tests, then points, %, grade; real stats on the pages.
+**What I kept as-is:** version 1 of the check (still the default) and the weekly template.
+**What I changed or rejected, and why:**
+- `_tools/attendance-compare.md`: one page, one tool, a flag (`--mode update`) and a
+  "Version 2: update absences" section with the colour table; run stats from the real run.
+- New `_tools/final-sheet.md` (order 3.5) + `scripts/shot_final.py` (real run on the made-up
+  class; points/total/grade worked out in the script with the sheet's default settings because
+  the workbook holds formulas) + `downloads/final_sheet.py`.
+- `assets/js/attendance-template.js`: `homework: 'grouped'` + `hwCount`; builder option and
+  homework-count field; ready-made `attendance-template-3h-grouped.xlsx` (checked in Excel:
+  45 hours, 12 homework, two exam blocks, totals and grade, no errors).
+- Collector run stats: the first full real run took 168 minutes.
+**Something the AI got wrong that I had to catch:** the export guard caught "WKU" in a code
+comment and "ut-" in "cut-offs"; both reworded.

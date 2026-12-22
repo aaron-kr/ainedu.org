@@ -129,7 +129,7 @@ Code under MIT (`LICENSE`), text and pictures under CC BY 4.0 (`LICENSE-CONTENT.
 
 ## The attendance and grade sheet
 
-`assets/js/attendance-template.js` builds the workbook with ExcelJS, in the browser (the form on the tool page; `assets/vendor/exceljs.min.js` is loaded only when the button is pressed) and in Node (`scripts/build_attendance_template.js` writes the four files in `downloads/`; `.gitignore` lets only `attendance-template-*.xlsx` through). After changing the generator, rebuild the downloads and the screenshot (`scripts/shot_attendance_sheet.js`).
+`assets/js/attendance-template.js` builds the workbook with ExcelJS, in the browser (the form on the tool page; `assets/vendor/exceljs.min.js` is loaded only when the button is pressed) and in Node (`scripts/build_attendance_template.js` writes the four files in `downloads/`; `.gitignore` lets only `attendance-template-*.xlsx` through). After changing the generator, rebuild the downloads and the screenshot (`scripts/shot_attendance_sheet.js`). Layouts: `weekly` (version 1), `separate`, `none`, and `grouped` (version 2: all class hours, then `hwCount` homework columns, then the exam blocks with Ver / parts / Note / Ttl).
 
 Choices behind it, from five real end-of-term sheets:
 - **A "kind" row** (A, H, MID, FIN, N, T, -) instead of unique symbols per purpose. Formulas use `SUMPRODUCT` with exact comparison, which avoids `COUNTIF`'s wildcards (`~ * ?`) and lets homework sit inside each week.

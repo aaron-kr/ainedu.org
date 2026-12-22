@@ -2,6 +2,7 @@
 
     python attendance_compare.py CLASS_FOLDER            # uses CLASS_FOLDER/attendance_classes.json
     python attendance_compare.py CLASS_FOLDER --only ClassA
+    python attendance_compare.py CLASS_FOLDER --mode update   # version 2: update absences (see below)
 
 Reads the files, never changes them, and writes to CLASS_FOLDER/_attendance_check/:
     attendance_check.xlsx       real names: for you, to fix the files (do not share)
@@ -10,6 +11,10 @@ Reads the files, never changes them, and writes to CLASS_FOLDER/_attendance_chec
 The text printed on screen uses codes only.
 
 Every non-matching mark is listed, with which side is blank or different and a suggested fix.
+
+Version 2, --mode update: everyone starts absent, so any mark that is not "absent" on either side is taken
+as the right one, hour by hour. Writes _attendance_check/attendance_update.xlsx: one final mark per class hour,
+blue = change the system, red = update your own sheet, plus a list of every change.
 
 Statuses after reading:  P present  L late  A absent  E excused  M partly absent (some periods)
                          N no mark (attendance not taken / cell empty)  ? a mark the script does not know
@@ -202,7 +207,7 @@ SYMBOLS = {
     'circles':   {'○': 'P', '△': 'L', 'X': 'A', '/': 'A', '◎': 'E', '공': 'E'},
     'pdf_grid':  {'/': 'A', 'X': 'L', '○': 'E', '△': 'L'},
     'code_string': {'.': 'P', 'X': 'A', '_': 'N', 'L': 'L', 'E': 'E', '△': 'L', 'O': 'E'},
-    'mine': {'.': 'P', '..': 'P', 'o': 'P', 'x': 'L', 'ㅌ': 'L', '#': 'L', '/': 'A', 'e': 'E', 'ㄷ': 'E', '◆': 'E', '♦': 'E'},
+    'mine': {'.': 'P', '..': 'P', 'o': 'P', 'x': 'L', 'ㅌ': 'L', '#': 'L', '/': 'A', 'e': 'E', 'ㄷ': 'E', '◆': 'E', '♦': 'E', 'm': 'M'},
 }
 
 def student_rows(rows, idc, name_of=None):
@@ -327,7 +332,10 @@ def mine(path, cfg, sys_data):
     """Find your mark columns, give each a date (from its header, or by best fit with the system)."""
     rows = sheet_with_students(read_any(path), cfg.get('sheet'))
     sym = SYMBOLS['circles'] if cfg.get('my_symbols') == 'circles' else SYMBOLS['mine']
-    own = set(sym) - (set(SYMBOLS['six_cells']) if sym is SYMBOLS['mine'] else set())   # marks only you use
+    is_mine = sym is SYMBOLS['mine']
+    own = set(sym) - (set(SYMBOLS['six_cells']) if is_mine else set())   # marks only you use
+    if cfg.get('mode') == 'update' and is_mine:
+        sym = dict(sym, **{'◆': 'D', '♦': 'D'})   # keep ◆ as its own mark: your formula gives it its own cost
     idc = id_column(rows, prefer=set(sys_data)); hdr = header_row(rows); nc = name_column(rows, hdr, idc)
     srows = student_rows(rows, idc)
     first = srows[0] if srows else len(rows)
@@ -340,7 +348,7 @@ def mine(path, cfg, sys_data):
         if not vals: continue
         in_sym = sum(v in sym or v.lower() in sym for v in vals)
         mine_only = sum(v in own or v.lower() in own for v in vals)
-        system_like = sum(v in ('·', 'X', '○') for v in vals) if sym is SYMBOLS['mine'] else 0
+        system_like = sum(v in ('·', 'X', '○') for v in vals) if is_mine else 0
         if in_sym >= 0.6 * len(vals) and mine_only > system_like: markcols.append(j)
     # ainedu.org template: a "kind" row (A = class hour, H = homework, ...) says exactly which columns are hours
     for i in range(first):
@@ -353,6 +361,7 @@ def mine(path, cfg, sys_data):
     for j in markcols:
         for i in range(first):
             d = parse_date(cell(rows, i, j), cfg['year'])
+            if not d and re.fullmatch(r'W\d\d', s(cell(rows, i, j))): d = s(cell(rows, i, j))   # week labels such as W01
             if d: hdates[j] = d
     weeklab, weekdated = {}, set()
     if cfg.get('date_header') == 'nearest':        # date (or "3주") written at the start of each week's block
@@ -535,6 +544,158 @@ def compare(cls, folder):
     return {'cfg': cfg, 'kinds': kinds, 'dates': dates, 'grid': grid, 'issues': issues, 'roster': roster, 'blocks': blocks,
             'n_mine': len(my_data), 'n_sys': len(sys_data)}
 
+# ---------------------------------------------------------------- version 2: update absences
+# Everyone starts as absent, so a mark that is not "absent" was put there on purpose.
+# Per class hour: if either side has a non-absent mark, that mark wins.
+#   blue = change the system (your mark wins over the system's absence)
+#   red  = the system has a non-absent mark your sheet does not show (update your sheet)
+# If both sides have different non-absent marks, the "truth" side wins (blue if that is yours).
+PERIOD_SHOW = {'P': '.', 'L': 'x', 'A': '/', 'E': 'e', 'D': '◆', 'N': ''}
+NONABS = ('P', 'L', 'E', 'D')
+
+def sys_periods(fmt, raw, n):
+    """The system's marks for one class day as n hour marks (P L A E N)."""
+    raw = raw or ''
+    if fmt == 'print_form':                                       # one cell a day: one '/' per hour absent, '#' late
+        if raw in ('·', ''): return ['P'] * n
+        a = min(raw.count('/'), n); l = min(raw.count('#'), n - a)
+        return ['A'] * a + ['L'] * l + ['P'] * (n - a - l)
+    if fmt == 'six_cells':                                       # two half-hour cells per hour
+        cells = ['N' if ch == '_' else to_status(ch, SYMBOLS['six_cells']) for ch in raw]
+        k = max(1, len(cells) // n); out = []
+        for h in range(n):
+            part = [c for c in cells[h * k:(h + 1) * k] if c != 'N']
+            if not part: out.append('N')
+            elif all(c == 'A' for c in part): out.append('A')
+            elif 'A' in part or 'L' in part: out.append('L')    # missed part of the hour: late
+            elif 'E' in part: out.append('E')
+            else: out.append('P')
+        return out
+    sym = {'circles': SYMBOLS['circles'], 'pdf_grid': SYMBOLS['pdf_grid'], 'code_string': SYMBOLS['code_string']}.get(fmt, {})
+    out = []
+    for ch in raw:
+        if ch == '_': out.append('N')
+        elif ch == '·': out.append('P')                     # PDF grid: a blank cell = present
+        else:
+            v = to_status(ch, sym); out.append('N' if v == '?' else v)
+    out = (out + ['N'] * n)[:n]
+    return out
+
+def my_periods(vals, n):
+    """Your marks for one day (one, two or n columns) as n hour marks.
+    One column: the whole day (late = the first hour late). Two columns: start of class + a later check
+    (the later one counts for the last hour)."""
+    vals = ['N' if v in ('M', '?') else v for v in vals]
+    if not vals: return ['N'] * n
+    def spread(v, k):
+        if k <= 0: return []
+        return (['L'] + ['P'] * (k - 1)) if v == 'L' else [v] * k
+    if len(vals) >= n: return vals[:n]
+    if len(vals) == 1: return spread(vals[0], n)
+    return spread(vals[0], n - len(vals) + 1) + vals[1:]
+
+def merge_hour(m, s, truth):
+    """m = your mark, s = system mark -> (final, colour) with colour in (None, 'blue', 'red')."""
+    if m == 'N': return s, None
+    if s == 'N': return m, ('blue' if m != 'A' else None)
+    if m == s: return m, None
+    if m in NONABS and s == 'A': return m, 'blue'
+    if m == 'A' and s in NONABS: return s, 'red'
+    if m == 'D' and s == 'P': return 'P', None                 # ◆ only replaces a late or an absence
+    if truth == 'mine': return m, 'blue'
+    return s, 'red'
+
+def update_absences(cls, folder):
+    """Version 2: one final mark per class hour, coloured by which side has to change."""
+    cfg = dict(cls); cfg.setdefault('year', 2026); cfg['mode'] = 'update'
+    n = cfg.get('hours_per_class') or cfg.get('periods_per_week') or 3
+    sys_data = SYSTEMS[cfg['system_format']](folder / cfg['system'], cfg)
+    my_data, blocks = ({}, [])
+    if cfg.get('mine'):
+        my_data, blocks = mine(folder / cfg['mine'], cfg, sys_data)
+    truth = cfg.get('truth', 'mine')
+    dates = sorted({d for st in sys_data.values() for d in st['dates']})
+    taken = {d: any(sys_periods(cfg['system_format'], st['raw'].get(d, ''), n) != ['N'] * n for st in sys_data.values()) for d in dates}
+    ids = list(my_data) + [x for x in sys_data if x not in my_data]
+    rows, changes = {}, []
+    for sid in ids:
+        a_st, b_st = my_data.get(sid), sys_data.get(sid)
+        nm = (a_st or b_st)['name']
+        mine_by_date = collections.defaultdict(list)
+        if a_st:
+            for b, v in zip(blocks, a_st['blocks']):
+                if b['date'] in taken: mine_by_date[b['date']] += v
+        out = []
+        for d in dates:
+            sp = sys_periods(cfg['system_format'], b_st['raw'].get(d, '') if b_st else '', n)
+            mp = my_periods(mine_by_date.get(d, []), n)
+            for h in range(n):
+                if not taken[d]:                                   # the system has no attendance at all that day
+                    f, col = (mp[h] if mp[h] != 'N' else 'P'), 'grey'
+                else:
+                    f, col = merge_hour(mp[h], sp[h], truth)
+                if f == 'N':
+                    f, col = 'N', 'yellow'
+                out.append((f, col, mp[h], sp[h]))
+                if col in ('blue', 'red'):
+                    changes.append((sid, nm, d, h + 1, NAME.get(mp[h], mp[h]), NAME.get(sp[h], sp[h]), PERIOD_SHOW[f], col))
+        rows[sid] = (nm, out)
+    return {'cfg': cfg, 'dates': dates, 'hours': n, 'rows': rows, 'changes': changes, 'taken': taken,
+            'n_mine': len(my_data), 'n_sys': len(sys_data), 'blocks': blocks}
+
+NAME['D'] = '◆ (your mark)'
+UFILL = {'blue': 'BFDBFE', 'red': 'FECACA', 'grey': 'E5E7EB', 'yellow': 'FDE68A'}
+
+def write_update_book(results, path, codes=None):
+    import openpyxl
+    from openpyxl.styles import PatternFill, Font, Alignment
+    from openpyxl.utils import get_column_letter
+    fill = lambda k: PatternFill('solid', fgColor=UFILL[k])
+    bold = Font(bold=True)
+    who = (lambda sid, nm: (codes[sid], '')) if codes else (lambda sid, nm: (sid, nm))
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Summary'
+    ws.append(['Attendance: update absences (version 2)', datetime.date.today().isoformat()]); ws['A1'].font = Font(bold=True, size=14)
+    ws.append(['Rule: everyone starts absent, so any mark that is not "absent" (on either side) is the right one.'])
+    ws.append([]); ws.append(['Class', 'Students (you / system)', 'Class days', 'Hours', 'Blue: change in the system', 'Red: update your sheet', 'Days to check'])
+    for c in ws[4]: c.font = bold
+    for r in results:
+        k = collections.Counter(x[7] for x in r['changes'])
+        ws.append([r['cfg']['name'], f"{r['n_mine']} / {r['n_sys']}", len(r['dates']), len(r['dates']) * r['hours'], k['blue'], k['red'],
+                   'no attendance in the system: ' + ', '.join(d for d in r['dates'] if not r['taken'][d]) if not all(r['taken'].values()) else ''])
+    ws.append([]); ws.append(['Colours']); ws.cell(ws.max_row, 1).font = bold
+    for k, t in [('blue', 'blue: your mark is not "absent" but the system says absent (or has no mark): change the system'),
+                 ('red', 'red: the system has a present / late / excused mark where your sheet says absent: update your sheet'),
+                 ('grey', 'grey: the system has no attendance at all that day: your mark is used (present if you have none). Enter the day in the system if it needs one'),
+                 ('yellow', 'yellow: no mark on either side on a day the system took attendance: check')]:
+        ws.append([t]); ws.cell(ws.max_row, 1).fill = fill(k)
+    ws.append(['Marks: . present  x late  / absent  e excused  ◆ your own ◆ mark (kept as you wrote it)'])
+    ws.column_dimensions['A'].width = 30
+    for col in 'BCDEF': ws.column_dimensions[col].width = 24
+    for r in results:
+        nm = r['cfg']['name'][:22]; n = r['hours']
+        g = wb.create_sheet(f'{nm} marks'); g.freeze_panes = 'D3'
+        g.append(['', '', ''] + [d for d in r['dates'] for _ in range(n)])
+        g.append(['No', 'ID' if not codes else 'Code', 'Name'] + [h + 1 for _ in r['dates'] for h in range(n)])
+        for c in list(g[1]) + list(g[2]): c.font = bold
+        for i, (sid, (name, out)) in enumerate(r['rows'].items(), 1):
+            a, b = who(sid, name)
+            g.append([i, a, b] + [PERIOD_SHOW[f] for f, *_ in out])
+            for k, (f, col, _, _) in enumerate(out):
+                c = g.cell(g.max_row, 4 + k); c.alignment = Alignment(horizontal='center')
+                if col: c.fill = fill(col)
+        g.column_dimensions['B'].width = 12; g.column_dimensions['C'].width = 14
+        for k in range(len(r['dates']) * n): g.column_dimensions[get_column_letter(4 + k)].width = 3.2
+        s2 = wb.create_sheet(f'{nm} changes'); s2.freeze_panes = 'A2'
+        s2.append(['ID' if not codes else 'Code', 'Name', 'Date', 'Hour', 'Your mark', 'System', 'Final', 'Do this', 'Done?'])
+        for c in s2[1]: c.font = bold
+        for sid, name, d, h, m, s, f, col in sorted(r['changes'], key=lambda x: (x[7], x[2], x[0], x[3])):
+            x, y = who(sid, name)
+            s2.append([x, y, d, h, m, s, f, 'change the system' if col == 'blue' else 'update your sheet', ''])
+            s2.cell(s2.max_row, 8).fill = fill(col)
+        s2.auto_filter.ref = s2.dimensions
+        for col, w in zip('ABCDEFGHI', (12, 14, 8, 6, 16, 16, 7, 20, 7)): s2.column_dimensions[col].width = w
+    wb.save(path)
+
 # ---------------------------------------------------------------- writing
 FILL = {'different': 'F8B4B4', 'your file blank': 'FED7AA', 'system blank': 'BFDBFE',
         'excuse only in your file': 'DDD6FE', 'excuse only in system': 'DDD6FE', 'unknown mark': 'FDE68A',
@@ -615,7 +776,10 @@ def write_book(results, path, codes=None):
 def main():
     folder = Path(sys.argv[1]).expanduser()
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+    mode = sys.argv[sys.argv.index('--mode') + 1] if '--mode' in sys.argv else 'check'
     conf = json.load(open(folder / 'attendance_classes.json', encoding='utf-8'))
+    if mode == 'update':
+        return main_update(folder, conf, only)
     results = []
     for cls in conf['classes']:
         if only and cls['name'] != only: continue
@@ -651,6 +815,34 @@ def main():
                      roster_differences=sum(len(r['roster']) for r in results))
     if rec:
         print(f'Run statistics added to {rec}')
+
+def main_update(folder, conf, only):
+    results = []
+    for cls in conf['classes']:
+        if only and cls['name'] != only: continue
+        cls.setdefault('year', conf.get('year', 2026))
+        results.append(update_absences(cls, folder))
+    out = folder / '_attendance_check'; out.mkdir(exist_ok=True)
+    anon = {}
+    for r in results:
+        for sid in r['rows']: anon.setdefault(sid, f'S{len(anon) + 1:03d}')
+    write_update_book(results, out / 'attendance_update.xlsx')
+    write_update_book(results, out / 'attendance_update_anon.xlsx', codes=anon)
+    for r in results:
+        k = collections.Counter(x[7] for x in r['changes'])
+        cells = collections.Counter(col for _, out_ in r['rows'].values() for _, col, *_ in out_)
+        print(f"== {r['cfg']['name']}: {len(r['rows'])} students, {len(r['dates'])} days x {r['hours']} hours; "
+              f"blue (change the system) {k['blue']}, red (update your sheet) {k['red']}, "
+              f"not taken {cells['grey']}, no mark anywhere {cells['yellow']}")
+    print(f'\nWrote {out}')
+    rec = record_run('attendance_compare_update', near=folder, classes=len(results),
+                     students=sum(len(r['rows']) for r in results),
+                     hours=sum(len(r['rows']) * len(r['dates']) * r['hours'] for r in results),
+                     blue=sum(1 for r in results for x in r['changes'] if x[7] == 'blue'),
+                     red=sum(1 for r in results for x in r['changes'] if x[7] == 'red'))
+    if rec:
+        print(f'Run statistics added to {rec}')
+    return results
 
 if __name__ == '__main__':
     main()

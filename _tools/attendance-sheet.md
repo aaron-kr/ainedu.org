@@ -47,6 +47,7 @@ Every school gives you a different attendance sheet, and turning it into one you
 | File | For |
 |---|---|
 | [attendance-template-3h.xlsx]({{ '/downloads/attendance-template-3h.xlsx' | relative_url }}) | 3 class hours a week, homework inside each week (the usual one) |
+| [attendance-template-3h-grouped.xlsx]({{ '/downloads/attendance-template-3h-grouped.xlsx' | relative_url }}) | **Version 2, grouped:** 15 weeks × 3 hours together, then 12 homework columns (`Wk1` …), then the midterm and final blocks, then the scores and the grade |
 | [attendance-template-2h.xlsx]({{ '/downloads/attendance-template-2h.xlsx' | relative_url }}) | 2 class hours a week |
 | [attendance-template-4h.xlsx]({{ '/downloads/attendance-template-4h.xlsx' | relative_url }}) | 4 class hours a week |
 | [attendance-template-demo.xlsx]({{ '/downloads/attendance-template-demo.xlsx' | relative_url }}) | The 3-hour sheet filled with eight made-up students, to try things out |
@@ -93,6 +94,15 @@ Mark **every** hour, present included. A blank means "not checked yet", and the 
 - **Counts:** present, late, absent, excused, blank.
 - **Raw and weighted scores:** attendance, homework, midterm, final, project, then a bonus column and the total.
 - **Grade:** absences plus converted lates, the suggested grade, your override, the final grade, and the **given** score.
+
+### Version 2: the grouped layout
+
+Choose **Grouped (version 2)** under *Homework columns* in the builder, or take the ready-made grouped file. The same kind row, counts, scores and grade, in a different order:
+
+1. **All class hours together**, week by week (`W1` hours 1–3, `W2` …, 15 weeks). This block has exactly the shape of a system export or of the [final sheet]({{ '/tools/final-sheet/' | relative_url }}), so a whole term of attendance pastes in at once.
+2. **All homework together**: `Wk1`, `Wk2` …, as many as you set (12 by default).
+3. **The exams**: midterm, then final, each with a **Ver** (version) column, its parts (for example quiz + code), a **Note** and the **Ttl** total.
+4. **Counts, raw and weighted scores, total, grade**, as before.
 
 ## How the scores are worked out
 

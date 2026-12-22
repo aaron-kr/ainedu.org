@@ -10,9 +10,12 @@
     <label><span class="lang-en">Homework columns</span><span class="lang-ko" lang="ko">과제 열</span>
       <select name="homework">
         <option value="weekly" selected>Inside each week · 매주 안에</option>
+        <option value="grouped">Grouped (version 2): all hours, then homework, then exams · 출석 → 과제 → 시험</option>
         <option value="separate">Separate block after week 16 · 16주 뒤 따로</option>
         <option value="none">No homework · 과제 없음</option>
       </select></label>
+    <label><span class="lang-en">Homework count (grouped)</span><span class="lang-ko" lang="ko">과제 수 (모아 보기)</span>
+      <input type="number" name="hwcount" value="12" min="0" max="30"></label>
     <label><span class="lang-en">Course name (optional)</span><span class="lang-ko" lang="ko">과목명 (선택)</span>
       <input type="text" name="course" autocomplete="off"></label>
     <label><span class="lang-en">Term (optional)</span><span class="lang-ko" lang="ko">학기 (선택)</span>
@@ -68,7 +71,7 @@
     loadExcel(function () {
       var parts = [{ label: f.elements.p1.value || 'Q', max: num('m1') }];
       if (f.elements.p2.value.trim()) parts.push({ label: f.elements.p2.value.trim(), max: num('m2') });
-      var opts = { hours: num('hours'), rows: num('rows'), homework: f.elements.homework.value, start: f.elements.start.value,
+      var opts = { hours: num('hours'), rows: num('rows'), homework: f.elements.homework.value, start: f.elements.start.value, hwCount: num('hwcount'),
         course: f.elements.course.value.trim(), term: f.elements.term.value.trim(), examParts: parts, weights: weights(),
         late: num('late'), excused: num('excused'), latesPerAbsence: num('lpa'), limit: num('limit') };
       AttendanceTemplate.build(ExcelJS, opts).xlsx.writeBuffer().then(function (buf) {

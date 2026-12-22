@@ -10,6 +10,7 @@ const jobs = [
   ['attendance-template-3h.xlsx', { hours: 3 }],
   ['attendance-template-2h.xlsx', { hours: 2 }],
   ['attendance-template-4h.xlsx', { hours: 4 }],
+  ['attendance-template-3h-grouped.xlsx', { hours: 3, homework: 'grouped', hwCount: 12 }],
   ['attendance-template-demo.xlsx', { hours: 3, demo: true, rows: 20 }],
 ];
 (async () => {
