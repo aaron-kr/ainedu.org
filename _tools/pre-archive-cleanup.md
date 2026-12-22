@@ -60,6 +60,8 @@ The same file in *different* students' folders, or in two snapshots of a class (
 
 `archive` writes one ZIP per class into `DEST/<term>/`, for a department office or a shared drive. `--only "ClassA"` makes just one; `--whole` adds a single ZIP of the term. Photos, videos and other already-compressed files are stored as they are, and every ZIP is read back and its file count checked before it is kept.
 
+Each ZIP gets an `ARCHIVE-README.md` inside (folders, file types, what the clean-up removed, and a keep-until date), so a ZIP sent to an office explains itself. Beside the ZIPs go `ARCHIVE-SUMMARY.md` (one row per class), `checksums.sha256` to prove years later that a copy is intact, and a copy of any loose files at the top of the term folder. For ZIPs made before this, `summarize "<term folder>" --dest "<archive folder>"` adds the same.
+
 ## Try it
 
 Make a copy of an old term's folder and run `scan` on the copy. The picture above is a made-up term of three classes: six web repos with `node_modules`, four Visual Studio projects, and a week of homework photos with the Google Drive ZIP still beside them.

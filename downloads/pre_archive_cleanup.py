@@ -4,7 +4,9 @@ Three steps, each run by hand:
 
   1. scan     Walk a folder, write an editable plan file, print totals per class.
   2. apply    Carry out the plan (after you have read and edited it).
-  3. archive  ZIP each class folder separately, and optionally the whole folder.
+  3. archive  ZIP each class folder separately (each with an ARCHIVE-README.md),
+              copy loose top-level files, write ARCHIVE-SUMMARY.md and checksums.
+  (summarize does the last part for ZIPs that already exist.)
 
     python pre_archive_cleanup.py scan    "D:/Teaching/Spring-2026"
     python pre_archive_cleanup.py apply   "D:/Teaching/Spring-2026" plan.txt [--yes]
@@ -552,7 +554,7 @@ def git_to_text(repo: str) -> int:
 def apply(root: str, plan_path: str, yes: bool, max_edge: int, quality: int):
     root_l = lp(root)
     items = read_plan(plan_path)
-    log_path = private_out() / f"{os.path.basename(os.path.abspath(root))}-applied-{datetime.now():%Y%m%d-%H%M}.csv"
+    log_path = private_out() / f"{os.path.basename(os.path.abspath(root))}-applied-{datetime.now():%Y%m%d-%H%M%S}.csv"
     counts = defaultdict(lambda: [0, 0])
     errors = 0
     writer = None
@@ -646,24 +648,180 @@ def zip_folder(src: str, dest_zip: Path, base_name: str) -> tuple[int, int]:
     return n, dest_zip.stat().st_size
 
 
-def archive(root: str, dest: str, whole: bool, only: list[str] | None, per_class: bool):
+def describe(src: str) -> dict:
+    """What is in a class folder: counts, types, dates, top-level folders."""
+    info = {"files": 0, "bytes": 0, "ext": defaultdict(lambda: [0, 0]), "oldest": None, "newest": None,
+            "folders": [], "git_history": 0}
+    for dirpath, dirnames, filenames in os.walk(src):
+        for f in filenames:
+            try:
+                st = os.lstat(os.path.join(dirpath, f))
+            except OSError:
+                continue
+            info["files"] += 1
+            info["bytes"] += st.st_size
+            e = os.path.splitext(f)[1].lower() or "(none)"
+            info["ext"][e][0] += 1
+            info["ext"][e][1] += st.st_size
+            t = st.st_mtime
+            info["oldest"] = t if info["oldest"] is None else min(info["oldest"], t)
+            info["newest"] = t if info["newest"] is None else max(info["newest"], t)
+            if f == "GIT_HISTORY.txt":
+                info["git_history"] += 1
+    for e in sorted(os.scandir(src), key=lambda e: e.name.lower()):
+        if e.is_dir():
+            b, n = tree_size(e.path)
+            info["folders"].append((e.name, n, b))
+    return info
+
+
+def cleanup_log(semester: str) -> dict:
+    """Per class: what `apply` did, read from the logs in ainedu-private."""
+    out = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for log in sorted(private_out().glob(f"{semester}-applied-*.csv")):
+        with open(log, encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                if r["result"] in ("missing", "already small") or r["result"].startswith("error"):
+                    continue
+                cls = r["path"].split("/")[0]
+                out[cls][r["action"]][0] += 1
+                out[cls][r["action"]][1] += int(r["bytes_saved"] or 0)
+    return out
+
+
+def keep_until(semester: str, years: int = 5) -> str:
+    import re
+    m = re.search(r"(20\d\d)-([12])", semester)
+    if not m:
+        return "the end of term + 5 years"
+    y, term = int(m[1]), int(m[2])
+    return f"{y + years}-08-31" if term == 1 else f"{y + 1 + years}-02-28"
+
+
+ACTION_WORDS = {"DELETE": "files or folders removed (caches, build output, duplicates in one repo, OS junk)",
+                "SHRINK": "photos resized to 2000 px", "TOJPG": "images converted to JPEG",
+                "GITLOG": "repos whose .git history was replaced by GIT_HISTORY.txt"}
+
+
+def _day(t):
+    return datetime.fromtimestamp(t).strftime("%Y-%m-%d") if t else "?"
+
+
+def class_readme(name: str, semester: str, info: dict, cleaned: dict) -> str:
+    lines = [f"# {name} ({semester})", "",
+             f"Archived {datetime.now():%Y-%m-%d} with `pre_archive_cleanup.py`.", "",
+             f"- Files: {info['files']}, {mb(info['bytes'])} before zipping",
+             f"- File dates: {_day(info['oldest'])} to {_day(info['newest'])}",
+             f"- Keep until: {keep_until(semester)} (5 years; check your university's rule), "
+             "then delete: it holds students' personal information.", "",
+             "## Folders", "", "| Folder | Files | Size |", "|---|---:|---:|"]
+    lines += [f"| {f} | {n} | {mb(b)} |" for f, n, b in info["folders"]] or ["| (no folders) | | |"]
+    lines += ["", "## File types", "", "| Type | Files | Size |", "|---|---:|---:|"]
+    for e, (n, b) in sorted(info["ext"].items(), key=lambda kv: -kv[1][1])[:12]:
+        lines.append(f"| {e} | {n} | {mb(b)} |")
+    lines += ["", "## Cleaned before archiving", ""]
+    if cleaned:
+        for a, (n, b) in cleaned.items():
+            lines.append(f"- {n} {ACTION_WORDS.get(a, a)}: saved {mb(b)}")
+    else:
+        lines.append("- No clean-up log found for this class.")
+    if info["git_history"]:
+        lines += ["", f"{info['git_history']} repos have a `GIT_HISTORY.txt`: every commit's date, author, message "
+                  "and changed files. Old versions of the files themselves were not kept."]
+    lines += ["", "Student folders and files keep their original names. Treat this archive as private."]
+    return "\n".join(lines) + "\n"
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def add_readme(zip_path: Path, name: str, text: str) -> bool:
+    arc = f"{name}/ARCHIVE-README.md"
+    with zipfile.ZipFile(zip_path) as z:
+        if arc in z.namelist():
+            return False
+    with zipfile.ZipFile(zip_path, "a", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as z:
+        z.writestr(arc, text.encode("utf-8"))
+    with zipfile.ZipFile(zip_path) as z:
+        if z.testzip():
+            raise SystemExit(f"ZIP check failed after adding the README to {zip_path.name}")
+    return True
+
+
+def finish(root_l: str, out: Path, semester: str, only: list[str] | None) -> None:
+    """README in each class ZIP, loose files copied, ARCHIVE-SUMMARY.md beside them."""
+    cleaned = cleanup_log(semester)
+    rows = []
+    for entry in sorted(os.scandir(root_l), key=lambda e: e.name.lower()):
+        if not entry.is_dir() or (only and entry.name not in only):
+            continue
+        zp = out / f"{entry.name}.zip"
+        if not zp.exists():
+            print(f"  missing: {zp.name} (not archived yet)")
+            continue
+        info = describe(entry.path)
+        added = add_readme(zp, entry.name, class_readme(entry.name, semester, info, cleaned.get(entry.name, {})))
+        with zipfile.ZipFile(zp) as z:
+            n = sum(1 for i in z.infolist() if not i.is_dir())
+        rows.append((zp.name, n, zp.stat().st_size, info, sha256(zp)))
+        print(f"  {zp.name}: {'README added' if added else 'README already there'}, checksum taken")
+    loose = [e for e in os.scandir(root_l) if e.is_file()] if not only else []
+    for e in loose:
+        shutil.copy2(e.path, out / e.name)
+    if loose:
+        print(f"  copied {len(loose)} loose file(s) from the top level")
+    if only:
+        return  # one class for someone else: no semester summary
+    total = sum(r[2] for r in rows)
+    src = os.path.abspath(root_l[4:] if root_l.startswith("\\\\?\\") else root_l)
+    lines = [f"# {semester}: archive summary", "",
+             f"Made {datetime.now():%Y-%m-%d %H:%M} from `{src}`.", "",
+             f"Keep until **{keep_until(semester)}** (5 years after the end of term; check your university's rule). "
+             "After that, delete the student work: Korean privacy law expects personal information to be destroyed "
+             "once its retention period is over. Your own teaching materials can stay.", "",
+             f"{len(rows)} class ZIPs, {mb(total)} in total. Each ZIP holds an `ARCHIVE-README.md` with its folders, "
+             "file types and what was cleaned.", "",
+             "| ZIP | Files | Size | Dates | Cleaned | SHA-256 (start) |", "|---|---:|---:|---|---|---|"]
+    for name, n, size, info, h in rows:
+        c = cleaned.get(name[:-4], {})
+        ctext = ", ".join(f"{k} {v[0]}" for k, v in c.items()) or "–"
+        lines.append(f"| {name} | {n} | {mb(size)} | {_day(info['oldest'])} – {_day(info['newest'])} | {ctext} | `{h[:16]}` |")
+    if loose:
+        lines += ["", "## Loose files (copied as they are)", ""] + [f"- {e.name}" for e in loose]
+    example = rows[0][0] if rows else "class.zip"
+    lines += ["", "## Check a ZIP later", "",
+              "Compare its SHA-256 with the full value in `checksums.sha256`:", "",
+              "```", f'certutil -hashfile "{example}" SHA256        (Windows)',
+              "shasum -a 256 -c checksums.sha256          (Mac/Linux: checks every ZIP)", "```", "",
+              "A different value means the file changed or the drive is failing: use your second copy.",
+              "Keep two copies on different drives (or one drive and one cloud).", ""]
+    (out / "ARCHIVE-SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "checksums.sha256").write_text("".join(f"{h}  {name}\n" for name, n, size, info, h in rows), encoding="utf-8")
+    print(f"  wrote ARCHIVE-SUMMARY.md and checksums.sha256 in {out}")
+
+
+def archive(root: str, dest: str, whole: bool, only: list[str] | None, per_class: bool, summary_only: bool = False):
     root_l = lp(root)
     name = os.path.basename(os.path.abspath(root))
     out = Path(dest) / name
-    if per_class:
+    if per_class and not summary_only:
         for entry in sorted(os.scandir(root_l), key=lambda e: e.name):
             if not entry.is_dir() or (only and entry.name not in only):
                 continue
             t = time.time()
             n, size = zip_folder(entry.path, out / f"{entry.name}.zip", entry.name)
             print(f"  {entry.name}.zip: {n} files, {mb(size)}, checked ({time.time() - t:.0f}s)")
-        loose = [e for e in os.scandir(root_l) if e.is_file()]
-        if loose and not only:
-            print(f"  note: {len(loose)} loose file(s) at the top level are only in the whole-folder ZIP")
-    if whole:
+    if whole and not summary_only:
         t = time.time()
         n, size = zip_folder(root_l, Path(dest) / f"{name}.zip", name)
         print(f"  {name}.zip: {n} files, {mb(size)}, checked ({time.time() - t:.0f}s)")
+    out.mkdir(parents=True, exist_ok=True)
+    finish(root_l, out, name, only)
 
 # ------------------------------------------------------------------ main ----
 
@@ -685,6 +843,9 @@ def main(argv=None):
                            help="offer GITLOG for repos whose .git is at least this big")
         p.add_argument("--max-edge", type=int, default=DEFAULTS["max_edge"])
         p.add_argument("--quality", type=int, default=DEFAULTS["quality"])
+    p = sub.add_parser("summarize", help="add READMEs, checksums and loose files to ZIPs already made")
+    p.add_argument("root")
+    p.add_argument("--dest", required=True)
     p = sub.add_parser("archive")
     p.add_argument("root")
     p.add_argument("--dest", required=True, help="e.g. the external drive folder")
@@ -704,6 +865,8 @@ def main(argv=None):
         print(f"\nPlan (has paths, keep private): {plan_path}   [{time.time() - t:.0f}s]")
     elif args.cmd == "apply":
         apply(args.root, args.plan, args.yes, args.max_edge, args.quality)
+    elif args.cmd == "summarize":
+        archive(args.root, args.dest, False, None, True, summary_only=True)
     else:
         archive(args.root, args.dest, args.whole, args.only, not args.no_per_class)
 

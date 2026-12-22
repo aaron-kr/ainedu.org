@@ -43,10 +43,14 @@ def private() -> Path:
 
 
 def service(account: str):
-    from google.auth.transport.requests import Request
-    from google.oauth2.credentials import Credentials
-    from google_auth_oauthlib.flow import InstalledAppFlow
-    from googleapiclient.discovery import build
+    try:
+        from google.auth.transport.requests import Request
+        from google.oauth2.credentials import Credentials
+        from google_auth_oauthlib.flow import InstalledAppFlow
+        from googleapiclient.discovery import build
+    except ImportError:
+        sys.exit("The Google libraries are not installed for this Python. Run:\n"
+                 f'  "{sys.executable}" -m pip install google-api-python-client google-auth google-auth-oauthlib')
     cred_file = private() / "credentials.json"
     token_file = private() / f"token-gmail-{account}.json"
     if not cred_file.exists():

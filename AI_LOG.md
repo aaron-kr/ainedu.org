@@ -295,3 +295,17 @@ script like the Classroom collector.
    follow-on day was read only after day-first dates. Fixed before publishing.
 2. See the ainedu-tools log for the parser's other first-version mistakes and for
    two moments when student identifiers reached the AI's screen.
+
+## Archive READMEs and checksums — 2026-12-22 (afternoon)
+
+**What I asked for:** a README and summary with each archive, and the loose top-level
+files copied rather than left for a whole-term ZIP nobody makes.
+
+**What the AI did:** re-exported `pre_archive_cleanup.py` (new `summarize` step: a README
+inside each ZIP, `ARCHIVE-SUMMARY.md`, `checksums.sha256`, loose files copied) and
+`gmail_fetch.py` (prints the exact `pip install` line when a library is missing), and
+described the summary on the tool page.
+
+**Something the AI got wrong that I had to catch:** the export guard stopped the
+clean-up script: the checksum example in the summary used a real class's ZIP name.
+It now uses the first ZIP actually written.
