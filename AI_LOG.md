@@ -243,3 +243,30 @@ needs. `_config.local.yml` serves at the root locally, and GO-LIVE step 5 now
 covers Dreamhost and switching `baseurl` back to `""`. The AI's first chooser
 showed one button reading "2,3,4 hours": Jekyll's Liquid does not allow a filter
 inside a `for` tag. It caught this in its own screenshot.
+
+## Pre-archive clean-up and an Archiving category — 2026-12-22
+
+**Tool(s) used:** Claude Code (Opus 5.5), Python 3.14, Pillow, Jekyll, headless Chrome.
+
+**What I asked for:** A tool for after grades are in: scan a term's folder for
+node_modules, caches and oversized photos, let me edit the list before anything
+is removed, clean up, and ZIP each class or the whole term for years of storage.
+
+**What I kept as-is:** The page layout, the export guard, and pictures from real
+runs on made-up data.
+
+**What I changed or rejected, and why:**
+- **New category, Archiving** ("after grades are in"), between Feedback and
+  Privacy, so the term order still reads top to bottom.
+- **Tool page `pre-archive-cleanup`**, with the script and a notebook in
+  `downloads/`. The picture comes from `scripts/shot_archive.py`, which builds a
+  made-up term (six web repos with node_modules, four Visual Studio projects, a
+  week of homework photos with the Google Drive ZIP beside them) and runs `scan`.
+- The page says plainly that deletions skip the Recycle Bin and that the plan
+  file holds student paths.
+
+**Something the AI got wrong that I had to catch:**
+1. The export guard stopped the public copy because the example path contained
+   `Classes/`. The example now says `D:/Teaching/…`.
+2. See the ainedu-tools log for the tool's own fixes (Visual Studio folders,
+   re-encoding on a second run).

@@ -25,7 +25,7 @@ preview address. `_config.local.yml` only changes that for your computer.)
 1. Change the tool in the private `ainedu-tools` repo.
 2. Run `python scripts/export_public.py ../ainedu.org` there. It refuses to copy anything that still holds private details.
 3. Add or edit its page in `_tools/`. The front matter holds the title, summary (English and Korean), `group` (a category id from `_data/groups.yml`), `order` (its place in the term), `when` (tags from `_data/when.yml`), status, screenshot and limits.
-4. Make its screenshot from a run on the made-up class (`scripts/make_shots.py`, `scripts/shot_attendance.py`).
+4. Make its screenshot from a run on the made-up class (`scripts/make_shots.py`, `scripts/shot_attendance.py`, `scripts/shot_archive.py`).
 5. Add an entry to `AI_LOG.md`.
 
 Every name, number and score on this site and in `downloads/` is made up.

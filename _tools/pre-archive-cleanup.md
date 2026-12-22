@@ -1,0 +1,63 @@
+---
+title: "Pre-archive clean-up"
+title_ko: "보관 전 정리"
+summary: "Before you keep a term's files for years: find node_modules, caches, build folders, oversized photos and already-unzipped ZIPs, let you edit the list, then clean up and ZIP each class."
+summary_ko: "한 학기 파일을 여러 해 보관하기 전에 node_modules, 캐시, 빌드 폴더, 너무 큰 사진, 이미 압축을 푼 ZIP을 찾고, 목록을 고친 뒤 정리하고 수업별로 압축합니다."
+order: 19
+group: archive
+when: [end]
+status: ready
+shot: pre-archive-cleanup
+shot_alt: "Terminal output for a made-up semester of three classes: 147 MB now, about 6 MB after removing node_modules, Visual Studio build folders, a ZIP already unzipped and shrinking six homework photos."
+file: pre_archive_cleanup.py
+limits:
+  - "Deleted files do not go to the Recycle Bin. Keep a copy until you have checked the ZIPs, or work on a copy."
+  - "A photo is resized to 2000 px on its longest side by default. That is plenty for reading handwriting, but not for zooming into fine print; change `--max-edge` if you need more."
+  - "Videos, PDFs, Word files and HEIC photos are counted, not changed."
+  - "`GITLOG` keeps the dates and messages of every commit but not the old versions of files. Use it only once grades and appeals are settled."
+  - "The plan and the log list every path, which usually means student names. Keep them on your computer."
+---
+## Use it when
+
+Grades are in and the term's folder is going to sit on an external drive for years. Student repos arrive with `node_modules` because someone forgot a `.gitignore`; Visual Studio leaves hundreds of megabytes of build files; photos of homework downloaded from Google Drive are 4–10 MB each when 300 KB would do. A ZIP of the folder keeps all of it.
+
+## How it works
+
+Three steps, each started by you:
+
+1. **Scan.** Nothing is changed. The screen shows totals per class; a plan file lists every item.
+2. **Edit the plan** in any text editor. Delete a line to keep that item. Lines offered as *(review)* start with `#`; remove it to include one.
+3. **Apply**, first as a dry run, then with `--yes`. Then **archive**.
+
+```
+python pre_archive_cleanup.py scan    "D:/Teaching/Spring-2026"
+python pre_archive_cleanup.py apply   "D:/Teaching/Spring-2026" Spring-2026-plan.txt
+python pre_archive_cleanup.py apply   "D:/Teaching/Spring-2026" Spring-2026-plan.txt --yes
+python pre_archive_cleanup.py archive "D:/Teaching/Spring-2026" --dest "E:/Archive"
+```
+
+Or open `pre_archive_cleanup.ipynb`, which runs the same steps cell by cell. You need Python and Pillow (`pip install pillow`).
+
+## What it finds
+
+| Line | What | Default |
+|---|---|---|
+| `DELETE` | `node_modules`, Python virtual environments and caches, `.next` and other web build caches, `.vs` and `.idea` | in the plan |
+| `DELETE` | Visual Studio `Debug`, `Release`, `x64` folders that hold `.pdb`, `.obj`, `.ilk` files | in the plan |
+| `DELETE` | `.DS_Store`, `Thumbs.db`, Office lock files (`~$…`) | in the plan |
+| `DELETE` | A ZIP whose files (95% or more, same sizes) are already unzipped beside it | in the plan |
+| `SHRINK` | JPEG photos over 500 KB, resized to 2000 px; a photo is replaced only if this saves 20% or more | in the plan |
+| `TOJPG` | BMP and TIFF files, and photo-like PNGs outside code projects, saved as JPEG | in the plan |
+| `DELETE` | `build`, `dist`, `out`, `_site`, `bin`, `obj` folders inside code projects; `.exe`, `.o`, `.class` files | *review* |
+| `DELETE` | Exact copies of a file over 1 MB in the same class (the one with the shortest path is kept) | *review* |
+| `GITLOG` | A repo's `.git` over 5 MB: the commit history is written to `GIT_HISTORY.txt`, then `.git` is removed | *review* |
+
+The savings for photos are estimated by shrinking a sample of each class in memory.
+
+## Archive
+
+`archive` writes one ZIP per class into `DEST/<term>/`, for a department office or a shared drive. `--only "ClassA"` makes just one; `--whole` adds a single ZIP of the term. Photos, videos and other already-compressed files are stored as they are, and every ZIP is read back and its file count checked before it is kept.
+
+## Try it
+
+Make a copy of an old term's folder and run `scan` on the copy. The picture above is a made-up term of three classes: six web repos with `node_modules`, four Visual Studio projects, and a week of homework photos with the Google Drive ZIP still beside them.

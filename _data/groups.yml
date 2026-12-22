@@ -5,4 +5,5 @@
 - { id: homework, en: Homework grading, ko: 과제 채점, when_en: "After each deadline", when_ko: "마감 후마다", note_en: "Run, sort and check submitted programs.", note_ko: "제출한 프로그램을 실행하고, 정렬하고, 확인합니다." }
 - { id: exams, en: Tests and exams, ko: 시험, when_en: "Midterm and final", when_ko: "중간·기말고사", note_en: "Paper tests, answer sheets and written answers.", note_ko: "지필 시험, 답안지, 서술형 답안." }
 - { id: feedback, en: Feedback, ko: 피드백, when_en: "Talks and team projects, end of term", when_ko: "발표와 팀 프로젝트, 학기 말", note_en: "Reports for students, from their peers and their own history.", note_ko: "동료 평가와 작업 기록으로 학생에게 돌려줄 보고서를 만듭니다." }
+- { id: archive, en: Archiving, ko: 보관, when_en: "After grades are in", when_ko: "성적 입력 후", note_en: "Shrink, check and ZIP a term's files before keeping them for years.", note_ko: "여러 해 보관하기 전에 한 학기 파일을 줄이고, 확인하고, 압축합니다." }
 - { id: privacy, en: Privacy, ko: 개인정보, when_en: "Any time, before AI touches student data", when_ko: "언제든, 학생 자료를 AI에 넣기 전", note_en: "Practise before any student text goes near an AI service.", note_ko: "학생 글을 AI 서비스에 넣기 전에 연습하세요." }
