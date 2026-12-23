@@ -1,0 +1,56 @@
+---
+title: Running a tool
+description: Where to type the commands, how to get to the right folder, and how to write folder paths in Git Bash, PowerShell and on a Mac.
+permalink: /tools/running/
+---
+<div class="wrap head">
+  <p class="crumb"><a href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a></p>
+  <h1>{% include t.html en="Running a tool" ko="도구 실행하기" %}</h1>
+  <p class="lead">{% include t.html en="Every <code>.py</code> tool runs the same way: open a terminal in the folder with the file, then type the command from its page. Notebooks (<code>.ipynb</code>) open in VS Code or Jupyter instead." ko="모든 <code>.py</code> 도구는 같은 방식으로 실행합니다. 파일이 있는 폴더에서 터미널을 열고 도구 페이지의 명령을 입력하세요. 노트북(<code>.ipynb</code>)은 VS Code나 Jupyter에서 엽니다." %}</p>
+</div>
+<div class="wrap prose page">
+
+<h2>{% include t.html en="1. Keep the tools in one folder" ko="1. 도구를 한 폴더에 모으기" %}</h2>
+<p>{% include t.html en="Make a folder such as <code>Documents/ainedu-tools</code> and save every tool you download there. Some tools use each other (the final sheet needs <code>attendance_compare.py</code>; the team project check needs <code>teachers.py</code>), so keep them together. Your class files can stay wherever they are." ko="<code>Documents/ainedu-tools</code> 같은 폴더를 만들어 내려받은 도구를 모두 그곳에 저장하세요. 서로를 쓰는 도구가 있으니(성적표는 <code>attendance_compare.py</code>, 팀 프로젝트 확인은 <code>teachers.py</code>가 필요) 함께 두세요. 수업 파일은 원래 자리에 그대로 두면 됩니다." %}</p>
+
+<h2>{% include t.html en="2. Open a terminal there" ko="2. 그 폴더에서 터미널 열기" %}</h2>
+<p>{% include t.html en="Any of these works. Use the one you already have:" ko="아래 중 무엇이든 됩니다. 이미 있는 것을 쓰세요." %}</p>
+<ul>
+  <li>{% include t.html en="<strong>Windows, Git Bash</strong> (comes with Git): in File Explorer, open the folder, right-click an empty space, <em>Open Git Bash here</em> (on Windows 11 it may be under <em>Show more options</em>)." ko="<strong>Windows, Git Bash</strong>(Git과 함께 설치됨): 파일 탐색기에서 폴더를 열고 빈 곳을 오른쪽 클릭, <em>Open Git Bash here</em>(Windows 11에서는 <em>추가 옵션 표시</em> 안에 있을 수 있음)." %}</li>
+  <li>{% include t.html en="<strong>Windows, PowerShell / Terminal</strong>: right-click an empty space in the folder, <em>Open in Terminal</em>. Or click the address bar, type <code>powershell</code> and press Enter." ko="<strong>Windows, PowerShell / 터미널</strong>: 폴더의 빈 곳을 오른쪽 클릭해 <em>터미널에서 열기</em>. 또는 주소 표시줄에 <code>powershell</code>을 입력하고 Enter." %}</li>
+  <li>{% include t.html en="<strong>Mac</strong>: right-click the folder in Finder, <em>New Terminal at Folder</em> (turn it on once in System Settings → Keyboard → Keyboard Shortcuts → Services)." ko="<strong>Mac</strong>: Finder에서 폴더를 오른쪽 클릭해 <em>폴더에서 새로운 터미널 열기</em>(시스템 설정 → 키보드 → 키보드 단축키 → 서비스에서 한 번 켜기)." %}</li>
+</ul>
+<p>{% include t.html en="Already in a terminal somewhere else? Move with <code>cd</code>. Put the path in quotes and use forward slashes, and it works in every one of them:" ko="이미 다른 곳에서 터미널을 열었다면 <code>cd</code>로 이동하세요. 경로를 따옴표로 감싸고 슬래시(/)를 쓰면 어디서나 됩니다." %}</p>
+<pre><code>cd "C:/Users/you/Documents/ainedu-tools"    # Git Bash or PowerShell
+cd ~/Documents/ainedu-tools                 # Mac, Linux, Git Bash
+pwd                                         # shows where you are
+ls                                          # the tool's file should be listed here</code></pre>
+
+<h2>{% include t.html en="3. Write folder paths with / and quotes" ko="3. 폴더 경로는 /와 따옴표로" %}</h2>
+<p>{% include t.html en="Copying a path from File Explorer gives backslashes (<code>C:\Users\you\Classes</code>). PowerShell accepts them; <strong>Git Bash removes them</strong> unless the path is in quotes, so <code>cd C:\Users\you</code> turns into <code>C:Usersyou</code>. The safe habit everywhere: quotes and forward slashes." ko="파일 탐색기에서 복사한 경로에는 역슬래시가 있습니다(<code>C:\Users\you\Classes</code>). PowerShell은 괜찮지만 <strong>Git Bash는 따옴표 밖의 역슬래시를 지웁니다</strong>. 그래서 <code>cd C:\Users\you</code>가 <code>C:Usersyou</code>가 됩니다. 어디서나 안전한 습관: 따옴표 + 슬래시." %}</p>
+<pre><code>python pre_archive_cleanup.py scan "C:/Users/you/Classes/2026-2/Biomed"</code></pre>
+<p>{% include t.html en="Spaces in a folder name always need the quotes." ko="폴더 이름에 공백이 있으면 따옴표가 꼭 필요합니다." %}</p>
+
+<h2>{% include t.html en="4. Python itself" ko="4. 파이썬" %}</h2>
+<ul>
+  <li>{% include t.html en="Check it is installed: <code>python --version</code> (Mac: <code>python3 --version</code>). It should say 3.10 or newer." ko="설치 확인: <code>python --version</code>(Mac은 <code>python3 --version</code>). 3.10 이상이어야 합니다." %}</li>
+  <li>{% include t.html en="On Windows, if <code>python</code> opens the Microsoft Store or is not found, install Python from python.org (tick <em>Add python.exe to PATH</em>) or use <code>py</code> instead of <code>python</code>." ko="Windows에서 <code>python</code>이 Microsoft Store를 열거나 찾을 수 없다면 python.org에서 설치하거나(<em>Add python.exe to PATH</em> 체크) <code>python</code> 대신 <code>py</code>를 쓰세요." %}</li>
+  <li>{% include t.html en="A tool page's <strong>You need</strong> line lists the extra packages. Install them once: <code>python -m pip install openpyxl pillow</code>." ko="도구 페이지의 <strong>필요한 것</strong>에 추가 패키지가 있습니다. 한 번만 설치하세요: <code>python -m pip install openpyxl pillow</code>." %}</li>
+</ul>
+
+<h2>{% include t.html en="5. Settings and the private folder" ko="5. 설정과 비공개 폴더" %}</h2>
+<p>{% include t.html en="Tools that need settings have a <strong>Sample settings</strong> button with just that tool's part, already named the way the tool expects (<code>config.json</code> or <code>attendance_classes.json</code>). Results with student names go to <code>ainedu-private</code> in your user folder. To use another folder for one session:" ko="설정이 필요한 도구에는 그 도구 부분만 담은 <strong>설정 예시</strong> 버튼이 있고, 도구가 찾는 이름(<code>config.json</code> 또는 <code>attendance_classes.json</code>)으로 저장됩니다. 학생 이름이 든 결과는 사용자 폴더의 <code>ainedu-private</code>에 저장됩니다. 한 번만 다른 폴더를 쓰려면:" %}</p>
+<pre><code>export AINEDU_PRIVATE="C:/Users/you/ainedu-demo/private"    # Git Bash, Mac
+$env:AINEDU_PRIVATE = "C:\Users\you\ainedu-demo\private"     # PowerShell</code></pre>
+
+<h2>{% include t.html en="Common errors" ko="자주 보는 오류" %}</h2>
+<table>
+<tr><th>{% include t.html en="Message" ko="메시지" %}</th><th>{% include t.html en="What it means" ko="뜻과 해결" %}</th></tr>
+<tr><td><code>can't open file '…\tool.py': [Errno 2] No such file or directory</code></td><td>{% include t.html en="The terminal is in another folder. <code>cd</code> to the folder with the file (step 2)." ko="터미널이 다른 폴더에 있습니다. 파일이 있는 폴더로 <code>cd</code> 하세요(2단계)." %}</td></tr>
+<tr><td><code>bash: cd: C:UsersyouDocuments: No such file or directory</code></td><td>{% include t.html en="Git Bash ate the backslashes. Use quotes and / (step 3)." ko="Git Bash가 역슬래시를 지웠습니다. 따옴표와 /를 쓰세요(3단계)." %}</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'openpyxl'</code></td><td>{% include t.html en="A package is missing: <code>python -m pip install openpyxl</code> (or the name in the message)." ko="패키지가 없습니다: <code>python -m pip install openpyxl</code>(또는 메시지의 이름)." %}</td></tr>
+<tr><td><code>'python' is not recognized</code> / <code>command not found</code></td><td>{% include t.html en="Python is not installed or not on the PATH: see step 4, or try <code>py</code> (Windows) / <code>python3</code> (Mac)." ko="파이썬이 없거나 PATH에 없습니다. 4단계를 보거나 <code>py</code>(Windows) / <code>python3</code>(Mac)을 써 보세요." %}</td></tr>
+<tr><td><code>PermissionError</code> {% include t.html en="on an .xlsx file" ko="(.xlsx 파일)" %}</td><td>{% include t.html en="The file is open in Excel. Close it and run again." ko="파일이 Excel에서 열려 있습니다. 닫고 다시 실행하세요." %}</td></tr>
+<tr><td><code>Traceback …</code> {% include t.html en="anything else" ko="그 밖의 오류" %}</td><td>{% include t.html en="A bug in the tool, not your fault. The last lines say where. Please report it with those lines (no student names)." ko="여러분 잘못이 아니라 도구의 버그입니다. 마지막 몇 줄에 위치가 나옵니다. 그 줄을 붙여(학생 이름 없이) 알려 주세요." %}</td></tr>
+</table>
+</div>

@@ -4,6 +4,10 @@ title_ko: "1주차 명단 설문"
 summary: "One Google Form per class in week 1–2: student number, GitHub username, Classroom e-mail and KakaoTalk name. The attendance sheet's Roster tab then shows who is missing and what to fix, so matching accounts is done in September, not December."
 summary_ko: "1–2주차에 반마다 구글 설문 하나로 학번, 깃허브 아이디, 클래스룸 이메일, 카카오톡 이름을 받습니다. 출석부의 명단 탭이 누가 빠졌고 무엇을 고칠지 보여 주므로 계정 맞추기를 12월이 아니라 9월에 끝냅니다."
 order: 0.5
+kind: template
+shot: roster-form
+shot_kind: illustration
+shot_alt: "A made-up week-1 roster form (student number, roster name, GitHub username, KakaoTalk name, absence rule) next to the Roster tab it fills: four rows green, one with a GitHub URL instead of a username and one with no answer in red."
 group: attendance
 when: [start]
 uses: [forms, github, classroom, kakao, excel]

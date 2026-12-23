@@ -1,0 +1,15 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "php_grader": {
+    "teacher_github": "your-username",
+    "roster_tsv": "php_roster.tsv",
+    "mode": "final",
+    "midterm_folder": "C:/path/to/7-php-midterm-submissions",
+    "final_folder": "C:/path/to/15-php-final-submissions"
+  }
+}

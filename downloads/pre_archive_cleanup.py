@@ -174,6 +174,9 @@ class Plan:
     def add(self, active, action, rel, category, cls, size, saving, note=""):
         self.rows.append((active, action, rel, category, cls, size, saving, note))
 
+    def __len__(self):
+        return len(self.rows)
+
 
 def image_info(path: str):
     from PIL import Image

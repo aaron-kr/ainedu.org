@@ -1,0 +1,12 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "repo_file_counter": {
+    "teacher_github": "your-username",
+    "root": "C:/path/to/CPP"
+  }
+}

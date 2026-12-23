@@ -4,6 +4,7 @@ title_ko: "출석부 겸 성적표"
 summary: "One standard sheet for the whole term: paste the roster, set the first class date, and the dates, counts, scores, colours and grades are already there."
 summary_ko: "한 학기 전체를 위한 표준 시트입니다. 명단을 붙여넣고 첫 수업일만 정하면 날짜, 집계, 점수, 색, 등급이 모두 준비되어 있습니다."
 order: 0
+kind: template
 group: attendance
 when: [start, every-class, end]
 uses: [excel]

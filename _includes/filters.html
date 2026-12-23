@@ -1,5 +1,12 @@
-{%- comment -%} Filter bar. include.scope = CSS selector of the area holding the cards; include.status = show status filters {%- endcomment -%}
+{%- comment -%} Filter bar. include.scope = CSS selector of the area holding the cards; include.status = show status filters; include.kind = Tool / Template row {%- endcomment -%}
 <div class="filters" data-filters="{{ include.scope }}" role="group" aria-label="Filter tools">
+  {%- if include.kind %}
+  <div class="frow"><span class="flabel">{% include t.html en="Type" ko="종류" %}</span>
+    <button type="button" data-k="kind" data-v="" aria-pressed="true">{% include t.html en="All" ko="전체" %}</button>
+    <button type="button" data-k="kind" data-v="tool" aria-pressed="false">{% include t.html en="Tools" ko="도구" %}</button>
+    <button type="button" data-k="kind" data-v="template" aria-pressed="false">{% include t.html en="Templates" ko="템플릿" %}</button>
+  </div>
+  {%- endif %}
   <div class="frow"><span class="flabel">{% include t.html en="What" ko="분류" %}</span>
     <button type="button" data-k="group" data-v="" aria-pressed="true">{% include t.html en="All" ko="전체" %}</button>
     {%- for g in site.data.groups %}<button type="button" data-k="group" data-v="{{ g.id }}" aria-pressed="false">{% include t.html en=g.en ko=g.ko %}</button>{% endfor %}

@@ -1,0 +1,11 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "directory_tree": {
+    "root": "C:/path/to/submissions"
+  }
+}

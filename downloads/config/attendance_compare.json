@@ -1,0 +1,12 @@
+{
+  "year": 2026,
+  "classes": [
+    {
+      "name": "Circuits",
+      "mine": "my attendance - circuits.xlsx",
+      "system": "system export - circuits.xlsx",
+      "system_format": "six_cells",
+      "truth": "mine"
+    }
+  ]
+}

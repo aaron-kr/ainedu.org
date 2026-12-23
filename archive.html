@@ -1,12 +1,21 @@
 ---
-title: Tools archive
-description: Every tool in one place, with a picture and a short explanation, including the ones we decided not to share.
+title: Archive
+description: Every tool and template in one place, grouped by what it is for, including the ones we decided not to share.
 permalink: /archive/
 ---
 <div class="wrap head">
-  <h1>{% include t.html en="Tools archive" ko="도구 모음" %}</h1>
-  <p class="lead">{% include t.html en="Everything made for real classes since autumn 2025. Some tools are not shared, and their pages say why. Those mistakes may be the most useful part." ko="2025년 가을부터 실제 수업을 위해 만든 도구입니다. 공개하지 않은 도구는 그 이유를 적었습니다. 그 실수가 가장 도움이 될지도 모릅니다." %}</p>
+  <h1>{% include t.html en="Everything in one place" ko="전체 모음" %}</h1>
+  <p class="lead">{% include t.html en="Every tool and template made for real classes since autumn 2025, grouped like the Tools page. Some tools are not shared, and their pages say why. Those mistakes may be the most useful part." ko="2025년 가을부터 실제 수업을 위해 만든 모든 도구와 템플릿을 도구 페이지와 같은 분류로 모았습니다. 공개하지 않은 도구는 그 이유를 적었습니다. 그 실수가 가장 도움이 될지도 모릅니다." %}</p>
 </div>
-<section class="sec tight"><div class="wrap">{% include filters.html scope="#archive" status=true %}<div class="cards" id="archive">
-{% assign all = site.tools | sort: "order" %}{% for tool in all %}{% include card.html tool=tool %}{% endfor %}
-</div></div></section>
+<div class="wrap">{% include filters.html scope="#archive" status=true kind=true %}</div>
+<div id="archive">
+{%- for g in site.data.groups %}
+{%- assign list = site.tools | where: "group", g.id | sort: "order" -%}
+{%- if list.size > 0 %}
+<section class="sec tight" id="{{ g.id }}" data-section><div class="wrap">
+  <h2>{% include t.html en=g.en ko=g.ko %} <small class="gwhen">{% include t.html en=g.when_en ko=g.when_ko %}</small></h2>
+  <div class="cards">{% for tool in list %}{% include card.html tool=tool %}{% endfor %}</div>
+</div></section>
+{%- endif %}
+{%- endfor %}
+</div>

@@ -22,17 +22,18 @@
   });
 })();
 
-// Tool filters: buttons with data-k (group / when / status / uses) and data-v; empty value = all
+// Tool filters: buttons with data-k (group / when / status / uses / kind) and data-v; empty value = all
 document.querySelectorAll('[data-filters]').forEach(function (bar) {
   var scope = document.querySelector(bar.getAttribute('data-filters'));
   if (!scope) return;
-  var state = { group: '', when: '', status: '', uses: '' };
+  var state = { group: '', when: '', status: '', uses: '', kind: '' };
   function apply() {
     var n = 0;
     scope.querySelectorAll('.card').forEach(function (c) {
       var ok = (!state.group || c.dataset.group === state.group) &&
                (!state.when || (c.dataset.when || '').split(' ').indexOf(state.when) >= 0) &&
                (!state.status || c.dataset.status === state.status) &&
+               (!state.kind || c.dataset.kind === state.kind) &&
                (!state.uses || (c.dataset.uses || '').split(' ').indexOf(state.uses) >= 0);
       c.hidden = !ok; if (ok) n++;
     });

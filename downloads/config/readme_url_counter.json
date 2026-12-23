@@ -1,0 +1,13 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "readme_url_counter": {
+    "teacher_github": "your-username",
+    "root": "C:/path/to/submissions",
+    "slug": "assignment-slug"
+  }
+}

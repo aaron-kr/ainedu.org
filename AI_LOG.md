@@ -507,3 +507,9 @@ yet; the form script has not been run in a Google account.
 - Asked: a separate mark for students who accepted a notebook assignment but never ran or typed anything, instead of the same pink `\` as no submission.
 - Done: the notebook homework check now writes `|` for "notebook there, nothing run, nothing typed" (`\` is only "no notebook"). The final sheet shows `|` in yellow and counts it with a new Settings value, *Homework | points* (0.5 by default). Tool pages updated.
 - Checked: re-run on two classes with the hand-edited final sheets refreshed in place (backups first); grades moved up for a few students, none down.
+
+## Run instructions, sample settings, Templates tab — 2026-12-23 (late night)
+
+- Asked: the tool pages say "download and run" but not where to run it; a small settings file per tool instead of one big one; Git Bash errors with the archive tool; a picture for the roster form; a Templates tab next to Tools, and an Archive with everything grouped the same way.
+- Done: a standard "open a terminal in the folder where you saved the file" step on every script page (with `cd` for Git Bash, PowerShell and Mac, and the backslash trap), a new *Running a tool* page with the common errors, 12 one-tool sample settings files with a **Sample settings** button (saved under the name the tool reads), `/templates/` (attendance sheet, roster form), `/archive/` grouped by category with a Tools / Templates filter, an illustrated roster form picture. Fixed a crash at the end of the archive tool's `scan` (it counted the plan wrongly when writing run statistics; the plan itself was fine) and the apply step's plan path.
+- Checked: site build, the pages in a browser, the archive scan on a real class folder (no names printed).

@@ -1,5 +1,5 @@
 {%- assign t = include.tool -%}
-<a class="card" href="{{ t.url | relative_url }}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-status="{{ t.status }}" data-uses="{{ t.uses | join: ' ' }}">
+<a class="card" href="{{ t.url | relative_url }}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-status="{{ t.status }}" data-kind="{{ t.kind | default: 'tool' }}" data-uses="{{ t.uses | join: ' ' }}">
   <img src="{{ '/assets/img/shots/' | append: t.shot | append: '.webp' | relative_url }}" width="1200" height="750" loading="lazy" alt="">
   <span class="card-body">
     {%- if include.step %}<span class="card-step">{{ include.step }}</span>{% endif %}

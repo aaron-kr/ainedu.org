@@ -20,15 +20,19 @@ December 2026. The reasons behind the site, and what to decide next.
 | `/` | Hero with the forklift image, evidence from the two studies, routes for teachers and students, three featured tools, how we use AI, links to courses.aaron.kr and pailab.io |
 | `/tools/` | Shared tools in seven categories, in term order, with filters; the made-up class; good tools by others |
 | `/tools/<name>/` | One page per tool, always in this order: title, one line, the teal **Example run** strip (when there is one), button, screenshot, the purple **How to use it** box, *Use it when*, *What you get*, reference sections, Settings, *What it cannot tell you* |
-| `/archive/` | Every tool, including the four not shared: picture, title, one line; filters by category, time and status |
+| `/templates/` | Things to copy and fill in rather than run (front matter `kind: template`): the attendance and grade sheet, the week-1 roster form. Same category sections as `/tools/`, only non-empty ones. Templates are still in the `_tools` collection (URLs `/tools/<name>/` unchanged); their breadcrumb says Templates |
+| `/tools/running/` | Running a tool: one folder for the tools, opening a terminal there (Git Bash, PowerShell, Mac), paths in quotes with `/`, Python/pip, private folder, common errors |
+| `/archive/` | Everything (tools, templates, the not-shared tools) grouped by the same categories, with a Type row (Tools / Templates) in the filters |
 | `/best-practices/` | Which Korean and US document applies to whom, Korea's five principles |
 | `/best-practices/teachers/` | "Teaching and grading": three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, grading step by step (attendance first) and AI in grading, checklist |
 | `/best-practices/building/` | "Building tools with AI": the AI log (template to copy), a made-up class, security/privacy, accessibility and code quality check lists, before sharing |
 | `/best-practices/students/` | Five steps, deeper learning vs cognitive offloading, what to try before asking AI, five prompts to copy, AI-use note, misconduct, interview questions, checklist |
 
-Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗. The two teacher pages share a tab switch. The footer links pailab.io and aaron.kr and states the licences.
+Navigation: Tools, Templates, Archive, For teachers, For students, Guidelines, Courses ↗. The two teacher pages share a tab switch. The footer links pailab.io and aaron.kr and states the licences.
 
 ## Categories and order
+
+**Run instructions and settings (Dec 2026).** Every `.py` tool page gets a standard *Open a terminal in the folder where you saved the file* step from `_includes/howto.html` (after the page's own "Download …" step; `terminal: false` turns it off). Tools with settings have a **Sample settings** button: one small file per tool in `downloads/config/`, written by `scripts/build_configs.py` from the page's `config:` (notebooks, saved as `config.json` with the `teachers` block) or from the first json block under its settings heading (`settings:` / `settings_name: attendance_classes.json` for the attendance check and final sheet). Rerun the script after changing a `config:`. `config.example.json` (every tool) stays as the optional big file.
 
 `_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term) and `when` (tags from `_data/when.yml`: start of term, every class, weekly, midterm, final, end of term, any time).
 

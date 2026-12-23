@@ -12,18 +12,34 @@
   {%- if p.needs %}
   <p class="howto-needs"><strong>{% include t.html en="You need:" ko="필요한 것:" %}</strong> {{ p.needs | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   {%- endif %}
+  {%- assign ext0 = p.file | split: '.' | last -%}
+  {%- assign termstep = false -%}{%- if ext0 == 'py' and p.terminal != false -%}{%- assign termstep = true -%}{%- endif -%}
+  {%- capture term -%}
+    <li class="howto-term"><p>{% include t.html en="<strong>Open a terminal in the folder where you saved the file.</strong> The command only finds the file from there; otherwise Python says <em>can't open file … No such file or directory</em>. In File Explorer, open the folder, right-click an empty space and choose <em>Open in Terminal</em> (or <em>Open Git Bash here</em>). Or move there with <code>cd</code>, in quotes with forward slashes:" ko="<strong>파일을 저장한 폴더에서 터미널을 여세요.</strong> 명령은 그 폴더에서만 파일을 찾습니다. 아니면 <em>can't open file … No such file or directory</em> 오류가 납니다. 파일 탐색기에서 폴더를 열고 빈 곳을 오른쪽 클릭해 <em>터미널에서 열기</em>(또는 <em>Open Git Bash here</em>)를 고르세요. 또는 따옴표와 슬래시(/)로 <code>cd</code> 하세요:" %}</p>
+<pre><code>cd "C:/Users/you/Downloads"     # Git Bash, PowerShell
+cd ~/Downloads                  # Mac, Linux</code></pre>
+    <p>{% include t.html en="Write folder paths the same way (<code>&quot;C:/Classes/Spring/Biomed&quot;</code>): Git Bash drops backslashes outside quotes. Git Bash, PowerShell and the Mac Terminal all work." ko="폴더 경로도 같은 방식으로 쓰세요(<code>&quot;C:/Classes/Spring/Biomed&quot;</code>). Git Bash는 따옴표 밖의 역슬래시(\)를 지웁니다. Git Bash, PowerShell, Mac 터미널 모두 됩니다." %} <a href="{{ '/tools/running/' | relative_url }}">{% include t.html en="More: running a tool" ko="자세히: 도구 실행하기" %}</a></p></li>
+  {%- endcapture -%}
+  {%- assign termdone = false -%}
   <ol>
     {%- for s in p.howto_first %}
     <li>{{ s | replace: '](~/', basel | markdownify }}</li>
     {%- endfor %}
     {%- if p.config %}
+    {%- assign ext_stem = p.file | split: '.' | first -%}
     <li><p>{% include t.html en="Make a private folder for settings and results: <code>ainedu-private</code> in your user folder (for example <code>C:\Users\you\ainedu-private</code>). Keep it out of shared or synced folders." ko="설정과 결과를 둘 비공개 폴더를 만드세요: 사용자 폴더 안의 <code>ainedu-private</code>(예: <code>C:\Users\you\ainedu-private</code>). 공유·동기화 폴더는 피하세요." %}</p></li>
-    <li><p>{% include t.html en="Download the notebook (button above) and" ko="노트북(위 버튼)과" %} <a href="{{ '/downloads/config.example.json' | relative_url }}" download>{% include t.html en="the example settings" ko="예시 설정" %}</a>{% include t.html en=". Save the settings in that folder as <code>config.json</code> and fill in this tool's section with your own folders (see <a href='#settings'>Settings</a> below)." ko="을 내려받으세요. 설정 파일은 그 폴더에 <code>config.json</code>으로 저장하고, 이 도구의 항목에 내 폴더 경로를 넣으세요(아래 <a href='#settings'>설정</a> 참고)." %}</p></li>
+    <li><p>{% include t.html en="Download the notebook (button above) and" ko="노트북(위 버튼)과" %} <a href="{{ '/downloads/config/' | append: ext_stem | append: '.json' | relative_url }}" download="config.json">{% include t.html en="this tool's sample settings" ko="이 도구의 설정 예시" %}</a>{% include t.html en=" (just this tool; saved as <code>config.json</code>). Put it in that folder and change the folders and names to your own (see <a href='#settings'>Settings</a> below). Already use other notebook tools? Add this tool's section to your existing <code>config.json</code> instead, or start from" ko="(이 도구만, <code>config.json</code>으로 저장됨)을 내려받으세요. 그 폴더에 두고 폴더와 이름을 내 것으로 바꾸세요(아래 <a href='#settings'>설정</a> 참고). 다른 노트북 도구를 이미 쓴다면 이 항목만 기존 <code>config.json</code>에 추가하거나, 다음 파일에서 시작하세요:" %} <a href="{{ '/downloads/config.example.json' | relative_url }}" download>{% include t.html en="the full example for every tool" ko="모든 도구의 전체 예시" %}</a>.</p></li>
     <li><p>{% include t.html en="Open the notebook in VS Code or Jupyter and choose <strong>Run All</strong>." ko="VS Code나 Jupyter에서 노트북을 열고 <strong>모두 실행</strong>을 누르세요." %}</p></li>
     {%- endif %}
     {%- for s in p.howto %}
+    {%- if termstep and termdone == false and forloop.first and s contains 'ownload' %}
+    <li>{{ s | replace: '](~/', basel | markdownify }}</li>{{ term }}{% assign termdone = true %}
+    {%- else %}
+    {%- if termstep and termdone == false %}{{ term }}{% assign termdone = true %}{% endif %}
     <li>{{ s | replace: '](~/', basel | markdownify }}</li>
+    {%- endif %}
     {%- endfor %}
+    {%- if termstep and termdone == false %}{{ term }}{% endif %}
   </ol>
   {%- if p.howto_out %}
   <p class="howto-out"><strong>{% include t.html en="Results:" ko="결과:" %}</strong> {{ p.howto_out | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>

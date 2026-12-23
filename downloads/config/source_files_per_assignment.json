@@ -1,0 +1,12 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "source_files_per_assignment": {
+    "root": "C:/path/to/C",
+    "extension": ".c"
+  }
+}

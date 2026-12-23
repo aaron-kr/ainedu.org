@@ -1,0 +1,21 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "classroom_grader": {
+    "teacher_github": "your-username",
+    "clone_logs_glob": "C:/path/to/logs/**/log-*.txt",
+    "classes": {
+      "CPP": {
+        "root": "C:/path/to/CPP",
+        "students": [
+          "kim-minsu",
+          "student2"
+        ]
+      }
+    }
+  }
+}

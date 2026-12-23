@@ -1,0 +1,24 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "attendance": {
+    "csv": "attendance_export.csv",
+    "late_minutes": 15,
+    "classes": [
+      {
+        "slug": "DC",
+        "name": "DC Circuits",
+        "csv_class": "DC Circuits",
+        "start_hour": 9,
+        "students": [
+          "20990001",
+          "20990002"
+        ]
+      }
+    ]
+  }
+}

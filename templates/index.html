@@ -1,0 +1,21 @@
+---
+title: Templates
+description: Ready-made sheets, forms and documents to copy and fill in, grouped like the tools.
+permalink: /templates/
+---
+<div class="wrap head">
+  <h1>{% include t.html en="Templates" ko="템플릿" %}</h1>
+  <p class="lead">{% include t.html en="Things to copy and fill in rather than run: sheets, forms and documents. Grouped the same way as the tools, in the order a term needs them." ko="실행하는 대신 복사해서 채워 쓰는 것들: 시트, 설문, 문서입니다. 도구와 같은 분류로, 학기 흐름 순서대로 정리했습니다." %}</p>
+  <p><a href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a> · <a href="{{ '/archive/' | relative_url }}">{% include t.html en="Everything in one place" ko="전체 모음" %}</a></p>
+</div>
+<div id="templategroups">
+{%- for g in site.data.groups %}
+{%- assign list = site.tools | where: "group", g.id | where: "kind", "template" | sort: "order" -%}
+{%- if list.size > 0 %}
+<section class="sec tight" id="{{ g.id }}" data-section><div class="wrap">
+  <h2>{% include t.html en=g.en ko=g.ko %} <small class="gwhen">{% include t.html en=g.when_en ko=g.when_ko %}</small></h2>
+  <div class="cards">{% for tool in list %}{% include card.html tool=tool %}{% endfor %}</div>
+</div></section>
+{%- endif %}
+{%- endfor %}
+</div>

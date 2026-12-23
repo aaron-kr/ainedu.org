@@ -1,0 +1,22 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "repo_file_scanner": {
+    "teacher_github": "your-username",
+    "collections_root": "C:/path/to/DB",
+    "repos_root": "C:/path/to/DB/db-exercises-submissions",
+    "slugs": [
+      "db-exercises"
+    ],
+    "master_files": [
+      "ch01*",
+      "ch02*",
+      "README.md"
+    ],
+    "students": []
+  }
+}

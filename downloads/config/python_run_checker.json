@@ -1,0 +1,11 @@
+{
+  "teachers": {
+    "accounts": [
+      "your-username"
+    ],
+    "pattern": ""
+  },
+  "python_run_checker": {
+    "root": "C:/path/to/submissions"
+  }
+}

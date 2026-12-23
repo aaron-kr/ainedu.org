@@ -27,6 +27,8 @@ needs: |
 howto_first:
   - |
     Run the [attendance check](~/tools/attendance-compare/) once first: the final sheet uses the same `attendance_classes.json`, so everything it needs about your attendance files is already there.
+settings: final_sheet.json
+settings_name: attendance_classes.json
 howto:
   - |
     Download `final_sheet.py` (button above) and put it next to `attendance_compare.py`.

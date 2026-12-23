@@ -1,5 +1,6 @@
 - { url: /tools/, en: Tools, ko: 도구 }
-- { url: /archive/, en: Archive, ko: 도구 모음 }
+- { url: /templates/, en: Templates, ko: 템플릿 }
+- { url: /archive/, en: Archive, ko: 전체 모음 }
 - { url: /best-practices/teachers/, en: For teachers, ko: 교수자 }
 - { url: /best-practices/students/, en: For students, ko: 학습자 }
 - { url: /best-practices/, en: Guidelines, ko: 지침 }

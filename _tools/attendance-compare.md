@@ -25,6 +25,8 @@ run_stats:
 run_note: "One real term, December 2026, version 2: 300 hours to change in the systems (blue), 94 to update in the teacher's own sheets (red)."
 needs: |
   Python 3 and `pip install openpyxl xlrd pdfplumber`.
+settings: attendance_compare.json
+settings_name: attendance_classes.json
 howto:
   - |
     Make one folder for the term's attendance. Put **both files for each class** in it: your own attendance file, and the school system's export (Excel or PDF, downloaded from the school portal).

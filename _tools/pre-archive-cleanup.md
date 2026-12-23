@@ -31,12 +31,14 @@ howto:
   - |
     **Edit the plan file** in any text editor. Delete a line to keep that item; remove the `#` from a *(review)* line to include it.
   - |
-    **Apply,** first as a dry run, then for real:
+    **Apply,** first as a dry run, then for real. Give the plan path the scan printed on its last line (it is in your private folder, not next to the tool):
 
     ```
-    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" Spring-2026-plan.txt
-    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" Spring-2026-plan.txt --yes
+    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" ~/ainedu-private/out/archive/Spring-2026-plan.txt
+    python pre_archive_cleanup.py apply "D:/Teaching/Spring-2026" ~/ainedu-private/out/archive/Spring-2026-plan.txt --yes
     ```
+
+    In PowerShell write `$HOME/ainedu-private/...` instead of `~/ainedu-private/...`. Nothing to clean (the scan says it saves 0 MB)? Skip to the next step.
   - |
     **Archive:** one ZIP per class, each read back and checked:
 

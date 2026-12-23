@@ -1,0 +1,62 @@
+{
+  "year": 2026,
+  "classes": [
+    {
+      "name": "Circuits",
+      "folder": "Circuits",
+      "mine": "Circuits/my attendance.xlsx",
+      "system": "exports/circuits.xlsx",
+      "system_format": "six_cells",
+      "truth": "mine",
+      "final": {
+        "keep_cols": {
+          "GitHub": "D"
+        },
+        "homework": [
+          {
+            "file": "Circuits/homework_marks.csv",
+            "role": "main"
+          },
+          {
+            "file": "Circuits/_classroom/Circuits_grades_by_id.csv",
+            "role": "upgrade"
+          }
+        ],
+        "tests": [
+          {
+            "name": "Midterm",
+            "kind": "MID",
+            "parts": {
+              "Ver": "AL",
+              "Raw": "AM",
+              "Curved": "AP"
+            },
+            "score": "Curved",
+            "max": 100,
+            "scale": 100
+          },
+          {
+            "name": "Final",
+            "kind": "FIN",
+            "file": "Circuits/final.csv",
+            "id": "학번",
+            "parts": {
+              "Ver": "version",
+              "Raw": "raw",
+              "Curved": "curved"
+            },
+            "score": "Curved",
+            "max": 100
+          }
+        ],
+        "weights": {
+          "att": 20,
+          "hw": 20,
+          "mid": 30,
+          "fin": 30,
+          "proj": 0
+        }
+      }
+    }
+  ]
+}
