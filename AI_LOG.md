@@ -464,3 +464,10 @@ only; a check of peer-review issues and pull requests across team repos.
 - `discussions-check.md`: `--min-parts`, `--reply-bonus`, `--bonus-csv`, and why we switched.
 - New `peer-activity.md` + `downloads/peer_activity.py` (no screenshot yet).
 **Something the AI got wrong that I had to catch:** none on the site side.
+
+## /live/ classroom check-ins — 2026-12-23 (night)
+**Tool(s) used:** Claude Code (Opus 5.5).
+**What I asked for:** a no-paper weekly routine (entrance quiz, homework check, exit ticket by QR).
+**What I changed or rejected, and why:** built on the course site (not here); the tools repo documents how its
+homework CSV feeds the FINAL workbook. No site page yet — after the first real classes.
+**Something the AI got wrong that I had to catch:** none yet.
