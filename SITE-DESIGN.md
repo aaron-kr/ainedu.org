@@ -34,7 +34,7 @@ Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗.
 
 | # | Category | When | Tools |
 |---|---|---|---|
-| 1 | Attendance | From week 1 | attendance and grade sheet (order 0, set up before week 1), QR check-in app, QR attendance table, attendance check |
+| 1 | Attendance | From week 1 | attendance and grade sheet (order 0, set up before week 1), week-1 roster form (order 0.5, feeds the sheet's Roster tab), QR check-in app, QR attendance table, attendance check |
 | 2 | Google Classroom | Weekly | Classroom collector |
 | 3 | GitHub repos | Weekly | file scanner, file counter, classroom grader, source files per assignment, README links, directory tree; team project check, peer activity, discussions check, team repo statistics |
 | 4 | Homework grading | After each deadline | Python run checker, PHP grader, Entry checker (held) |

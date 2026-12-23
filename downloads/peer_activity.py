@@ -1,11 +1,15 @@
 """Peer activity across team repos: who opened issues and pull requests on OTHER teams' repos -> o / ~ / \\ marks.
 
+This is also the pull request checker: issues and PRs are counted and marked separately (two columns), and
+--count picks which of them the single "Peer mark" column uses (issues only, PRs only, both needed, or either).
+
 For team-project classes where each student reviews other teams (a GitHub issue per team) and sends pull
 requests to other repos. Reads everything through the GitHub CLI (`gh auth login` once), so it also sees
 repos outside your classroom organization.
 
     python peer_activity.py --org my-class-org --like "project-group" --roster roster.csv --out peer.xlsx
         [--repo owner/extra-repo ...] [--issues 3] [--prs 2] [--pr-since 2026-12-01] [--min-commits 5]
+        [--count both|issues|prs|either]
 
 roster.csv: student ID and GitHub account (several accounts in one cell, separated by spaces, are merged).
 Team members are found from each repo's contributors: an account with at least --min-commits commits belongs
@@ -15,6 +19,8 @@ Marks per student:
   issues: o = at least --issues issues on other teams' repos, ~ = at least one, \\ = none
   PRs:    o = pull requests to at least --prs different other repos (since --pr-since, with a description),
           ~ = any PR since then (also empty "test" PRs), blank = none (PRs are often a bonus)
+  Peer mark (--count): issues = the issues mark only; prs = the PR mark only (blank PR counts as \\ here);
+          both (default) = the lower of the two; either = the higher of the two
 Issues and PRs in a student's own team repo are counted separately (task tracking, not peer review).
 Your own accounts (tools/teachers.py) and bots are never counted.
 
@@ -57,6 +63,8 @@ def main():
     ap.add_argument('--roster', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--issues', type=int, default=3); ap.add_argument('--prs', type=int, default=2)
     ap.add_argument('--pr-since', default=''); ap.add_argument('--min-commits', type=int, default=5)
+    ap.add_argument('--count', choices=['both', 'issues', 'prs', 'either'], default='both',
+                    help='what the Peer mark column uses: issues only, PRs only, both needed (default), or either one')
     a = ap.parse_args()
 
     repos = list(a.repo)
@@ -86,8 +94,14 @@ def main():
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Peer activity'
-    ws.append(['ID', 'GitHub', 'Team repo(s)', f'Issues ({a.issues})', 'Issues on other teams', 'Teams reviewed',
-               f'PRs ({a.prs})', 'PRs to other repos', 'Own-repo issues', 'Own-repo PRs', 'Notes'])
+    ws.append(['ID', 'GitHub', 'Team repo(s)', f'Issue mark ({a.issues}+)', 'Issues on other teams', 'Teams reviewed',
+               f'PR mark ({a.prs}+ repos)', 'PRs to other repos', f'Peer mark ({a.count})', 'Own-repo issues', 'Own-repo PRs', 'Notes'])
+    rank = {'\\': 0, '': 0, '~': 1, 'o': 2}
+    def peer(im, pm):
+        pm = pm or '\\'
+        if a.count == 'issues': return im
+        if a.count == 'prs': return pm
+        return (min if a.count == 'both' else max)((im, pm), key=lambda m: rank[m])
     ids = sorted(set(roster.values()))
     accs = defaultdict(list)
     for g, i in roster.items(): accs[i].append(g)
@@ -99,12 +113,13 @@ def main():
         p_real = {p[0] for p in p_all if p[2] > 50}
         pm = 'o' if len(p_real) >= a.prs else '~' if p_all else ''
         notes = [] if mine else ['no team repo with enough commits']
-        cnt['issues ' + im] += 1; cnt['prs ' + (pm or '-')] += 1
+        mk = peer(im, pm)
+        cnt['issues ' + im] += 1; cnt['prs ' + (pm or '-')] += 1; cnt[f'peer({a.count}) ' + mk] += 1
         ws.append([i, ' / '.join(accs[i]), ', '.join(mine), im, ni, len({x[0] for x in iss[i]}), pm,
-                   len(p_all), own_i[i], own_p[i], '; '.join(notes)])
+                   len(p_all), mk, own_i[i], own_p[i], '; '.join(notes)])
     red = PatternFill('solid', fgColor='FFC7CE'); amb = PatternFill('solid', fgColor='FFEB9C')
     for row in ws.iter_rows(min_row=2):
-        for c in (row[3], row[6]):
+        for c in (row[3], row[6], row[8]):
             c.alignment = Alignment(horizontal='center')
             if c.value == '\\': c.fill = red
             elif c.value == '~': c.fill = amb

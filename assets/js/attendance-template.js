@@ -3,6 +3,8 @@
  * build(ExcelJS, options) returns an ExcelJS workbook with three sheets:
  *   Attendance – roster, 16 weeks of marks, counts, scores, grade
  *   Setup      – class info, start date, holidays, scoring rules, grade table
+ *   Roster       – one row per student: the week-1 roster form (GitHub, Classroom e-mail, KakaoTalk), checked
+ *   Form         – paste the Google Form responses here (tools/attendance/roster_form.gs makes the form)
  *   Student view – IDs masked, absences only (for sharing via IMPORTRANGE)
  *   Guide      – how to use it
  * Layouts: homework inside each week (version 1), in a block after the weeks, none, or 'grouped'
@@ -140,6 +142,8 @@
     wb.calcProperties = { fullCalcOnLoad: true };
     var ws = wb.addWorksheet('Attendance', { views: [{ state: 'frozen', xSplit: 6, ySplit: 7 }], properties: { defaultColWidth: 3 } });
     var st = wb.addWorksheet('Setup');
+    var ro = wb.addWorksheet('Roster', { views: [{ state: 'frozen', xSplit: 3, ySplit: 7 }] });
+    var fm = wb.addWorksheet('Form', { views: [{ state: 'frozen', ySplit: 1 }] });
     var sv = wb.addWorksheet('Student view', { views: [{ state: 'frozen', ySplit: 3 }] });
     var gd = wb.addWorksheet('Guide');
 
@@ -183,6 +187,7 @@
     [['Attendance · 출석', W.att], ['Homework · 과제', W.hw], ['Midterm · 중간', W.mid], ['Final · 기말', W.fin], ['Project / other · 프로젝트·기타', W.proj], ['Project max points · 프로젝트 만점', 100]]
       .forEach(function (r, i) { sset('A' + (37 + i), r[0]); sset('B' + (37 + i), r[1], { input: true }); });
     sset('A43', 'Sum · 합계'); sset('B43', { formula: 'SUM(B37:B41)' });
+    sset('A45', 'Week-1 bonus points (Roster: came in week 1) · 1주차 출석 보너스'); sset('B45', o.wk1Bonus || 0, { input: true });
     st.addConditionalFormatting({ ref: 'B43', rules: [{ type: 'expression', priority: 1, formulae: ['B43<>100'], style: dxf(C.absent, { bold: true }) }] });
 
     // week table
@@ -325,7 +330,8 @@
         var W1 = A[p[0]], R1c = A[p[1]];
         ws.getCell(W1 + r).value = wrap('IF(' + R1c + '$7>0,SUM(' + R1c + r + ')/' + R1c + '$7*' + W1 + '$7,0)');
       });
-      ws.getCell(A.Tot + r).value = wrap('SUM(' + A.wAtt + r + ':' + A.Bon + r + ')');
+      ws.getCell(A.Tot + r).value = wrap('SUM(' + A.wAtt + r + ':' + A.Bon + r + ')+IF(Roster!$I' + r + '="yes",' + SU('B45') + ',0)');
+      ws.getCell('G' + r).value = { formula: 'IF(Roster!$F' + r + '="","",Roster!$F' + r + ')' };   // GitHub from the roster form (type over it if you like)
       ws.getCell(A.Lim + r).value = wrap(A.Ab + r + '+IF(' + SU(S.lpa) + '>0,INT(' + A.Lt + r + '/' + SU(S.lpa) + '),0)');
       ws.getCell(A.Auto + r).value = wrap('IF(AND(UPPER(' + SU(S.autoF) + ')="Y",' + SU(S.limitHours) + '>0,' + A.Lim + r + '>=' + SU(S.limitHours) + '),"F",INDEX(' + GR + ',MIN(' + GRADES.length + ',COUNTIF(' + CUT + ',">"&' + A.Tot + r + ')+1)))');
       ws.getCell(A.Fin + r).value = wrap('IF(' + A.Ovr + r + '<>"",' + A.Ovr + r + ',' + A.Auto + r + ')');
@@ -435,6 +441,60 @@
     sv.addConditionalFormatting({ ref: 'F4:F' + (3 + o.rows), rules: [{ type: 'expression', priority: 1, formulae: ['AND(F4<>"",G4>0,F4>=G4)'], style: dxf('FFCC0000', { bold: true, color: { argb: C.white } }) },
       { type: 'expression', priority: 2, formulae: ['AND(F4<>"",G4>0,F4>=G4/2)'], style: dxf(C.absent) }] });
 
+    // ================= Form (paste the Google Form responses at A1, header included) =================
+    var FROWS = o.rows + 60;
+    var FH = ['Timestamp', 'Email Address', 'Student number · 학번', 'Name as on the school roster · 학교 명단 이름', 'Name you want me to use · 불러 줄 이름',
+      'GitHub username · 깃허브 아이디', 'Classroom e-mail, if different · 클래스룸 이메일', 'KakaoTalk name in the class chat · 카카오톡 이름', 'Absence rule read · 결석 규정 확인'];
+    FH.forEach(function (h, i) { var c = fm.getCell(1, i + 1); c.value = h; c.font = HB; c.fill = fill(C.head); fm.getColumn(i + 1).width = i === 0 ? 17 : i === 8 ? 12 : 22; });
+    [['K', 'On roster? · 명단', 20], ['L', 'GitHub check', 18]].forEach(function (h) { var c = fm.getCell(h[0] + '1'); c.value = h[1]; c.font = HB; c.fill = fill(C.exam); fm.getColumn(h[0]).width = h[2]; });
+    var IDS = 'Attendance!$D$' + R0 + ':$D$' + R1;
+    for (var f = 2; f <= FROWS; f++) {
+      fm.getCell('K' + f).value = { formula: 'IF(C' + f + '="","",IF(COUNTIF(' + IDS + ',C' + f + ')=0,"NOT on the roster: check the number","ok"))' };
+      fm.getCell('L' + f).value = { formula: 'IF(F' + f + '="","",IF(OR(ISNUMBER(SEARCH("@",F' + f + ')),ISNUMBER(SEARCH("/",F' + f + ')),ISNUMBER(SEARCH(" ",TRIM(F' + f + ')))),"username only, please","ok"))' };
+    }
+    fm.addConditionalFormatting({ ref: 'K2:L' + FROWS, rules: [{ type: 'expression', priority: 1, formulae: ['AND(K2<>"",K2<>"ok")'], style: dxf(C.absent, { bold: true }) }] });
+    fm.getCell('N1').value = 'Paste the form\'s response sheet here, header row included (or put =IMPORTRANGE("response sheet URL","Form Responses 1!A1:I300") in A1; roster_form.gs on ainedu.org makes the form). Columns K–L check each answer. · 설문 응답을 A1부터 붙여넣기.';
+    fm.getCell('N1').font = small;
+
+    // ================= Roster (same rows as Attendance) =================
+    var RH = [['No', 4], ['ID 학번', 11], ['Name 성명', 16], ['Form', 7], ['Call me', 12], ['GitHub', 15], ['Classroom e-mail', 24], ['KakaoTalk', 13], ['Wk 1', 5], ['Problems · 확인', 34], ['form row', 5]];
+    RH.forEach(function (h, i) { var c = ro.getCell(7, i + 1); c.value = h[0]; c.font = HB; c.fill = fill(C.head); ro.getColumn(i + 1).width = h[1]; });
+    ro.getColumn(11).hidden = true;
+    ro.getCell('A1').value = { formula: 'Attendance!A1' }; ro.getCell('A1').font = H1;
+    ro.getCell('A2').value = 'Week-1 roster form: one row per student, in the Attendance order. Paste the form answers into the Form tab; this tab finds each student by student number. · 1주차 명단 설문.';
+    ro.getCell('A2').font = small;
+    var RE = 'Roster!', IDc = function (r) { return 'Attendance!$D' + r; };
+    var wk1 = lay.cols.filter(function (c) { return c.kind === 'A' && c.w === 1; }).map(function (c) { return 'Attendance!' + L(c.c); });
+    var PRES = MARKS.present.concat(MARKS.late);
+    for (var rr0 = R0; rr0 <= R1; rr0++) {
+      var b0 = IDc(rr0) + '=""', K = '$K' + rr0, w0 = function (f) { return { formula: 'IF(' + b0 + ',"",' + f + ')' }; };
+      var at = function (col) { return 'IF(' + K + '="","",INDEX(Form!$' + col + ':$' + col + ',' + K + ')&"")'; };
+      ro.getCell('A' + rr0).value = w0('Attendance!A' + rr0);
+      ro.getCell('B' + rr0).value = w0(IDc(rr0));
+      ro.getCell('C' + rr0).value = w0('Attendance!E' + rr0 + '&""');
+      ro.getCell('K' + rr0).value = w0('IFERROR(MATCH(' + IDc(rr0) + ',Form!$C:$C,0),IFERROR(MATCH(' + IDc(rr0) + '&"",Form!$C:$C,0),IFERROR(MATCH(VALUE(' + IDc(rr0) + '),Form!$C:$C,0),"")))');
+      ro.getCell('D' + rr0).value = w0('IF(' + K + '="","missing","✓")');
+      ro.getCell('E' + rr0).value = w0(at('E'));
+      ro.getCell('F' + rr0).value = w0('TRIM(' + at('F') + ')');
+      ro.getCell('G' + rr0).value = w0('IF(' + K + '="","",IF(INDEX(Form!$G:$G,' + K + ')&""<>"",INDEX(Form!$G:$G,' + K + ')&"",INDEX(Form!$B:$B,' + K + ')&""))');
+      ro.getCell('H' + rr0).value = w0(at('H'));
+      ro.getCell('I' + rr0).value = wk1.length ? w0('IF(COUNTA(' + wk1.map(function (x) { return x + rr0; }).join(',') + ')=0,"",IF(' +
+        wk1.map(function (x) { return '(' + anyOf(x + rr0, PRES) + ')'; }).join('+') + '>0,"yes","no"))') : null;
+      var F = '$F' + rr0, n = 'COUNTIF(Form!$C:$C,' + IDc(rr0) + ')';
+      ro.getCell('J' + rr0).value = w0('IF(' + K + '="","no form yet; ","")&IF(' + n + '>1,"sent "&' + n + '&" times (the first is used: delete old rows); ","")' +
+        '&IF(AND(' + F + '<>"",OR(ISNUMBER(SEARCH("@",' + F + ')),ISNUMBER(SEARCH("/",' + F + ')),ISNUMBER(SEARCH(" ",' + F + ')))),"GitHub: username only; ","")' +
+        '&IF(AND(' + F + '<>"",COUNTIF($F$' + R0 + ':$F$' + R1 + ',' + F + ')>1),"same GitHub as another student; ","")' +
+        '&IF(AND(' + K + '<>"",' + F + '=""),"no GitHub; ","")');
+    }
+    ro.getCell('A4').value = { formula: 'SUMPRODUCT(--(D' + R0 + ':D' + R1 + '="✓"))&" of "&SUMPRODUCT(--(B' + R0 + ':B' + R1 + '<>""))&" sent the form · "&COUNTIF(I' + R0 + ':I' + R1 + ',"yes")&" came in week 1 · "&SUMPRODUCT(--(J' + R0 + ':J' + R1 + '<>""))&" to check"' };
+    ro.getCell('A4').font = HB;
+    ro.getCell('A5').value = { formula: '"Form answers not on the roster: "&COUNTIF(Form!K2:K' + FROWS + ',"NOT*")' };
+    ro.getCell('A5').font = small;
+    ro.addConditionalFormatting({ ref: 'D' + R0 + ':D' + R1, rules: [{ type: 'cellIs', operator: 'equal', priority: 1, formulae: ['"missing"'], style: dxf(C.absent, { bold: true }) },
+      { type: 'cellIs', operator: 'equal', priority: 2, formulae: ['"✓"'], style: dxf(C.present) }] });
+    ro.addConditionalFormatting({ ref: 'J' + R0 + ':J' + R1, rules: [{ type: 'expression', priority: 3, formulae: ['J' + R0 + '<>""'], style: dxf(C.hwHalf) }] });
+    ro.addConditionalFormatting({ ref: 'I' + R0 + ':I' + R1, rules: [{ type: 'cellIs', operator: 'equal', priority: 4, formulae: ['"yes"'], style: dxf(C.present) }] });
+
     // ================= Guide =================
     gd.getColumn(1).width = 110;
     var guide = [
@@ -445,6 +505,7 @@
       ['1. Setup: paste the class info, type the first class date, and add the term\'s holidays. Every date in the sheet follows. · 설정: 수업 정보, 첫 수업일, 휴일 입력.'],
       ['2. Attendance: paste the roster from the school\'s sheet into columns B–E (dept, year, ID, name). · 학교 명단을 B–E열에 붙여넣기.'],
       ['3. A make-up class? In Setup, shift that week by days or type an exact date. A cancelled hour? Change its kind (row 6) to "-". · 보강·휴강 처리.'],
+      ['4. Week 1–2: send the roster form (student number, GitHub, Classroom e-mail, KakaoTalk name). Paste the answers into the Form tab; Roster shows who is missing and what to fix, and fills the GitHub column. Setup B45 = bonus for coming in week 1. · 1–2주차 명단 설문.'],
       [''],
       ['Every class · 매 수업', HB],
       ['Marks:  .  present  ·  x  late  ·  /  absent  ·  e  excused (◆ and ♦ also work)  ·  Homework:  o  done  ·  ~  partial  ·  \\  missing'],
@@ -468,14 +529,14 @@
     ];
     guide.forEach(function (g, i) { var c = gd.getCell('A' + (i + 1)); c.value = g[0]; c.font = g[1] || font; c.alignment = { wrapText: true, vertical: 'top' }; });
 
-    if (o.demo) demo(ws, lay, R0, A, st, o);
+    if (o.demo) demo(ws, lay, R0, A, st, o, fm);
     return wb;
   }
 
   // made-up students and marks, for screenshots and tests
-  function demo(ws, lay, R0, A, st, o) {
+  function demo(ws, lay, R0, A, st, o, fm) {
     var names = ['demo-birch', 'demo-cedar', 'demo-elm', 'demo-fir', 'demo-hazel', 'demo-maple', 'demo-oak', 'demo-pine'];
-    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var seed = 7, fr = 2; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     st.getCell('B4').value = 'Demo University'; st.getCell('B5').value = 'Computer Science'; st.getCell('B6').value = 'Demo course';
     st.getCell('B7').value = 'DEMO-01'; st.getCell('B9').value = '2026-2'; st.getCell('B10').value = 'Demo teacher';
     st.getCell('B15').value = new Date(Date.UTC(2026, 8, 1)); st.getCell('J4').value = new Date(Date.UTC(2026, 9, 6)); st.getCell('K4').value = 'Chuseok (demo)';
@@ -483,7 +544,7 @@
     names.forEach(function (n, i) {
       var r = R0 + i;
       ws.getCell('B' + r).value = 'CS'; ws.getCell('C' + r).value = 2; ws.getCell('D' + r).value = 20990101 + i; ws.getCell('E' + r).value = n;
-      ws.getCell('G' + r).value = n.replace('demo-', 'gh-'); ws.getCell('H' + r).value = 1 + (i % 3);
+      ws.getCell('H' + r).value = 1 + (i % 3);
       var skip = i === 5 ? 0.25 : 0.04; // demo-maple misses a lot
       lay.cols.forEach(function (c) {
         var X = L(c.c) + r;
@@ -493,6 +554,13 @@
         if (c.kind === 'H') { var y = rnd(); ws.getCell(X).value = y < 0.75 ? 'o' : y < 0.88 ? '~' : '\\'; }
         if (c.kind === 'MID' || c.kind === 'FIN') ws.getCell(X).value = Math.round(c.max * (0.55 + 0.45 * rnd()));
       });
+      // roster form answers for six of the eight (one pasted a URL, one picked a classmate's account, one sent it twice)
+      if (fm && i !== 3 && i !== 6) {
+        var gh = i === 1 ? 'https://github.com/gh-cedar' : i === 7 ? 'gh-birch' : n.replace('demo-', 'gh-');
+        var put = function (vals) { vals.forEach(function (v, j) { if (v !== '') fm.getCell(fr, j + 1).value = v; }); fr++; };  // keeps the check formulas in K-L
+        put([new Date(Date.UTC(2026, 8, 8 + i)), n.replace('demo-', '') + '@demo.example', String(20990101 + i), n, n.replace('demo-', '').toUpperCase(), gh, '', n.replace('demo-', 'kakao-'), 'Yes']);
+        if (i === 4) put([new Date(Date.UTC(2026, 8, 15)), 'hazel@demo.example', String(20990105), n, 'Hazel', 'gh-hazel', '', 'kakao-hazel', 'Yes']);
+      }
     });
   }
 

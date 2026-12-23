@@ -119,6 +119,10 @@ Choose **Grouped (version 2)** under *Homework columns* in the builder, or take 
 
 The grade table in Setup shows the count, the share and the running share for each grade. Type your school's caps in the last column, such as 30% for A grades, and a share over its cap turns red. Then move the cut-offs until it fits.
 
+## Roster and Form tabs (week 1–2)
+
+The [week-1 roster form](~/tools/roster-form/) collects each student's GitHub username, Classroom e-mail and KakaoTalk name. Paste its answers into the **Form** tab (or `IMPORTRANGE` them). The **Roster** tab lists every student in the Attendance order with: form ✓ or missing, the name to call them, GitHub, Classroom e-mail, KakaoTalk, whether they came in week 1, and what to fix (no form, a URL instead of a username, a GitHub account used by two students, sent twice). The Attendance tab's **GitHub** column fills itself from it; type over a cell to correct one. **Setup → Week-1 bonus points** adds a bonus to the Total of everyone who came in week 1 (0 = none).
+
 ## Letting students check their absences
 
 The Abs column is next to the names so that *you* can see it while scrolling. Do not show or share the whole sheet: every student would see everyone's name, number and marks.

@@ -483,3 +483,21 @@ repos; where does team repo statistics belong; pills that say where each tool is
 - New `uses:` front matter + `_data/uses.yml` (15 places), pills on cards and tool pages, a "Works with" filter.
 - No separate pull-request tool: the peer activity check already counts PRs (and issues) per student.
 **Something the AI got wrong that I had to catch:** the first peer-activity picture wrapped account names; fixed.
+
+## Week-1 roster form, Roster tab, pull request mode — 2026-12-23 (late night)
+**Tool(s) used:** Claude Code (Opus 5.5), Node + ExcelJS, Excel (formula check).
+**What I asked for:** a standard roster form for week 1–2 (student number, GitHub, Classroom e-mail, KakaoTalk
+name), added to the attendance template, with a bonus for coming in week 1; make it clear that the peer
+activity check also counts pull requests, and let me count one or the other.
+**What I changed or rejected, and why:**
+- New tool page `roster-form` + `downloads/roster_form.gs`: an Apps Script that creates a validated Google Form
+  and response sheet per class (Google Forms cannot be made from a template file, so a script is the repeatable way).
+- Attendance template: **Form** tab (paste or IMPORTRANGE the answers; checks each row) and **Roster** tab (form
+  ✓ / missing, GitHub, Classroom e-mail, KakaoTalk, came in week 1, problems); the GitHub column fills from it;
+  Setup → Week-1 bonus points (0 = off). All five ready-made files rebuilt; the demo has made-up answers with
+  four kinds of mistakes to show the checks.
+- Peer activity: renamed "Peer activity and pull request check"; `--count issues|prs|both|either` sets a Peer mark.
+**Something the AI got wrong that I had to catch:** the first demo build wrote the sample answers below the check
+rows and blanked the GitHub column; found in the Excel check and fixed before publishing.
+**Not checked:** the Google Sheets copies linked on the attendance page are older and do not have the new tabs
+yet; the form script has not been run in a Google account.

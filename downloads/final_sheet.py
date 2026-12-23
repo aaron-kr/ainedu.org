@@ -299,6 +299,15 @@ def settings_keys(ws):
 
 CURVE_NOTE = ('상대평가 reminder: A 25-30% · B 40-45% · rest C/D/F  |  or A 50% · B 50%  |  small class: A 70% · B 30%  ·  '
               'F only for no attendance, D only when everything is failing')
+ABSOLUTE_NOTE = ('절대평가 (international students): no curve, students get the grade their total earns  ·  '
+                 'F only for no attendance, D only when everything is failing')
+
+def curve_note(cfg):
+    """"grading": "absolute" (international students, 절대평가: no curve) or "relative" (Korean students, 상대평가)."""
+    g = str((cfg.get('final') or {}).get('grading') or cfg.get('grading') or '').lower()
+    if g.startswith('abs'): return ABSOLUTE_NOTE
+    if g.startswith('rel'): return CURVE_NOTE
+    return 'Grading: set "grading": "absolute" (international, 절대평가, no curve) or "relative" (Korean, 상대평가) in the class settings  ·  ' + CURVE_NOTE
 
 # ---------------------------------------------------------------- the workbook
 GRADES = [('A+', 95), ('A0', 90), ('B+', 85), ('B0', 80), ('C+', 75), ('C0', 70), ('D+', 65), ('D0', 60), ('F', 0)]
@@ -468,7 +477,7 @@ def build(cls, folder, out_path=None):
 
     # ---- Settings ----
     se['A1'] = 'Settings: change the yellow cells, the FINAL tab follows'; se['A1'].font = Font(bold=True, size=12)
-    se.cell(1, 3, CURVE_NOTE).font = Font(size=9, color='9D174D')
+    se.cell(1, 3, curve_note(cfg)).font = Font(size=9, color='9D174D')
     SET = {}; i = 3; wrows = []
     for block, rows_ in settings_blocks(n_hours, W, fin):
         se.cell(i, 1, block).font = Font(bold=True, size=11); i += 1
@@ -527,7 +536,7 @@ def build(cls, folder, out_path=None):
     ws.cell(2, c_hw0, 'Homework') if main_cols else None
     ws.cell(2, c_bon0, 'Bonus work') if bonus_cols else None
     for t in tests: ws.cell(2, c_test[t['name']], t['name'])
-    ws.cell(1, c_pct, CURVE_NOTE).font = Font(size=9, color='9D174D')
+    ws.cell(1, c_pct, curve_note(cfg)).font = Font(size=9, color='9D174D')
     ws.cell(2, c_pts, 'Points'); ws.cell(2, c_pct, 'Out of 100'); ws.cell(2, c_gr, 'Grade')
     ws.cell(5, 1, 'kind'); ws.cell(6, 1, 'max')
     att_rng = lambda r: f'{CL(c_att0)}{r}:{CL(c_hw0 - 1)}{r}'
@@ -821,6 +830,10 @@ def main():
     for cls in conf['classes']:
         if only and cls['name'] != only: continue
         cls.setdefault('year', conf.get('year', 2026))
+        hand_kept = (cls.get('final') or {}).get('official')     # "final": {"official": "why"}: your own layout
+        if hand_kept and '--keep-edits' not in sys.argv:
+            print(f"== {cls['name']}: skipped. The FINAL file is your own layout ({hand_kept}). "
+                  f"Use --keep-edits, or remove 'official' from the config to build over it."); continue
         if '--restyle' in sys.argv:
             r = restyle(cls, folder)
             print(f"== {r['name']}: restyled {r['rows']} rows in place (backup in {r['backup'].parent})"); continue
