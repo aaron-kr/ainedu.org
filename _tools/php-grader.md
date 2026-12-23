@@ -6,6 +6,7 @@ summary_ko: "기준 답안과 얼마나 비슷한지에 따라 PHP 제출물을 
 order: 12
 group: homework
 when: [midterm, final]
+uses: [php]
 status: ready
 shot: php-grader
 shot_alt: "Scores out of thirty for six made-up students, with average, lowest and highest"

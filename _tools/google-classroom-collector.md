@@ -6,6 +6,7 @@ summary_ko: "구글 클래스룸 수업 하나 또는 여러 개의 모든 과�
 order: 4
 group: classroom
 when: [weekly]
+uses: [classroom]
 status: setup
 shot: google-classroom-collector
 shot_alt: "Illustration of a table of made-up students with submission marks for three weeks"

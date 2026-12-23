@@ -1,0 +1,16 @@
+# Where a tool is used: the platform or kind of student work it handles. Tools list ids in `uses:`.
+- { id: github,    en: GitHub,            ko: GitHub }
+- { id: classroom, en: Google Classroom,  ko: 구글 클래스룸 }
+- { id: forms,     en: Google Forms,      ko: 구글 설문지 }
+- { id: excel,     en: Excel sheet,       ko: 엑셀 시트 }
+- { id: qr,        en: QR / phones,       ko: QR · 휴대폰 }
+- { id: kakao,     en: KakaoTalk,         ko: 카카오톡 }
+- { id: gmail,     en: Gmail,             ko: Gmail }
+- { id: python,    en: Python code,       ko: 파이썬 코드 }
+- { id: ipynb,     en: Notebooks (.ipynb), ko: 노트북 (.ipynb) }
+- { id: php,       en: PHP,               ko: PHP }
+- { id: sql,       en: SQL,               ko: SQL }
+- { id: entry,     en: Entry,             ko: 엔트리 }
+- { id: paper,     en: Paper tests,       ko: 지필 시험 }
+- { id: ai,        en: AI model,          ko: AI 모델 }
+- { id: files,     en: Term folders,      ko: 학기 폴더 }

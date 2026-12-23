@@ -3,9 +3,10 @@ title: "Team repo statistics"
 title_ko: "팀 저장소 통계"
 summary: "Turn a team's Git history into weekly charts: commits, lines changed, and work tagged as AI-assisted."
 summary_ko: "팀의 Git 기록을 주별 그래프로 바꿉니다. 커밋, 변경된 줄, AI 활용 표시가 포함됩니다."
-order: 18
-group: feedback
+order: 10.8
+group: repos
 when: [end]
+uses: [github]
 status: ready
 shot: repo-stats
 shot_alt: "Three charts and a summary table made from a made-up team repository over eight weeks"

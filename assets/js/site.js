@@ -22,17 +22,18 @@
   });
 })();
 
-// Tool filters: buttons with data-k (group / when / status) and data-v; empty value = all
+// Tool filters: buttons with data-k (group / when / status / uses) and data-v; empty value = all
 document.querySelectorAll('[data-filters]').forEach(function (bar) {
   var scope = document.querySelector(bar.getAttribute('data-filters'));
   if (!scope) return;
-  var state = { group: '', when: '', status: '' };
+  var state = { group: '', when: '', status: '', uses: '' };
   function apply() {
     var n = 0;
     scope.querySelectorAll('.card').forEach(function (c) {
       var ok = (!state.group || c.dataset.group === state.group) &&
                (!state.when || (c.dataset.when || '').split(' ').indexOf(state.when) >= 0) &&
-               (!state.status || c.dataset.status === state.status);
+               (!state.status || c.dataset.status === state.status) &&
+               (!state.uses || (c.dataset.uses || '').split(' ').indexOf(state.uses) >= 0);
       c.hidden = !ok; if (ok) n++;
     });
     scope.querySelectorAll('[data-section]').forEach(function (s) { s.hidden = !s.querySelector('.card:not([hidden])'); });
@@ -46,7 +47,7 @@ document.querySelectorAll('[data-filters]').forEach(function (bar) {
   });
   // open with a filter from the address, e.g. /tools/?group=attendance or ?when=weekly
   var q = new URLSearchParams(location.search);
-  ['group', 'when', 'status'].forEach(function (k) {
+  ['group', 'when', 'status', 'uses'].forEach(function (k) {
     var v = q.get(k), b = v && bar.querySelector('button[data-k="' + k + '"][data-v="' + v + '"]');
     if (b) b.click();
   });

@@ -6,6 +6,7 @@ summary_ko: "청중이 휴대전화로 발표를 평가하고, 각 팀은 비공
 order: 17
 group: feedback
 when: [end]
+uses: [qr]
 status: live
 shot: feedback-app
 shot_alt: "Feedback page asking the visitor to scan the code on the slide"

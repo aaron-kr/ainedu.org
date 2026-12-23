@@ -6,6 +6,10 @@ summary_ko: "개인 과제 점수(문헌 검토, 논문, 발표)를 가중치를
 order: 3.6
 group: attendance
 when: [final]
+uses: [excel]
+shot: score-tab
+shot_alt: "Score tab with seven made-up students: weights 30, 40 and 30 for a literature review, a paper and a talk, project scores coloured green, yellow or orange, and missing parts in red."
+shot_kind: illustration
 status: ready
 file: score_tab.py
 needs: |

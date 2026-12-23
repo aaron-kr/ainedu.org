@@ -471,3 +471,15 @@ only; a check of peer-review issues and pull requests across team repos.
 **What I changed or rejected, and why:** built on the course site (not here); the tools repo documents how its
 homework CSV feeds the FINAL workbook. No site page yet — after the first real classes.
 **Something the AI got wrong that I had to catch:** none yet.
+
+## Pictures, categories and "works with" pills — 2026-12-23 (night)
+**Tool(s) used:** Claude Code (Opus 5.5).
+**What I asked for:** pictures for Score tab, Discussions check and Peer activity; Discussions check under GitHub
+repos; where does team repo statistics belong; pills that say where each tool is used (GitHub, Classroom, PHP…).
+**What I changed or rejected, and why:**
+- `scripts/shot_more.py`: three illustration shots from made-up students, with the tools' own columns and colours
+  (these tools read live GitHub data or a real final sheet, so they are labelled illustrations).
+- Discussions check and Team repo statistics moved to GitHub repos, next to the other team-project tools.
+- New `uses:` front matter + `_data/uses.yml` (15 places), pills on cards and tool pages, a "Works with" filter.
+- No separate pull-request tool: the peer activity check already counts PRs (and issues) per student.
+**Something the AI got wrong that I had to catch:** the first peer-activity picture wrapped account names; fixed.

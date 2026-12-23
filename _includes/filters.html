@@ -8,6 +8,10 @@
     <button type="button" data-k="when" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
     {%- for w in site.data.when %}<button type="button" data-k="when" data-v="{{ w.id }}" aria-pressed="false">{% include t.html en=w.en ko=w.ko %}</button>{% endfor %}
   </div>
+  <div class="frow"><span class="flabel">{% include t.html en="Works with" ko="함께 쓰는 곳" %}</span>
+    <button type="button" data-k="uses" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
+    {%- for u in site.data.uses %}<button type="button" data-k="uses" data-v="{{ u.id }}" aria-pressed="false">{% include t.html en=u.en ko=u.ko %}</button>{% endfor %}
+  </div>
   {%- if include.status %}
   <div class="frow"><span class="flabel">{% include t.html en="Status" ko="상태" %}</span>
     <button type="button" data-k="status" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>

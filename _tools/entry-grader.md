@@ -6,6 +6,7 @@ summary_ko: "학생의 엔트리 공개 페이지에서 주차별 블록 코딩 
 order: 13
 group: homework
 when: [weekly]
+uses: [entry]
 status: held
 shot: entry-grader
 shot_alt: "Illustration of made-up students with marks for three chapters"

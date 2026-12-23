@@ -6,6 +6,7 @@ summary_ko: "학생마다 한 학기용 저장소가 하나일 때, 있어야 �
 order: 5
 group: repos
 when: [weekly]
+uses: [github]
 status: ready
 shot: repo-file-scanner
 shot_alt: "List of eight made-up students with files found out of thirteen and a mark"

@@ -6,6 +6,7 @@ summary_ko: "과제마다 저장소가 하나인 수업에서 주차별 제출 �
 order: 7
 group: repos
 when: [weekly]
+uses: [github]
 status: ready
 shot: classroom-grader
 shot_alt: "Table of eight made-up students with a mark for each of four weeks and a total out of eight"

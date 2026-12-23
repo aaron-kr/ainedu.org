@@ -6,6 +6,7 @@ summary_ko: "내 출석부와 학교 시스템의 출석부를 대조해 서로 
 order: 3
 group: attendance
 when: [midterm, final]
+uses: [excel]
 status: ready
 featured: true
 shot: attendance-compare

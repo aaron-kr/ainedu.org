@@ -6,6 +6,7 @@ summary_ko: "한 학기 파일을 여러 해 보관하기 전에 node_modules, �
 order: 19
 group: archive
 when: [end]
+uses: [files]
 status: ready
 shot: pre-archive-cleanup
 shot_alt: "Terminal output for a made-up semester of three classes: 147 MB now, about 6 MB after removing node_modules, Visual Studio build folders, a ZIP already unzipped and shrinking six homework photos."

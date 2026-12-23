@@ -6,6 +6,7 @@ summary_ko: "한 학기 동안 받은 구글 설문 퀴즈 응답을 학번별 �
 order: 4.5
 group: classroom
 when: [weekly, final]
+uses: [forms, excel]
 status: ready
 shot: forms-homework-check
 shot_alt: "A completion table for eight made-up students and three quizzes: mostly o, three ~ for a low last score or a month-late first submission, and one student with nothing."

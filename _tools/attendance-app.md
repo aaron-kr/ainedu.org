@@ -6,6 +6,7 @@ summary_ko: "학생이 강의실 화면의 QR 코드를 찍어 출석하고, 교
 order: 1
 group: attendance
 when: [every-class]
+uses: [qr]
 status: live
 shot: attendance-app
 shot_alt: "Attendance page showing that no session is open"

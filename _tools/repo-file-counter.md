@@ -6,6 +6,7 @@ summary_ko: "학생 저장소와 교수자 저장소의 파일 수를 비교하�
 order: 6
 group: repos
 when: [weekly]
+uses: [github]
 status: ready
 shot: repo-file-counter
 shot_alt: "Table of made-up students with a mark for each of four assignments"

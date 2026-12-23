@@ -6,6 +6,7 @@ summary_ko: "한 학기 동안 카카오톡과 Gmail로 받은 결석·공결 �
 order: 2.5
 group: attendance
 when: [final, end]
+uses: [kakao, gmail]
 status: ready
 shot: excuse-finder
 shot_alt: "A requests sheet built from three made-up KakaoTalk chats: a fever with a clinic note, a visa appointment on two days, reserve forces training, and a student who says the app marked them absent by mistake."

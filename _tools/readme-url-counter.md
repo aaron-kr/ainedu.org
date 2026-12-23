@@ -6,6 +6,7 @@ summary_ko: "링크로 제출하는 과제에서 README에 적힌 링크 수를 
 order: 9
 group: repos
 when: [weekly]
+uses: [github]
 status: ready
 shot: readme-url-counter
 shot_alt: "List of made-up students with the number of links in each README"

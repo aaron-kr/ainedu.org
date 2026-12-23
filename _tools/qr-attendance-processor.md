@@ -6,6 +6,7 @@ summary_ko: "출석 기록을 출석, 지각, 결석 표로 바꿉니다."
 order: 2
 group: attendance
 when: [weekly]
+uses: [qr]
 status: ready
 shot: qr-attendance-processor
 shot_alt: "Attendance table for eight made-up students over four class days, with one double scan noted"

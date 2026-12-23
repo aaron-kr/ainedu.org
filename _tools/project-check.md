@@ -6,6 +6,7 @@ summary_ko: "팀 저장소마다 데이터 과학 프로젝트의 각 단계(REA
 order: 10.5
 group: repos
 when: [final, end]
+uses: [github, ipynb, excel]
 status: ready
 shot: project-check
 shot_alt: "Four made-up team repos: marks for README, proposal, four notebooks, report and slides, the talk ratings from the teacher and the students, and the team scores 100, 86.6, 76.85 and 20, with notes such as 'Final tuning: not run' and 'no talk rating'."

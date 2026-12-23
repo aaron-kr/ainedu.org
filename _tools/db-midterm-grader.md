@@ -6,6 +6,7 @@ summary_ko: "서술형 시험 6문항의 1차 점수를 Claude에게 요청했�
 order: 15
 group: exams
 when: [midterm]
+uses: [paper, ai]
 status: held
 shot: db-midterm-grader
 shot_alt: "Illustration of AI draft scores for three coded students, each marked not checked by the teacher"

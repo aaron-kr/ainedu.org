@@ -1,10 +1,10 @@
 {%- assign t = include.tool -%}
-<a class="card" href="{{ t.url | relative_url }}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-status="{{ t.status }}">
+<a class="card" href="{{ t.url | relative_url }}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-status="{{ t.status }}" data-uses="{{ t.uses | join: ' ' }}">
   <img src="{{ '/assets/img/shots/' | append: t.shot | append: '.webp' | relative_url }}" width="1200" height="750" loading="lazy" alt="">
   <span class="card-body">
     {%- if include.step %}<span class="card-step">{{ include.step }}</span>{% endif %}
     <span class="card-title">{% include t.html en=t.title ko=t.title_ko %}</span>
     <span class="card-text">{% include t.html en=t.summary ko=t.summary_ko %}</span>
-    <span class="card-meta">{% include status.html status=t.status %}{% for w in t.when %}{% assign wd = site.data.when | where: "id", w | first %}<span class="when">{% include t.html en=wd.en ko=wd.ko %}</span>{% endfor %}</span>
+    <span class="card-meta">{% for u in t.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}{% include status.html status=t.status %}{% for w in t.when %}{% assign wd = site.data.when | where: "id", w | first %}<span class="when">{% include t.html en=wd.en ko=wd.ko %}</span>{% endfor %}</span>
   </span>
 </a>

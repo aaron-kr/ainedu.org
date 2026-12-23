@@ -6,6 +6,7 @@ summary_ko: "주피터 노트북으로 낸 과제를 확인합니다. 실행했�
 order: 11.5
 group: homework
 when: [weekly, final]
+uses: [ipynb]
 status: ready
 shot: ipynb-homework-check
 shot_alt: "A marks table for eight made-up students and two notebook assignments: most o, four ~ (ran 3 of 8 cells, no answers, the same Colab run as another notebook) and two students with nothing."

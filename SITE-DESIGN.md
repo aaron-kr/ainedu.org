@@ -36,13 +36,15 @@ Navigation: Tools, Archive, For teachers, For students, Guidelines, Courses ↗.
 |---|---|---|---|
 | 1 | Attendance | From week 1 | attendance and grade sheet (order 0, set up before week 1), QR check-in app, QR attendance table, attendance check |
 | 2 | Google Classroom | Weekly | Classroom collector |
-| 3 | GitHub repos | Weekly | file scanner, file counter, classroom grader, source files per assignment, README links, directory tree |
+| 3 | GitHub repos | Weekly | file scanner, file counter, classroom grader, source files per assignment, README links, directory tree; team project check, peer activity, discussions check, team repo statistics |
 | 4 | Homework grading | After each deadline | Python run checker, PHP grader, Entry checker (held) |
 | 5 | Tests and exams | Midterm, final | SnapScore demo, the two AI graders (held) |
-| 6 | Feedback | End of term | peer feedback app, team repo statistics |
+| 6 | Feedback | End of term | peer feedback app |
 | 7 | Privacy | Any time | de-identification lab |
 
 Filters are plain buttons (`aria-pressed`) and work from a link: `/tools/?group=attendance`, `/tools/?when=weekly`, `/archive/?status=held`. Without JavaScript every card shows.
+
+**Works with (Dec 2026).** Each tool's front matter also has `uses:`: ids from `_data/uses.yml` for the platform or kind of student work it handles (GitHub, Google Classroom, Google Forms, Excel sheet, QR / phones, KakaoTalk, Gmail, Python code, notebooks, PHP, SQL, Entry, paper tests, AI model, term folders). They show as green pills on the cards and next to the download button, and as a third filter row (`/tools/?uses=github`). The category says *when and why* you use a tool; `uses` says *where*. Since Dec 2026 the GitHub repos category also holds the team-project tools (team project check, peer activity: issues and pull requests on other teams, discussions check, team repo statistics).
 
 ## Look
 

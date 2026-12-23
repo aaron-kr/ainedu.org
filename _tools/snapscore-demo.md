@@ -6,6 +6,7 @@ summary_ko: "가상 학급의 스캔한 답안지를 브라우저에서 직접 �
 order: 14
 group: exams
 when: [midterm, final]
+uses: [paper]
 status: live
 shot: snapscore-demo
 shot_alt: "SnapScore grading page with a list of made-up answer sheets"

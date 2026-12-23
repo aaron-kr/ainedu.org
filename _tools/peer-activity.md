@@ -6,6 +6,10 @@ summary_ko: "학생마다 다른 팀 저장소에 남긴 GitHub 이슈와 풀 �
 order: 10.6
 group: repos
 when: [final]
+uses: [github]
+shot: peer-activity
+shot_alt: "Peer activity for seven made-up students: issues and pull requests opened on other teams' repos, teams reviewed, o, ~ and \\ marks, and one student with no team repo."
+shot_kind: illustration
 status: ready
 file: peer_activity.py
 run_stats:

@@ -6,6 +6,7 @@ summary_ko: "학생의 실기 SQL 파일을 내 컴퓨터의 임시 MySQL 서버
 order: 14.5
 group: exams
 when: [midterm, final, weekly]
+uses: [sql]
 status: ready
 shot: sql-exam-grader
 shot_alt: "Scores for five made-up repos on a 30-point demo exam: one full marks, and the others losing points for a missing UNIQUE, an unsorted result, a wrong table name, an UPDATE without WHERE and missing screenshots, each with a short note."

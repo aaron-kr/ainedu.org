@@ -6,6 +6,7 @@ summary_ko: "성적 제출 전에 반별 성적을 점검합니다: 분포와 �
 order: 14.7
 group: exams
 when: [final, end]
+uses: [excel]
 status: ready
 shot: grade-check
 shot_alt: "A made-up class of 32: a histogram of totals, the mean, median, spread and letter grades, and a table of two students to look at again, one with a 98% midterm while missing 27% of classes, the other far above their own homework on the final."

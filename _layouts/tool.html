@@ -17,6 +17,7 @@ layout: default
     {%- if p.file %}<a class="btn" href="{{ '/downloads/' | append: p.file | relative_url }}" download>{% include t.html en="Download the tool" ko="도구 내려받기" %}</a>{% endif %}
     {%- if p.link %}<a class="btn" href="{{ p.link }}">{{ p.link_label | default: "Open it" }} <span aria-hidden="true">↗</span></a>{% endif %}
     {% unless p.status == 'ready' %}{% include status.html status=p.status %}{% endunless %}
+    {%- if p.uses %}<span class="uses-row"><span class="uses-k">{% include t.html en="Works with" ko="함께 쓰는 곳" %}</span>{% for u in p.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}</span>{% endif %}
   </div>
   {%- if p.shot %}
   <figure class="shot">

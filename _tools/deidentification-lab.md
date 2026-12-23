@@ -6,6 +6,7 @@ summary_ko: "의료 메모에서 개인정보를 지우고, 무엇이 여전히 
 order: 20
 group: privacy
 when: [anytime]
+uses: [ai]
 status: ready
 shot: deidentification-lab
 shot_alt: "Made-up medical notes with details replaced by labels, and a table showing that names still leak in 8 of 12 cases"

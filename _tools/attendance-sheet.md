@@ -6,6 +6,7 @@ summary_ko: "한 학기 전체를 위한 표준 시트입니다. 명단을 붙�
 order: 0
 group: attendance
 when: [start, every-class, end]
+uses: [excel]
 status: ready
 featured: true
 shot: attendance-sheet

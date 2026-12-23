@@ -6,6 +6,7 @@ summary_ko: "제출물 전체의 폴더 구조와 파일 수를 먼저 훑어봅
 order: 10
 group: repos
 when: [weekly]
+uses: [github]
 status: ready
 shot: directory-tree
 shot_alt: "Folder tree of made-up student repos with file counts"

@@ -6,6 +6,7 @@ summary_ko: "성적 입력일을 위한 수업별 통합 시트입니다. 학교
 order: 3.5
 group: attendance
 when: [final]
+uses: [excel]
 status: ready
 shot: final-sheet
 shot_alt: "A final sheet for nine made-up students: the last two class days with absences in red and one day's marks in blue bold for the system to change, six homework marks, midterm and final scores, points, and the total and grade coloured green, yellow, orange or black."

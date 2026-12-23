@@ -6,6 +6,7 @@ summary_ko: "데이터베이스 프로젝트를 8개 항목으로 채점하도�
 order: 16
 group: exams
 when: [final]
+uses: [sql, ai]
 status: held
 shot: db-final-grader
 shot_alt: "Illustration of AI draft scores for three coded students, with a note about what went wrong"
