@@ -27,7 +27,7 @@ howto:
     python discussions_check.py --repo your-org/your-course --roster roster.csv --out discussions.xlsx
     ```
 
-    Options: `--category "Weekly reflections"` (only one category), `--min-replies 1`, `--optional '^Week 1\b'` (a bonus week: blank instead of `\`), `--skip 'welcome|announcement'`, `--json saved.json` (read a saved download instead of GitHub).
+    Options: `--category "Weekly reflections"` (only one category), `--min-replies 1` (default 2), `--min-parts 0` (default 3: any reflection counts), `--optional '^Week 1\b'` (a bonus week: blank instead of `\`), `--skip 'welcome|announcement'`, `--json saved.json` (read a saved download instead of GitHub), `--reply-bonus "1:1,4:2" --bonus-csv reply_bonus.csv` (replies as bonus points, below).
 howto_out: |
   `discussions.xlsx` with a **Discussions** tab (one row per student, one column per weekly thread, notes) and a **How marked** tab. The screen shows counts only.
 limits:
@@ -49,6 +49,8 @@ Each top-level thread is one week. For each student:
 | `o` | a reflection with at least 3 of the 4 parts (a citation, a summary, something new to them, a question) **and** at least `--min-replies` replies (default 2) to classmates' posts in that thread |
 | `~` | they posted something (a thin reflection, or replies without enough) |
 | `\` | nothing in that thread (a blank for an `--optional` week) |
+
+**Posting as the whole requirement, replies as a bonus.** With `--min-replies 0 --min-parts 0`, a posted reflection is `o`. Add `--reply-bonus "1:1,4:2"` and a student who replied to a classmate in at least one week gets 1 point, from four weeks 2 points; `--bonus-csv` writes them as `id, points, note` for the [final sheet](~/tools/final-sheet/)'s Extra column. We switched to this when the 2-replies rule turned out to be what most students skipped: 97 of 115 reflections were complete, but only 27 weeks met the reply rule.
 
 A line about AI use is counted on its own and noted. Posts after the thread's end date (read from the title, such as "10/1–10/7") are noted as late, not marked down. Rows from several accounts of one student are merged.
 

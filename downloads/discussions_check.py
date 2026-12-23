@@ -5,15 +5,18 @@ comment) and replies under 2-3 classmates' reflections. This reads every thread 
 (`gh auth login` once; nothing else to install) and writes a workbook with one mark per student per week.
 
     python discussions_check.py --repo OWNER/REPO --roster roster.csv --out discussions.xlsx
-        [--category "Weekly Readings"] [--min-replies 2] [--optional "Week 1"] [--json saved.json]
+        [--category "Weekly Readings"] [--min-replies 2] [--min-parts 3] [--optional "Week 1"] [--json saved.json]
+        [--reply-bonus "1:1,4:2" --bonus-csv reply_bonus.csv]
 
 roster.csv: two columns, student ID and GitHub account (a header row is fine; extra columns are ignored).
 A workbook works too (first sheet, the same two columns, or columns named "ID" and "GitHub").
 Accounts not in the roster still get a row, marked "not on roster", so you can match them by hand.
 
 The mark for one week (same symbols as the other homework tools):
-  o   a reflection with at least 3 of its 4 parts AND at least --min-replies replies to classmates
+  o   a reflection with at least --min-parts of its 4 parts (default 3) AND at least --min-replies replies to
+      classmates (default 2). "--min-replies 0 --min-parts 0" = posting the reflection is the whole requirement.
   ~   something was posted, but the reflection is thin or missing parts, or there are too few replies
+      (or only replies, no reflection)
   \\   nothing posted in that thread
 Parts of a reflection (the weekly reflection template): a citation (IEEE line, DOI or link), a summary,
 "something I didn't know", and "a question or note for future research". The "AI-assisted:" line is
@@ -21,6 +24,10 @@ counted separately (a column of its own), and never changes the mark.
 Replies to yourself and replies by teacher accounts (tools/teachers.py) are not counted. Threads whose
 title matches --optional are shown but are never marked \\ (an empty optional week is left blank).
 Late posts are listed in the Notes column (date only) but cost nothing.
+
+Replies as a bonus (--reply-bonus "WEEKS:POINTS,..."): "1:1,4:2" gives 1 point to a student who replied to a
+classmate in at least 1 week and 2 points from 4 weeks. The points are in a Bonus column and, with --bonus-csv,
+in a CSV (id, points, note) that final_sheet.py adds to the total out of 100 ("extra" in the class settings).
 
 Privacy: the workbook holds student IDs and accounts. Keep it in your private folder. The console shows
 only counts. Post text is never printed; the "Words" columns give lengths only.
@@ -99,6 +106,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--repo', required=True); ap.add_argument('--roster'); ap.add_argument('--out', required=True)
     ap.add_argument('--category', default=''); ap.add_argument('--min-replies', type=int, default=2)
+    ap.add_argument('--min-parts', type=int, default=3)
+    ap.add_argument('--reply-bonus', default='', help='"WEEKS:POINTS,..." e.g. "1:1,4:2"')
+    ap.add_argument('--bonus-csv', help='write id,points,note for final_sheet.py "extra"')
     ap.add_argument('--optional', default=r'^Week 1\b'); ap.add_argument('--json', help='use a saved gh JSON instead of fetching')
     ap.add_argument('--skip', default=r'welcome|announcement', help='thread titles to leave out (regex)')
     a = ap.parse_args()
@@ -127,19 +137,21 @@ def main():
 
     def mark(i, optional):
         if not i or (i['posts'] == 0 and i['replies'] == 0): return '' if optional else '\\'
-        if i['posts'] and i['parts'] >= 3 and i['replies'] >= a.min_replies: return 'o'
+        if i['posts'] and i['parts'] >= a.min_parts and i['replies'] >= a.min_replies: return 'o'
         return '~'
 
     import openpyxl
     from openpyxl.styles import Alignment, Font, PatternFill
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Discussions'
     opt = [bool(re.search(a.optional, t['title'], re.I)) for t in threads]
-    head = ['ID', 'GitHub'] + [re.sub(r'\s*Reading Responses', '', t['title'])[:28] + (' (optional)' if o else '') for t, o in zip(threads, opt)] + ['o', '~', '\\', 'AI line', 'Replies', 'Words', 'Notes']
+    head = ['ID', 'GitHub'] + [re.sub(r'\s*Reading Responses', '', t['title'])[:28] + (' (optional)' if o else '') for t, o in zip(threads, opt)] + ['o', '~', '\\', 'AI line', 'Replies', 'Reply weeks', 'Bonus', 'Words', 'Notes']
     ws.append(head)
     people = defaultdict(list)            # one row per student: several accounts are merged
     for g in sorted(set(cell) | set(roster)):
         people[roster.get(g) or 'not on roster: ' + g].append(g)
     counts = defaultdict(int)
+    tiers = sorted((int(w), float(p)) for w, p in (x.split(':') for x in a.reply_bonus.split(',') if ':' in x))
+    bonus_rows = []
     for key in sorted(people, key=lambda k: (k.startswith('not on'), k)):
         accs = people[key]
         merged = {}
@@ -148,14 +160,16 @@ def main():
                 m0 = merged.setdefault(no, dict(posts=0, parts=0, ai=False, words=0, replies=0, late=[]))
                 for k in ('posts', 'words', 'replies'): m0[k] += i[k]
                 m0['parts'] = max(m0['parts'], i['parts']); m0['ai'] |= i['ai']; m0['late'] += i['late']
-        row = [key if not key.startswith('not on') else 'not on roster', ' / '.join(accs)]; ai = reps = words = 0; notes = []
+        row = [key if not key.startswith('not on') else 'not on roster', ' / '.join(accs)]; ai = reps = words = rweeks = 0; notes = []
         for t, o in zip(threads, opt):
             i = merged.get(t['number']); m = mark(i, o); row.append(m); counts[m] += 1
             if i:
-                ai += i['ai']; reps += i['replies']; words += i['words']
+                ai += i['ai']; reps += i['replies']; words += i['words']; rweeks += i['replies'] > 0
                 if i['late']: notes.append(f"#{t['number']} late {i['late'][0]}")
                 if i['posts'] > 1: notes.append(f"#{t['number']} {i['posts']} posts")
-        row += [row[2:2 + len(threads)].count('o'), row[2:2 + len(threads)].count('~'), row[2:2 + len(threads)].count('\\'), ai, reps, words, '; '.join(notes)]
+        bonus = max([p for w, p in tiers if rweeks >= w], default=0)
+        if bonus and not key.startswith('not on'): bonus_rows.append((key, bonus, f'replies to classmates in {rweeks} week(s)'))
+        row += [row[2:2 + len(threads)].count('o'), row[2:2 + len(threads)].count('~'), row[2:2 + len(threads)].count('\\'), ai, reps, rweeks, bonus or None, words, '; '.join(notes)]
         ws.append(row)
     for c in ws[1]: c.font = Font(bold=True); c.alignment = Alignment(wrap_text=True, vertical='top')
     red = PatternFill('solid', fgColor='FFC7CE'); amb = PatternFill('solid', fgColor='FFEB9C')
@@ -167,10 +181,14 @@ def main():
     ws.freeze_panes = 'C2'; ws.column_dimensions['B'].width = 24
     ws2 = wb.create_sheet('How marked')
     for line in __doc__.strip().split('\n'): ws2.append([line])
-    ws2.append([]); ws2.append([f'Threads: {len(threads)} · minimum replies: {a.min_replies} · run {datetime.now():%Y-%m-%d %H:%M}'])
+    ws2.append([]); ws2.append([f'Threads: {len(threads)} · minimum replies: {a.min_replies} · minimum parts: {a.min_parts} · reply bonus: {a.reply_bonus or "none"} · run {datetime.now():%Y-%m-%d %H:%M}'])
     wb.save(a.out)
+    if a.bonus_csv:
+        with open(a.bonus_csv, 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f); w.writerow(['id', 'points', 'note']); w.writerows(bonus_rows)
     off = sum(1 for k in people if k.startswith('not on')) if roster else 0
     print(f'{len(threads)} threads, {len(people)} students ({off} not on the roster); marks o={counts["o"]} ~={counts["~"]} \\={counts["\\"]} -> {a.out}')
+    if tiers: print(f'reply bonus: {len(bonus_rows)} students, ' + ', '.join(f'{p:g} pt: {sum(1 for _, b, _ in bonus_rows if b == p)}' for _, p in tiers))
 
 
 if __name__ == '__main__':

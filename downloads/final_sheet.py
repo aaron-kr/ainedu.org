@@ -241,6 +241,24 @@ def num(v):
     try: return float(t) if '.' in t else int(t)
     except ValueError: return t or None
 
+def read_extra(folder, fin):
+    """{student id: (points, note)} from the "extra" files: [{"file": "x.csv", "id": "id", "col": "points", "note": "note"}].
+    Several files add up. Points go straight onto the total out of 100 (a bonus, or a correction you decided)."""
+    out = {}
+    for e in fin.get('extra', []):
+        p = folder / e['file']
+        if not p.exists():
+            print(f"  extra points file not found: {e['file']}"); continue
+        with open(p, encoding='utf-8-sig', newline='') as f:
+            for row in csv.DictReader(f):
+                sid = clean_id(row.get(e.get('id', 'id')))
+                v = num(row.get(e.get('col', 'points')))
+                if not sid or v in (None, 0): continue
+                pts, note = out.get(sid, (0, ''))
+                n = s(row.get(e.get('note', 'note')))
+                out[sid] = (round(pts + v, 2), '; '.join(x for x in (note, n) if x))
+    return out
+
 def project_tab(fin):
     """The tab the Proj points come from ('Project' for project_check.py, or the "tab" you name), or None."""
     pr = fin.get('project')
@@ -265,7 +283,9 @@ def settings_blocks(n_hours, W, fin):
         ('Curve', [('Curve: points added to everyone', 'points added to everyone', 0, 'a blanket curve: +5 lifts everyone by 5'),
                    ('Curve: scaled, multiply the total by', 'scaled: multiply the total by', 1, 'total x this + the next cell; lifts low totals more'),
                    ('Curve: scaled, then add', 'scaled: then add', 0, 'e.g. x 0.8 + 20: 40 -> 52, 60 -> 68, 80 -> 84, 100 stays 100; x 0.5 + 62 = the AC midterm curve'),
-                   ('Curve: highest curved total', 'highest curved total', 100, 'nobody goes over this')]),
+                   ('Curve: highest curved total', 'highest curved total', 100, 'nobody goes over this'),
+                   ('Curve: lowest curved total', 'lowest curved total (floor)', fin.get('floor', 0),
+                    'nobody goes under this, e.g. 70 = no grade below C0 (an F for absences still applies)')]),
         ('Grade cutoffs (lowest total for the grade)', [(g, g, cut, None) for g, cut in GRADES]),
     ]
 
@@ -436,6 +456,7 @@ def build(cls, folder, out_path=None):
         keep.append('GitHub')                                  # names and accounts side by side, to check in one sheet
         for st in students: st['keep'].setdefault('GitHub', accounts.get(st['id']))
     tests = read_tests(folder, fin, students, sheet_rows)
+    xtra = read_extra(folder, fin)
     n_hours = len(att['dates']) * att['hours']
     W = dict({'att': 20, 'hw': 20, 'mid': 30, 'fin': 30, 'proj': 0}, **fin.get('weights', {}))
 
@@ -454,6 +475,8 @@ def build(cls, folder, out_path=None):
         if block.startswith('Grade cutoffs'): g0 = i
         for key, label, v, tip in rows_:
             se.cell(i, 1, label); se.cell(i, 4, key).font = Font(color='FFFFFF', size=7)
+            if v is not None and key != 'Weights add up to':
+                se.cell(i, 5, v).font = Font(color='FFFFFF', size=7)   # what the config said at this build (rebuild: last change wins)
             if key == 'Weights add up to':
                 se.cell(i, 2, f'=SUM(B{wrows[0]}:B{wrows[-1]})').font = bold
             else:
@@ -464,7 +487,7 @@ def build(cls, folder, out_path=None):
         i += 1                                                     # one empty row between blocks
     CUTS = (f'Settings!$B${g0}:$B${g0 + len(GRADES) - 1}', f'Settings!$A${g0}:$A${g0 + len(GRADES) - 1}')
     se.column_dimensions['A'].width = 34; se.column_dimensions['B'].width = 10; se.column_dimensions['C'].width = 70
-    se.column_dimensions['D'].hidden = True
+    se.column_dimensions['D'].hidden = True; se.column_dimensions['E'].hidden = True
 
     # ---- column plan ----
     cols = [('No', 'id', None), ('ID', 'id', None), ('Name', 'id', None)] + [(k, 'id', None) for k in keep] + [('Abs', 'abs', None)]
@@ -482,7 +505,7 @@ def build(cls, folder, out_path=None):
         c_test[t['name']] = len(cols) + 1
         for p in t['parts']: cols.append((p, t['kind'] if p == t['score'] else 'N', t['name']))
     POINTS = ['Abs', 'Late', 'Att', 'HW', 'Bonus', 'Mid', 'Fin', 'Proj', 'Points']
-    PCT = ['Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total', 'Curved']
+    PCT = ['Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Extra', 'Total', 'Curved']
     c_pts = len(cols) + 1
     for p in POINTS: cols.append((p, 'P', None))
     c_pct = len(cols) + 1
@@ -569,9 +592,10 @@ def build(cls, folder, out_path=None):
         ws.cell(r, C['Mid %'], f'=IF(N({M("Mid")})>0,N({P("Mid")})/{M("Mid")}*{CL(C["Mid %"])}$6,0)')
         ws.cell(r, C['Fin %'], f'=IF(N({M("Fin")})>0,N({P("Fin")})/{M("Fin")}*{CL(C["Fin %"])}$6,0)')
         ws.cell(r, C['Proj %'], f'=IF(N({M("Proj")})>0,N({P("Proj")})/{M("Proj")}*{CL(C["Proj %"])}$6,0)')
-        ws.cell(r, C['Total'], f'=ROUND(SUM({CL(C["Att %"])}{r}:{CL(C["Proj %"])}{r}),2)')
-        ws.cell(r, C['Curved'], f'=ROUND(MIN({SET["Curve: highest curved total"]},MAX({P("Total")},{P("Total")}*{SET["Curve: scaled, multiply the total by"]}'
-                                f'+{SET["Curve: scaled, then add"]})+{SET["Curve: points added to everyone"]}),2)')
+        if sid in xtra: ws.cell(r, C['Extra'], xtra[sid][0])
+        ws.cell(r, C['Total'], f'=ROUND(SUM({CL(C["Att %"])}{r}:{CL(C["Proj %"])}{r})+N({P("Extra")}),2)')
+        ws.cell(r, C['Curved'], f'=ROUND(MAX({SET["Curve: lowest curved total"]},MIN({SET["Curve: highest curved total"]},MAX({P("Total")},{P("Total")}*{SET["Curve: scaled, multiply the total by"]}'
+                                f'+{SET["Curve: scaled, then add"]})+{SET["Curve: points added to everyone"]})),2)')
         ws.cell(r, C['Grade'], f'=IF({P("Abs")}>={SET["Class hours"]}*{SET["Absence limit (share of hours, F at or over)"]},"F",'
                                f'INDEX({CUTS[1]},MIN({len(GRADES)},COUNTIF({CUTS[0]},">"&{P("Curved")})+1)))')
         notes = []
@@ -584,12 +608,13 @@ def build(cls, folder, out_path=None):
         if sid in fuzzy: notes.append('homework matched by a similar account or name: check')
         missing = [t['name'] for t in tests if not t.get('manual') and not t['vals'].get(sid, {}).get('_none') and not isinstance(t['vals'].get(sid, {}).get(t['score']), (int, float))]
         if missing: notes.append('no score: ' + ', '.join(missing))
+        if sid in xtra and xtra[sid][1]: notes.append('extra: ' + xtra[sid][1])
         ws.cell(r, C['Note'], '; '.join(notes) or None)
         for k, (f, col, m, sv) in enumerate(out):
             if col in ('blue', 'red'):
                 d = att['dates'][k // att['hours']]
                 changes.append((col, d, k % att['hours'] + 1, sid, st['name'], ac.NAME.get(m, m), ac.NAME.get(sv, sv), ac.PERIOD_SHOW[f]))
-        for key in ('Att', 'Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Total', 'Curved', 'Mid', 'Fin', 'Proj'):
+        for key in ('Att', 'Att %', 'HW %', 'Mid %', 'Fin %', 'Proj %', 'Extra', 'Total', 'Curved', 'Mid', 'Fin', 'Proj'):
             ws.cell(r, C[key]).number_format = '0.0#'
     last = R0 + len(students) - 1
     g = f'{CL(C["Grade"])}{R0}:{CL(C["Grade"])}{last}'
@@ -642,7 +667,9 @@ def build(cls, folder, out_path=None):
     nt.append(['Bonus columns', '; '.join(f'B{i}: {t}' for i, (_, t) in enumerate(bonus_cols, 1))])
     if ptab: nt.append(['Project', f"Proj points = the student's Project score in the {ptab} tab (column G, matched by student number in "
                         f"column A). Change parts, talk and peer factor there; the FINAL tab follows."])
-    nt.append(['Curve', 'Curved = min(highest, max(Total, Total x multiply + add) + points for everyone); the grade uses Curved. '
+    nt.append(['Extra', 'points added to one student\'s total (Out of 100): from ' + (', '.join(e['file'] for e in fin.get('extra', [])) or 'no file') +
+               ', or type a number in the Extra column (kept on --rebuild). Total = weighted parts + Extra.'])
+    nt.append(['Curve', 'Curved = max(floor, min(highest, max(Total, Total x multiply + add) + points for everyone)); the grade uses Curved. '
                'All curve cells in Settings start at "no change".'])
     for t in tests: nt.append([f"Test {t['name']}", f"score used: {t['score']} (full marks {t['max']}), found for {t['found']} of {len(students)}"])
     nt.append([]); nt.append(['Formulas', 'Att = hours - / x absent cost - x x late cost - ◆ x ◆ cost - e x excused cost;  HW = o x 2 + ~ x 1;  '
@@ -758,12 +785,18 @@ def rebuild(cls, folder):
         if ov not in (None, '') and not is_formula(ov) and s(ov) != s(nv): wn.cell(6, j).value = ov; kept += 1
     so, sn = old['Settings'], new['Settings']                     # your weights, costs and cutoffs (old or new layout)
     ko_s, kn_s = settings_keys(so), settings_keys(sn)
+    settings_note = []
     for k, i in kn_s.items():
         io = ko_s.get(k)
         if not io: continue
-        ov = so.cell(io, 2).value
-        if ov is not None and not is_formula(ov) and s(ov) != s(sn.cell(i, 2).value):
+        ov = so.cell(io, 2).value; cfg_now = sn.cell(i, 2).value; cfg_then = so.cell(io, 5).value
+        if ov is None or is_formula(ov) or s(ov) == s(cfg_now): continue
+        # last change wins: the config changed since the last build -> the config; otherwise your Settings edit
+        if cfg_then is not None and s(cfg_then) != s(cfg_now):
+            settings_note.append(f'{k}: config {cfg_then} -> {cfg_now} (used; Settings had {ov})')
+        else:
             sn.cell(i, 2).value = ov; kept += 1
+            if cfg_then is None: settings_note.append(f'{k}: kept Settings {ov} (config says {cfg_now}; older file, no record of the last config)')
     lost = sorted({f'{g} {l}'.strip() for (g, l) in ko.values()} - {f'{g} {l}'.strip() for (g, l) in kn.values()})
     extra = [n for n in old.sheetnames if n not in new.sheetnames]   # your own tabs (and Project) come along as values
     for n in extra:
@@ -772,7 +805,7 @@ def rebuild(cls, folder):
             for c in row:
                 if c.value is not None: dst.cell(c.row, c.column, c.value.text if hasattr(c.value, 'text') else c.value)
     new.save(path)
-    return dict(r, path=path, kept=kept, backup=bk, lost=lost, tabs=extra)
+    return dict(r, path=path, kept=kept, backup=bk, lost=lost, tabs=extra, settings=settings_note)
 
 def restyle(cls, folder):
     import openpyxl
@@ -796,6 +829,7 @@ def main():
             print(f"== {r['name']}: rebuilt with {r['students']} students, {r['hw']} homework columns; kept {r['kept']} cells you typed"
                   + (f"; backup in {r['backup'].parent}" if r.get('backup') else ''))
             if r['lost']: print(f"     columns in your file that the new layout lacks: {len(r['lost'])} (their values are in the backup)")
+            for line in r.get('settings', []): print(f"     Settings: {line}")
             continue
         if '--keep-edits' in sys.argv:
             r = keep_edits(cls, folder); done.append(r)

@@ -57,7 +57,7 @@ It is the last week. The attendance is in two places, the homework in three, the
 | **Project** | not on this sheet. A class with a team project or a scored research paper has its own **tab at the bottom of the workbook** (Excel's sheet tabs: *FINAL · Project · Settings · Changes · Notes*). The Proj points column below looks each student's score up there by student number. See [*The Project tab*](#the-project-tab) below. |
 | **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. A test read from a CSV with no row for a student (nothing submitted) gets 0, and every 0 is red, so you know where to check. |
 | **Points** | absences, lates, attendance points, homework, bonus, midterm, final, project. |
-| **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total and the **curved** total. |
+| **Out of 100** | each part divided by its full marks and multiplied by its weight, an **Extra** column (bonus or adjustment points for one student, from a CSV or typed), then the total and the **curved** total. |
 | **Grade** | the letter from the cut-offs on the curved total, or F when absences reach the limit. |
 
 The total and the grade are coloured: green from 90 (A), yellow in the 80s (B), orange in the 70s (C), red in the 60s (D), black under 60 (F). Every second row is light grey. The colours are conditional formatting, so they follow the marks and scores you change.
@@ -70,7 +70,8 @@ The formulas follow the **Settings** tab: change a weight or a cut-off and every
 | Homework | `o` × 2 + `~` × 1 |
 | Homework % | min(1, (homework + bonus) ÷ full marks) × weight |
 | Midterm, final | the score used (several tests in one part are added up) ÷ full marks × weight |
-| Curved | min(highest, max(total, total × "multiply by" + "then add") + points for everyone) |
+| Total | the weighted parts + Extra |
+| Curved | max(floor, min(highest, max(total, total × "multiply by" + "then add") + points for everyone)) |
 | Grade | F when absences ≥ ¼ of the hours; otherwise the highest grade whose cut-off the curved total reaches |
 
 ### The project tab
@@ -91,6 +92,7 @@ The **Settings** tab is in blocks: *Attendance*, *Homework*, *Weights* (with a c
 A curve is optional and starts at "no change". Two kinds sit in the Settings tab and can be used together:
 
 - **Points added to everyone**: a blanket curve. +5 lifts every total by 5.
+- **Lowest curved total** (a floor): nobody goes under it. 70 means no grade below C0; an F for too many absences still applies.
 - **Scaled**: the total is multiplied by one cell, then another is added, which lifts low totals more than high ones. × 0.8 + 20 turns 40 into 52, 60 into 68 and 80 into 84, and 100 stays 100. Nobody goes down, and nobody goes over the highest curved total (100).
 
 Row 1 of the FINAL tab shows a reminder of the usual relative-grading (상대평가) patterns: A 25–30 % and B 40–45 % with the rest C, D and F; or A 50 % and B 50 %; rarely, in a small class, A 70 % and B 30 %. Next to it is the share of each letter right now, so you can see where a curve lands before you enter grades in the school system. The sheet does not choose a curve for you: which pattern applies depends on the school and the class.
@@ -109,7 +111,7 @@ python final_sheet.py "path/to/semester" --only ClassA --rebuild      # a new la
 
 `--rebuild` is for a new layout (a GitHub column, new tests, new marks). It builds a fresh sheet and brings back what you typed: names, the scores of tests you type yourself, your own words in the Note column, any number typed over one of the formulas (row-6 weights, a final score), the Settings values and any extra tabs (such as the [team project check]({{ '/tools/project-check/' | relative_url }})'s Project tab, as values). Attendance, homework and CSV scores come fresh from their files.
 
-After a rebuild the **old Settings values win** over new weights in `attendance_classes.json`: if you change a weight in the json, change it in the Settings tab too.
+**Weights live in one place at a time: the last change wins.** Each build notes what `attendance_classes.json` said for every Settings row (a hidden column). On a rebuild, a value you changed in the json since the last build is used, and the tool says so; otherwise the value in your Settings tab stays. Change either one, never both.
 
 ## Matching students across files
 
@@ -140,6 +142,8 @@ Add a `"final"` section to a class in `attendance_classes.json`. Paths are relat
 | `homework` | marks files (`o ~ \` per assignment). `main` files make the columns; `upgrade` files can only raise a mark, matched by title or by chapter number. `strip` removes a prefix from titles, such as `"knut-2-am-"`. |
 | `tests` | from your sheet (`parts` are column letters; `scale: 100` turns 0.87 into 87) or from a CSV (`parts` are header names or their beginnings; `id` is the student-number column). `score` is the part that counts; `kind` is `MID` or `FIN`. Several `FIN` tests are added up. `"manual": true` makes blank columns for scores you will type in later (an online quiz, say); its full marks still count. |
 | `weights` | the five weights; change them later in the Settings tab too. |
+| `extra` | optional: `[{"file": "Research/reply_bonus.csv"}]`, CSV files with `id, points, note`; the points are added to that student's total and the note goes into the Note column. Several files add up. |
+| `floor` | optional: the lowest curved total, e.g. `70` = no grade below C0 (an F for absences still applies). Also a cell in Settings → Curve. |
 | `project` | optional: `{"tab": "Research"}` names the tab the Proj column reads (default `Project`). Fill it with the [team project check]({{ '/tools/project-check/' | relative_url }}) or [score tab]({{ '/tools/score-tab/' | relative_url }}). |
 
 ## Try it on the made-up class

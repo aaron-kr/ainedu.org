@@ -453,3 +453,14 @@ checker I can reuse in other classes.
 - Export guard stopped `discussions_check.py` on a personal domain name in a comment; the comment was made
   generic in the source tool.
 **Something the AI got wrong that I had to catch:** none recorded on the site side.
+
+## Extra points, floor, last change wins; peer activity page — 2026-12-23 (evening)
+**Tool(s) used:** Claude Code (Opus 5.5).
+**What I asked for:** reply bonus instead of a 2-replies rule; no grade below C0; weights changed in one place
+only; a check of peer-review issues and pull requests across team repos.
+**What I changed or rejected, and why:**
+- `final-sheet.md`: Extra column, floor (`floor` setting and Curve cell), "last change wins" replaces the
+  "old Settings values win" warning; `extra` and `floor` in the settings table.
+- `discussions-check.md`: `--min-parts`, `--reply-bonus`, `--bonus-csv`, and why we switched.
+- New `peer-activity.md` + `downloads/peer_activity.py` (no screenshot yet).
+**Something the AI got wrong that I had to catch:** none on the site side.
