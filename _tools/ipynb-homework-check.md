@@ -32,7 +32,7 @@ howto:
     python ipynb_homework_check.py "Info Theory" --answers
     ```
   - |
-    Open `ipynb_marks.csv` and paste the columns into your gradebook. `ipynb_notes.csv` says why each `~` and `\` was given.
+    Open `ipynb_marks.csv` and paste the columns into your gradebook. `ipynb_notes.csv` says why each `~`, `|` and `\` was given.
   - |
     Check `ipynb_settings.csv`: the due dates are guesses, team projects start as `skip`. Type the 학번 for unmatched GitHub usernames and names in `account_fixes.csv`. Run again: both are kept.
 howto_out: |
@@ -54,7 +54,8 @@ Your homework is a notebook that explains a concept, and the grade is for doing 
 |---|---|---|
 | `o` | ran at least half the code cells (and answered, if the assignment needs answers) | 2 |
 | `~` | ran less than half; no answers after the questions; the same Colab run times as another student's notebook; or run or handed in 30+ days after the due date | 1 |
-| `\` | no notebook, or nothing run and nothing typed | 0 |
+| `|` | the notebook is there (the repo was accepted) but nothing was run and nothing typed | 0 here; the final sheet gives it a setting (0.5 by default) |
+| `\` | no notebook at all | 0 |
 
 What it forgives, because it happens in every class:
 

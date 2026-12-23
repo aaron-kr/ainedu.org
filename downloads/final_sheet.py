@@ -37,8 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import attendance_compare as ac          # readers, the update rule and the run-statistics block
 from attendance_compare import record_run, s, cell, L
 
-RANK = {'o': 3, '~': 2, '\\': 1, '': 0}
-HW_MARK = {'o': 'o', 'O': 'o', 'ㅐ': 'o', '~': '~', '\\': '\\', '₩': '\\', 'x': '\\'}
+RANK = {'o': 4, '~': 3, '|': 2, '\\': 1, '': 0}     # | = repo accepted (notebook there) but nothing run or typed
+HW_MARK = {'o': 'o', 'O': 'o', 'ㅐ': 'o', '~': '~', '|': '|', '↓': '|', '\\': '\\', '₩': '\\', 'x': '\\'}
 
 def norm(t):
     return re.sub(r'[^0-9a-z가-힣]', '', str(t or '').lower())
@@ -274,7 +274,9 @@ def settings_blocks(n_hours, W, fin):
                         ('◆ costs', '◆ costs', 0.75, None), ('Absent costs', 'absent (/) costs', 1, None),
                         ('Excused costs', 'excused (e) costs', 0, None),
                         ('Absence limit (share of hours, F at or over)', 'absence limit (share of hours)', 0.25, 'F at or over this share of hours absent')]),
-        ('Homework', [('Homework o points', 'o (done) points', 2, None), ('Homework ~ points', '~ (half) points', 1, None)]),
+        ('Homework', [('Homework o points', 'o (done) points', 2, None), ('Homework ~ points', '~ (half) points', 1, None),
+                      ('Homework | points', '| (accepted, nothing done) points', fin.get('hw_accepted', 0.5),
+                       'repo or notebook accepted, but nothing run, typed or pushed')]),
         ('Weights', [('Weight: attendance', 'attendance', W['att'], None), ('Weight: homework', 'homework', W['hw'], None),
                      ('Weight: midterm', 'midterm', W['mid'], None), ('Weight: final', 'final', W['fin'], None),
                      ('Weight: project / other', 'project / other', W['proj'], 'from the Project (or Research) tab'),
@@ -325,9 +327,10 @@ ZEBRA = 'F1F5F9'
 MARK = {'blue': ('1D4ED8', True, False), 'red': ('DC2626', True, False), 'grey': ('9CA3AF', False, True)}
 LEGEND = ('attendance: red / absent, yellow x late, blue e excused, purple ◆ · blue bold mark with a blue edge = change the system, '
           'red bold mark with a red edge = update your sheet, grey italic = no attendance in the system that day · '
-          'homework: o done, ~ half, \\ not turned in (pink) · a red test score = 0 (nothing submitted: check) · '
+          'homework: o done, ~ half, | accepted but nothing done (yellow), \\ not turned in (pink) · a red test score = 0 (nothing submitted: check) · '
           'total and grade: green 90+, yellow 80s, orange 70s, red 60s, black under 60')
 HW_NONE = 'FBCFE8'                                                              # \ not turned in
+HW_ACC = 'FEF08A'                                                               # | accepted, nothing done
 ZERO = ('DC2626', 'FFFFFF')                                                     # a test score of 0
 
 def mark_change(c, col):
@@ -381,6 +384,7 @@ def style_sheet(ws):
     for j in L_['hw']:
         a = f'{CL(j)}{r0}'
         ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'{a}="\\"'], fill=fill(HW_NONE), stopIfTrue=True))
+        ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'{a}="|"'], fill=fill(HW_ACC), stopIfTrue=True))
     for j in L_['tests']:
         a = f'{CL(j)}{r0}'
         ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(formula=[f'AND(ISNUMBER({a}),{a}=0)'], fill=fill(ZERO[0]),
@@ -588,7 +592,8 @@ def build(cls, folder, out_path=None):
         ws.cell(r, C['Att'], f'=MAX(0,{SET["Class hours"]}-{cnt(A, "/")}*{SET["Absent costs"]}-{cnt(A, "x")}*{SET["Late costs"]}'
                              f'-{cnt(A, "◆")}*{SET["◆ costs"]}-{cnt(A, "e")}*{SET["Excused costs"]})')
         if main_cols:
-            ws.cell(r, C['HW'], f'={cnt(hw_rng(r), "o")}*{SET["Homework o points"]}+{cnt(hw_rng(r), "~")}*{SET["Homework ~ points"]}')
+            ws.cell(r, C['HW'], f'={cnt(hw_rng(r), "o")}*{SET["Homework o points"]}+{cnt(hw_rng(r), "~")}*{SET["Homework ~ points"]}'
+                                f'+{cnt(hw_rng(r), "|")}*{SET["Homework | points"]}')
         if bonus_cols:
             ws.cell(r, C['Bonus'], f'={cnt(bon_rng(r), "o")}*{SET["Homework o points"]}+{cnt(bon_rng(r), "~")}*{SET["Homework ~ points"]}')
         for kind, key in (('MID', 'Mid'), ('FIN', 'Fin')):

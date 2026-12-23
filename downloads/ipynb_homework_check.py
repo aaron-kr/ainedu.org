@@ -5,7 +5,8 @@ For homework handed in as Jupyter notebooks, where what you grade is effort:
     o   ran enough of the code cells (and answered, if the assignment asks)   2 points
     ~   ran less than half the code cells, no answers after the questions,
         the same Colab run as another student, or run / handed in too late    1 point
-    \\   no notebook, or nothing run and nothing typed                        0 points
+    |   the notebook is there (repo accepted) but nothing run, nothing typed  0 points (the final sheet can give some)
+    \\   no notebook                                                           0 points
 
 Errors in the output are listed, never counted against the student (old libraries
 break). Deleted exercise cells cost nothing: only the cells that are there count.
@@ -58,7 +59,9 @@ import sys
 from pathlib import Path
 
 NO_SUB, HALF, FULL = "\\", "~", "o"
-POINTS = {FULL: 2, HALF: 1, NO_SUB: 0}
+ACCEPTED = "|"           # the repo / notebook is there, but nothing was run or typed (accepted, never worked on)
+POINTS = {FULL: 2, HALF: 1, ACCEPTED: 0, NO_SUB: 0}
+RANK = {FULL: 3, HALF: 2, ACCEPTED: 1, NO_SUB: 0}
 ID_RE = re.compile(r"(?<!\d)(20\d{6,8})(?!\d)")
 QUESTION_RE = re.compile(r"연습\s*문제|문제|질문|과제|생각해\s*보기|questions?\b|exercises?\b|quiz|reflection|토의|토론", re.I)
 DRIVE_RE = re.compile(r"https?://(?:drive\.google\.com|colab\.research\.google\.com/drive)/\S+")
@@ -513,7 +516,7 @@ def main():
                 if r["link"]:
                     mark = FULL; why.append("notebook only as a Drive link in the README: check by hand")
                 else:
-                    mark = NO_SUB; why.append("nothing run, nothing typed")
+                    mark = ACCEPTED; why.append("nothing run, nothing typed")
             else:
                 if r["code"] and r["run"] / r["code"] < min_run:
                     why.append(f"ran {r['run']} of {r['code']} code cells")
@@ -575,7 +578,7 @@ def main():
             marks = []
             for g in asgs:
                 rs = [results[(k, g)] for k in ks if (k, g) in results]
-                best = max((r["mark"] for r in rs), key=lambda m: POINTS[m], default=NO_SUB)
+                best = max((r["mark"] for r in rs), key=lambda m: RANK[m], default=NO_SUB)
                 marks.append(best)
             note = "not on the roster" if roster_ids and (not sid or sid not in roster_ids) else \
                    "; ".join(sorted({how_of[k] for k in ks if how_of.get(k)}))
@@ -614,14 +617,14 @@ def main():
     print(f"Roster: {roster_path.name if roster_path else 'none'} ({len(roster)} students)")
     print(f"{counts['assignments']} assignments ({counts['skipped assignments']} skipped), "
           f"{counts['notebooks']} notebooks, {n_students} students in the table")
-    print(f"Marks: {counts[FULL]} {FULL}  {counts[HALF]} {HALF}  {counts[NO_SUB]} {NO_SUB}")
+    print(f"Marks: {counts[FULL]} {FULL}  {counts[HALF]} {HALF}  {counts[ACCEPTED]} {ACCEPTED}  {counts[NO_SUB]} {NO_SUB}")
     if unmatched:
         print(f"{len(unmatched)} accounts or names matched no one: fill in account_fixes.csv and run again")
     if counts["unreadable notebooks"]:
         print(f"{counts['unreadable notebooks']} notebooks could not be read (listed as not run)")
     print(f"Wrote ipynb_marks.csv, ipynb_notes.csv, ipynb_settings.csv, account_fixes.csv in {root}")
     rec = record_run("ipynb_homework_check", near=root, assignments=counts["assignments"], students=n_students,
-                     notebooks=counts["notebooks"], marks={FULL: counts[FULL], HALF: counts[HALF], NO_SUB: counts[NO_SUB]})
+                     notebooks=counts["notebooks"], marks={FULL: counts[FULL], HALF: counts[HALF], ACCEPTED: counts[ACCEPTED], NO_SUB: counts[NO_SUB]})
     if rec:
         print(f"Run statistics added to {rec}")
 

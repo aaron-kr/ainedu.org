@@ -53,7 +53,7 @@ It is the last week. The attendance is in two places, the homework in three, the
 |---|---|
 | **No, ID, Name, GitHub** | from your own sheet, in its order, plus any columns you name (team). When a homework file has GitHub accounts, a GitHub column is added next to the name, so names and accounts can be checked in one place. The name is found even when the school export puts it left of the student number. Students only in the system come last. |
 | **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Absences red, lates yellow, excused blue, `◆` purple. Changes by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences) show in the mark itself: **blue bold** with a blue edge = change the system, **red bold** = update your sheet, grey italic = the system has no attendance that day. A darker line frames each week. |
-| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. No file found is `\` (pink), never a blank. A student with no record at all says so in the Note column. |
+| **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `|`, `\`. `|` (yellow) = accepted the assignment but did nothing; it counts *Homework | points* from Settings (0.5 by default). No file found is `\` (pink), never a blank. A student with no record at all says so in the Note column. |
 | **Bonus work** | assignments with "bonus" in the title, and extra Classroom work that matches no homework column. It can only add points. |
 | **Project** | not on this sheet. A class with a team project or a scored research paper has its own **tab at the bottom of the workbook** (Excel's sheet tabs: *FINAL · Project · Settings · Changes · Notes*). The Proj points column below looks each student's score up there by student number. See [*The Project tab*](#the-project-tab) below. |
 | **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. A test read from a CSV with no row for a student (nothing submitted) gets 0, and every 0 is red, so you know where to check. |
@@ -68,7 +68,7 @@ The formulas follow the **Settings** tab: change a weight or a cut-off and every
 | Score | Formula |
 |---|---|
 | Attendance | class hours − `/` × 1 − `x` × 0.5 − `◆` × 0.75 − `e` × 0 |
-| Homework | `o` × 2 + `~` × 1 |
+| Homework | `o` × 2 + `~` × 1 + `|` × *Homework \| points* |
 | Homework % | min(1, (homework + bonus) ÷ full marks) × weight |
 | Midterm, final | the score used (several tests in one part are added up) ÷ full marks × weight |
 | Total | the weighted parts + Extra |
@@ -140,7 +140,7 @@ Add a `"final"` section to a class in `attendance_classes.json`. Paths are relat
 | Setting | Meaning |
 |---|---|
 | `keep_cols` | columns of your sheet to copy next to the name, by letter. A label with "git" or "account" in it is also used to match homework files. |
-| `homework` | marks files (`o ~ \` per assignment). `main` files make the columns; `upgrade` files can only raise a mark, matched by title or by chapter number. `strip` removes a prefix from titles, such as `"knut-2-am-"`. |
+| `homework` | marks files (`o ~ | \` per assignment). `main` files make the columns; `upgrade` files can only raise a mark, matched by title or by chapter number. `strip` removes a prefix from titles, such as `"knut-2-am-"`. |
 | `tests` | from your sheet (`parts` are column letters; `scale: 100` turns 0.87 into 87) or from a CSV (`parts` are header names or their beginnings; `id` is the student-number column). `score` is the part that counts; `kind` is `MID` or `FIN`. Several `FIN` tests are added up. `"manual": true` makes blank columns for scores you will type in later (an online quiz, say); its full marks still count. |
 | `weights` | the five weights; change them later in the Settings tab too. |
 | `extra` | optional: `[{"file": "Research/reply_bonus.csv"}]`, CSV files with `id, points, note`; the points are added to that student's total and the note goes into the Note column. Several files add up. |
