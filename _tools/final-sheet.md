@@ -54,7 +54,7 @@ It is the last week. The attendance is in two places, the homework in three, the
 | **Attendance** | one column per class hour (`W1` hours 1–3, `W2` …): `.` present, `x` late, `/` absent, `e` excused, `◆` your own mark. Absences red, lates yellow, excused blue, `◆` purple. Changes by the [version 2 rule]({{ '/tools/attendance-compare/' | relative_url }}#version-2-update-absences) show in the mark itself: **blue bold** with a blue edge = change the system, **red bold** = update your sheet, grey italic = the system has no attendance that day. A darker line frames each week. |
 | **Homework** | `Wk1`, `Wk2` … one column per assignment (the title is above it), the best mark from every file you list: `o`, `~`, `\`. No file found is `\` (pink), never a blank. A student with no record at all says so in the Note column. |
 | **Bonus work** | assignments with "bonus" in the title, and extra Classroom work that matches no homework column. It can only add points. |
-| **Project** | only for a class with a team project (`"project": {"spec": "..."}` in its settings): Team, one column per part of the project (README, proposal, notebooks, report, slides, talk, extra), the peer factor and the score, looked up in the Project tab of the [team project check]({{ '/tools/project-check/' | relative_url }}). Type a number over any part to change it for one student. Score = sum of the parts × peer factor, at most the full marks. |
+| **Project** | not on this sheet. A class with a team project or a scored research paper has its own **tab at the bottom of the workbook** (Excel's sheet tabs: *FINAL · Project · Settings · Changes · Notes*). The Proj points column below looks each student's score up there by student number. See [*The Project tab*](#the-project-tab) below. |
 | **Tests** | each test's version, parts, the score used (named in the Notes tab) and its notes. A test read from a CSV with no row for a student (nothing submitted) gets 0, and every 0 is red, so you know where to check. |
 | **Points** | absences, lates, attendance points, homework, bonus, midterm, final, project. |
 | **Out of 100** | each part divided by its full marks and multiplied by its weight, then the total and the **curved** total. |
@@ -72,6 +72,19 @@ The formulas follow the **Settings** tab: change a weight or a cut-off and every
 | Midterm, final | the score used (several tests in one part are added up) ÷ full marks × weight |
 | Curved | min(highest, max(total, total × "multiply by" + "then add") + points for everyone) |
 | Grade | F when absences ≥ ¼ of the hours; otherwise the highest grade whose cut-off the curved total reaches |
+
+### The project tab
+
+The project score is kept in its own tab, so the FINAL tab stays one row per student with no team columns. Click the **Project** tab at the bottom of Excel's window (or **Research**, or whatever name the class settings give it):
+
+- made by the [team project check]({{ '/tools/project-check/' | relative_url }}) (`--final`): one row per team with points for each part, then one row per student with the team score, peer factor and project score;
+- or made by [score tab]({{ '/tools/score-tab/' | relative_url }}) from a CSV: one row per student with each scored part (lit review, paper, talk…) and editable weights.
+
+Either way, column A is the student number and column G the project score out of 100. Change a number in the tab and the FINAL tab follows. No tab yet: the Proj column stays blank.
+
+### Settings and borders
+
+The **Settings** tab is in blocks: *Attendance*, *Homework*, *Weights* (with a check that they add up to 100), *Project*, *Curve* and *Grade cut-offs*, each with a bold header and an empty row between them. The FINAL tab has a thick dark line at the start of each group (attendance, homework, midterm, final, points, out of 100, grade) from the header down to the last student, so you can see where each block starts while you scroll.
 
 ### The curve
 
@@ -95,6 +108,8 @@ python final_sheet.py "path/to/semester" --only ClassA --rebuild      # a new la
 `--keep-edits` builds a fresh sheet aside and copies only the attendance, homework and GitHub cells into your file, matched by student number and by column title. Your scores, weights, formulas and extra columns stay. Columns that are new in the fresh build are listed; rebuild to add them.
 
 `--rebuild` is for a new layout (a GitHub column, new tests, new marks). It builds a fresh sheet and brings back what you typed: names, the scores of tests you type yourself, your own words in the Note column, any number typed over one of the formulas (row-6 weights, a final score), the Settings values and any extra tabs (such as the [team project check]({{ '/tools/project-check/' | relative_url }})'s Project tab, as values). Attendance, homework and CSV scores come fresh from their files.
+
+After a rebuild the **old Settings values win** over new weights in `attendance_classes.json`: if you change a weight in the json, change it in the Settings tab too.
 
 ## Matching students across files
 
@@ -125,6 +140,7 @@ Add a `"final"` section to a class in `attendance_classes.json`. Paths are relat
 | `homework` | marks files (`o ~ \` per assignment). `main` files make the columns; `upgrade` files can only raise a mark, matched by title or by chapter number. `strip` removes a prefix from titles, such as `"knut-2-am-"`. |
 | `tests` | from your sheet (`parts` are column letters; `scale: 100` turns 0.87 into 87) or from a CSV (`parts` are header names or their beginnings; `id` is the student-number column). `score` is the part that counts; `kind` is `MID` or `FIN`. Several `FIN` tests are added up. `"manual": true` makes blank columns for scores you will type in later (an online quiz, say); its full marks still count. |
 | `weights` | the five weights; change them later in the Settings tab too. |
+| `project` | optional: `{"tab": "Research"}` names the tab the Proj column reads (default `Project`). Fill it with the [team project check]({{ '/tools/project-check/' | relative_url }}) or [score tab]({{ '/tools/score-tab/' | relative_url }}). |
 
 ## Try it on the made-up class
 

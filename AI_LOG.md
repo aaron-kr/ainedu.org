@@ -437,3 +437,19 @@ and the team-member feedback form turned into peer factors.
 `--feedback` option and a section on the Peer tab. Downloads refreshed from the private tools repo.
 **Something the AI got wrong that I had to catch:** see the tools repo log for this date (a rebuild bug with
 array formulas and blank cells, fixed before anything was published).
+
+## Project tab explained, project points, two new tools — 2026-12-23 (afternoon)
+**Tool(s) used:** Claude Code (Opus 5.5).
+**What I asked for:** make it clear that the project is a tab at the bottom of the workbook; real points per
+project part; students who did nothing should not profit; Settings in blocks; borders; a GitHub Discussions
+checker I can reuse in other classes.
+**What I changed or rejected, and why:**
+- `final-sheet.md`: the Project row now points to the bottom tab; new sections *The project tab* and *Settings
+  and borders*; `project` setting; rebuild keeps old Settings values.
+- `project-check.md`: points per part (outputs, code cells, technique, length) instead of o/~/\; the Inactive
+  rule (at most 30 % of the team score); "teammates lose" explained and left at 0.
+- New pages `discussions-check.md` and `score-tab.md` with downloads. No screenshot yet: the tool layout now
+  skips the figure when a page has no `shot:`.
+- Export guard stopped `discussions_check.py` on a personal domain name in a comment; the comment was made
+  generic in the source tool.
+**Something the AI got wrong that I had to catch:** none recorded on the site side.

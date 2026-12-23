@@ -32,7 +32,7 @@ howto:
 
     With the team-member feedback form (Google Forms responses), add `--feedback responses.xlsx`. If one form serves two sections, add `--feedback-filter` with a word from the section answer, such as `--feedback-filter PM`. Run it again whenever more answers come in: your changes in the Project tab stay.
   - |
-    Open the **Project** tab. Check the `~` and `\` marks and the notes, change any mark you disagree with. The **peer factor** comes from the Peer tab when you gave the feedback form; type your own over it where you know better (blank = 1, 0 = no project points, 1.1 = 10 % more, capped at 100).
+    Open the **Project** tab (a tab at the bottom of the workbook). Check the points and the notes, type over any number you disagree with. The **peer factor** comes from the Peer tab when you gave the feedback form; type your own over it where you know better (blank = 1, 0 = no project points, 1.1 = 10 % more, capped at 100).
 howto_out: |
   `project_check.csv` next to the repos, or with `--final` a **Project** tab in your [final sheet](~/tools/final-sheet/) (backed up first) whose scores fill the FINAL tab's Proj column.
 limits:
@@ -52,7 +52,13 @@ For each item in the spec, in this order:
 
 1. **By name**: a file whose path matches the item's words (`eda|탐색`, `final.?tun|최종`), with the right extension.
 2. **By contents**: a notebook that does the step inside a bigger notebook (`GridSearchCV`, `.describe()`), or `.py` scripts instead of notebooks, or a proposal named something else.
-3. **The mark**: `o` when the notebook has at least three code cells and was run (it has outputs), or the document has real text; `~` when it is there but thin (counts ¾ by default); `\` when nothing was found.
+3. **The points**: each part gets a share of its points from what is there, rounded to half a point:
+   - a notebook: half for being there, more for having outputs (it was run), for the share of code cells, and for using the step's technique (`GridSearchCV` for tuning); never more than 60 % when it was not run;
+   - `.py` scripts instead of notebooks: 85 %; a link only (Google Slides, Canva): 80 %;
+   - a document: 60 % plus up to 40 % for its length;
+   - nothing found: 0.
+
+   You can still type `o`, `~` or `\` in a part (full, the `~` share, nothing), or any number.
 
 The README counts as `o` when it has at least five lines that are not in your template. Slides can also be a Google Slides, Canva or Gamma link in a README. A demo app (Streamlit, Gradio, Flask, `app.py`) earns the spec's extra points.
 
@@ -68,7 +74,13 @@ The ratings export has one row per rater, team and criterion (1–5). The rater 
 | Team table | the marks (coloured), the talk ratings, extra work, points, talk points, team score, commits, authors, active weeks, notes |
 | Student table | ID, name, team (your Team column first, then the participation list, then commits), commits, team score, **peer factor**, project score |
 
-A student with commits in another team's repo, or with no team at all, gets a note. The team table also has one "*part* pts" column per part, which the FINAL sheet's Project columns look up.
+A student with commits in another team's repo, or with no team at all, gets a note.
+
+### A student who did nothing
+
+The student table has an **Inactive** column. It says `y` by itself when the teammates' average for that student is 1.5 or less, or when their comments say the student did nothing ("did nothing", "아무것도", "참여하지 않"…). An inactive student gets at most 30 % of the team score (a cell at the top), so the team's work does not carry them. Type `y` or `n` to decide yourself; reruns keep it.
+
+Should the rest of the team lose points for not bringing that student in? The cell "teammates lose" is there, but it starts at 0, and we suggest leaving it: a student who stops coming is rarely something classmates can fix, and the team already did the missing share of the work.
 
 ## The Peer tab (team-member feedback)
 

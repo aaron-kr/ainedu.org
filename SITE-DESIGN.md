@@ -71,6 +71,8 @@ The forklift yellow is too light for text on white (about 2:1), so links use the
 
 ## Screenshots
 
+A tool page without `shot:` has no picture (the figure is skipped); used for discussions-check and score-tab until a made-up run is drawn.
+
 Every tool picture is real output: `downloads/make_demo_data.py` builds a made-up class, each public notebook runs on it, and the printed result is drawn in a window frame. Four tools that cannot run that way (the Google collector, the Entry checker and the two AI graders) show an illustration with made-up data, and their captions say so. The three web apps show their live pages.
 
 To redo them after a tool changes: run `make_demo_data.py`, run each notebook with `scripts/run_tool.py`, then draw the pictures with `scripts/make_shots.py`. The instructions are at the top of each script.
