@@ -26,7 +26,7 @@ layout: default
   {%- if p.shot %}
   <figure class="shot">
     <img src="{{ '/assets/img/shots/' | append: p.shot | append: '.webp' | relative_url }}" width="1200" height="750" alt="{{ p.shot_alt | escape }}">
-    <figcaption>{% if p.shot_kind == 'illustration' %}{% include t.html en="An illustration with made-up data, not a screenshot." ko="가상 데이터로 만든 설명용 그림이며 실제 화면이 아닙니다." %}{% elsif p.shot_kind == 'live' %}{% include t.html en="The live page." ko="실제 페이지 화면입니다." %}{% else %}{% include t.html en="What the tool printed when run on the made-up class." ko="가상 학급으로 실행했을 때의 실제 출력입니다." %}{% endif %}</figcaption>
+    <figcaption>{% if p.shot_kind == 'illustration' %}{% include t.html en="An illustration with made-up data, not a screenshot." ko="가상 데이터로 만든 설명용 그림이며 실제 화면이 아닙니다." %}{% elsif p.shot_kind == 'file' %}{% include t.html en="The files themselves, as they print." ko="인쇄되는 파일 그대로입니다." %}{% elsif p.shot_kind == 'live' %}{% include t.html en="The live page." ko="실제 페이지 화면입니다." %}{% else %}{% include t.html en="What the tool printed when run on the made-up class." ko="가상 학급으로 실행했을 때의 실제 출력입니다." %}{% endif %}</figcaption>
   </figure>
   {%- endif %}
   <div class="prose">

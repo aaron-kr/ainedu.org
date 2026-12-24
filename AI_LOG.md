@@ -513,3 +513,9 @@ yet; the form script has not been run in a Google account.
 - Asked: the tool pages say "download and run" but not where to run it; a small settings file per tool instead of one big one; Git Bash errors with the archive tool; a picture for the roster form; a Templates tab next to Tools, and an Archive with everything grouped the same way.
 - Done: a standard "open a terminal in the folder where you saved the file" step on every script page (with `cd` for Git Bash, PowerShell and Mac, and the backslash trap), a new *Running a tool* page with the common errors, 12 one-tool sample settings files with a **Sample settings** button (saved under the name the tool reads), `/templates/` (attendance sheet, roster form), `/archive/` grouped by category with a Tools / Templates filter, an illustrated roster form picture. Fixed a crash at the end of the archive tool's `scan` (it counted the plan wrongly when writing run statistics; the plan itself was fine) and the apply step's plan path.
 - Checked: site build, the pages in a browser, the archive scan on a real class folder (no names printed).
+
+## Standard answer sheets, FINAL HOMEWORK CALL notices — 2026-12-24
+
+- Asked: keep all three SnapScore answer-sheet layouts as standards with easy access from the site; a strict week-14 final homework deadline with notices for slides, e-mail and KakaoTalk.
+- Done: two new templates (*Standard answer sheets*: three blank PDFs with a bubbled 10-digit student number; *FINAL HOMEWORK CALL notices*: the English/Korean texts as a download), card pictures made from the PDFs and from a course schedule's week-14 box, and a `shot_kind: file` caption ("The files themselves, as they print").
+- Checked: site build, both pages in a browser; the PDFs are rendered by the same generator SnapScore reads them with (snapscore ADR-0014).
