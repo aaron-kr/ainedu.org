@@ -43,7 +43,7 @@ except ImportError:
     def is_teacher(n): return False
 
 Q = '''query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){
- discussions(first:50,after:$after){pageInfo{hasNextPage endCursor} nodes{number title createdAt category{name}
+ discussions(first:20,after:$after){pageInfo{hasNextPage endCursor} nodes{number title createdAt category{name}
   comments(first:100){nodes{author{login} createdAt body replies(first:100){nodes{author{login} createdAt body}}}}}}}}'''
 
 PARTS = {
