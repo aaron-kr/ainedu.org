@@ -519,3 +519,10 @@ yet; the form script has not been run in a Google account.
 - Asked: keep all three SnapScore answer-sheet layouts as standards with easy access from the site; a strict week-14 final homework deadline with notices for slides, e-mail and KakaoTalk.
 - Done: two new templates (*Standard answer sheets*: three blank PDFs with a bubbled 10-digit student number; *FINAL HOMEWORK CALL notices*: the English/Korean texts as a download), card pictures made from the PDFs and from a course schedule's week-14 box, and a `shot_kind: file` caption ("The files themselves, as they print").
 - Checked: site build, both pages in a browser; the PDFs are rendered by the same generator SnapScore reads them with (snapscore ADR-0014).
+
+
+## "Want an AI teaching assistant?" link — 2026-12-30
+
+- Asked: point teachers to the Teacher's Assistant template as the first step.
+- Done: one line under "Where do you want to start?" linking `github.com/aaron-kr/teachers-assistant` (English + Korean).
+- Checked: site build.
