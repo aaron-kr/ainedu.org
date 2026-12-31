@@ -3,7 +3,9 @@ title: "Submission folder tree"
 title_ko: "제출 폴더 구조 보기"
 summary: "A quick first look at a batch of submissions, with the number of files in each folder."
 summary_ko: "제출물 전체의 폴더 구조와 파일 수를 먼저 훑어봅니다."
-order: 10
+order: 170
+visible: false
+level: 3
 group: repos
 when: [weekly]
 uses: [github]

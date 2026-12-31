@@ -1,45 +1,51 @@
 ---
-description: Free tools and plain guidance for teachers and students who want AI to support learning, not replace it.
+description: Free tools, templates and teaching methods for teachers who want AI to take over the counting and leave more time for students.
 ---
-<section class="hero"><div class="wrap hero-in">
-  <div>
-    <h1>{% include t.html en="Don’t bring a forklift to the gym" ko="헬스장에 지게차를 가져오지 마세요" %}</h1>
-    <p>{% include t.html en="Let AI do your homework and the weights go up, but you build no muscle. Here are free tools and plain guidance for using AI without skipping the workout." ko="AI에게 숙제를 맡기면 역기는 올라가지만 근육은 생기지 않습니다. 운동을 건너뛰지 않고 AI를 쓰기 위한 무료 도구와 안내를 모았습니다." %}</p>
-    <div class="actions">
-      <a class="btn" href="{{ '/tools/' | relative_url }}">{% include t.html en="Browse the tools" ko="도구 보기" %}</a>
-      <a class="btn ghost" href="{{ '/best-practices/' | relative_url }}">{% include t.html en="Read the guidelines" ko="지침 보기" %}</a>
-    </div>
+<section class="hero"><div class="wrap home-hero">
+  <h1>{% include t.html en="Let AI do the counting.<br>You do the teaching." ko="세는 일은 AI에게,<br>가르치는 일은 선생님에게" %}</h1>
+  <p>{% include t.html en="<strong>ainedu</strong> stands for AI in education. Here are free tools, templates and teaching methods that take over the paperwork, so more of your week goes to your students." ko="<strong>ainedu</strong>는 AI in education, 곧 교육 속의 AI입니다. 반복되는 서류 일을 덜어 학생에게 쓸 시간을 늘려 주는 무료 도구, 템플릿, 수업 방법을 모았습니다." %}</p>
+  <div class="actions">
+    <a class="btn" href="{{ '/first-steps/' | relative_url }}">{% include t.html en="New to AI? First steps" ko="AI가 처음이라면" %}</a>
+    <a class="btn ghost" href="{{ '/start/' | relative_url }}">{% include t.html en="See a whole term" ko="한 학기 순서대로 보기" %}</a>
   </div>
-  <img src="{{ '/assets/img/forklift.webp' | relative_url }}" srcset="{{ '/assets/img/forklift-800.webp' | relative_url }} 800w, {{ '/assets/img/forklift.webp' | relative_url }} 1408w" sizes="(max-width:800px) 92vw, 620px" width="1408" height="768" alt="A forklift lifts a heavy barbell in a gym while a man stands beside it with an A+ on his clipboard">
-</div></section>
-
-<section class="sec" id="evidence"><div class="wrap">
-  <h2>{% include t.html en="The weights go up. Do you get stronger?" ko="역기는 올라갑니다. 그런데 나는 강해졌을까요?" %}</h2>
-  <p>{% include t.html en="Nearly a thousand high school students practised maths with or without AI. Then everyone took an exam without it." ko="고등학생 약 천 명이 AI를 쓰거나 쓰지 않고 수학을 연습한 뒤, 모두 AI 없이 시험을 보았습니다." %}</p>
-  <div class="facts">
-    <div class="fact"><b>+48%</b><p>{% include t.html en="Practice scores of students using an ordinary AI chatbot, compared with classmates who had no AI." ko="일반 AI 챗봇을 쓴 학생의 연습 점수. AI를 쓰지 않은 학생과 비교한 값입니다." %}</p></div>
-    <div class="fact"><b>−17%</b><p>{% include t.html en="Exam scores of the same students, once the AI was taken away." ko="AI를 쓸 수 없게 된 뒤, 같은 학생들의 시험 점수." %}</p></div>
-    <div class="fact"><b>≈ 0</b><p>{% include t.html en="Exam difference for a third group, whose AI tutor was set up to protect learning. The harm mostly disappeared." ko="학습을 돕도록 설계된 AI 튜터를 쓴 집단의 시험 점수 차이. 피해가 거의 사라졌습니다." %}</p></div>
-  </div>
-  <p class="src">{% include t.html en="One school in Turkey, maths only." ko="튀르키예의 한 학교, 수학 과목 연구입니다." %} <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></p>
-  <p class="narrow">{% include t.html en="It happens to professionals too. In a study of 758 consultants, those using AI on a problem it handles badly were 19 percentage points less likely to get it right." ko="전문가도 마찬가지입니다. 컨설턴트 758명을 대상으로 한 연구에서, AI가 잘 못하는 문제에 AI를 쓴 사람은 정답률이 19%포인트 낮았습니다." %} <a class="src" href="https://papers.ssrn.com/abstract=4573321">Dell’Acqua et al., 2023</a></p>
-  <p class="narrow">{% include t.html en="The US Department of Education put it the same way in 2023: AI in education should be more like an electric bike, where you still steer and pedal, than a robot vacuum that does the job without you." ko="미국 교육부도 2023년에 같은 말을 했습니다. 교육에서 AI는 나 없이 일을 끝내는 로봇청소기가 아니라, 내가 방향을 잡고 페달을 밟는 전기자전거 같아야 한다고요." %}</p>
-</div></section>
-
-<section class="band"><div class="wrap sec">
-  <h2>{% include t.html en="Where do you want to start?" ko="어디서 시작할까요?" %}</h2>
-  <div class="split">
-    <a class="door" href="{{ '/best-practices/teachers/' | relative_url }}"><h3>{% include t.html en="I teach" ko="가르칩니다" %}</h3><p>{% include t.html en="Choose an AI rule for your course, copy a syllabus statement, and design work that a chatbot cannot finish alone." ko="수업의 AI 기준을 정하고, 강의계획서 문구를 복사하고, 챗봇 혼자 끝낼 수 없는 과제를 만드세요." %}</p></a>
-    <a class="door" href="{{ '/best-practices/students/' | relative_url }}"><h3>{% include t.html en="I study" ko="배웁니다" %}</h3><p>{% include t.html en="Know what is allowed, say how you used AI, and check that you could still explain the work in an interview." ko="허용 범위를 확인하고, AI 활용을 밝히고, 면접에서도 설명할 수 있는지 점검하세요." %}</p></a>
-  </div>
-  <p class="narrow" style="margin-top:1.4rem">{% include t.html en="<b>Want an AI teaching assistant?</b> Start with the free <a href='https://github.com/aaron-kr/teachers-assistant'>Teacher&rsquo;s Assistant template</a>: your grading rules, a weekly gradebook routine and privacy-first checklists for Claude Code, all in plain text you can read and undo." ko="<b>AI 조교가 필요하세요?</b> 무료 <a href='https://github.com/aaron-kr/teachers-assistant'>조교(TA) 템플릿</a>으로 시작하세요. 채점 기준, 매주 성적부 정리, 개인정보 보호 체크리스트를 Claude Code용 일반 텍스트로 담았습니다. 읽고 고치고 되돌릴 수 있습니다." %}</p>
+  {% include art.html name="hero-home" alt="A teacher talks with two students at a table while a small robot behind them counts and sorts a stack of papers" alt_ko="교사가 탁자에서 학생 두 명과 이야기하는 동안 뒤에서 작은 로봇이 종이 더미를 세고 정리하는 그림" %}
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <h2>{% include t.html en="Who does what" ko="누가 무엇을 하나" %}</h2>
+  <div class="share">
+    <div><h3>{% include t.html en="Give to the tools" ko="도구에게 맡길 일" %}</h3><ul>
+      <li>{% include t.html en="Counting files, check-ins and missing homework" ko="파일, 출석, 빠진 과제 세기" %}</li>
+      <li>{% include t.html en="Comparing your attendance with the school’s record" ko="내 출석부와 학교 기록 대조하기" %}</li>
+      <li>{% include t.html en="Adding up points and checking the sums" ko="점수 합산과 검산" %}</li>
+      <li>{% include t.html en="Flagging what a person should look at" ko="사람이 확인해야 할 것 표시하기" %}</li>
+    </ul></div>
+    <div><h3>{% include t.html en="Keep for yourself" ko="내가 할 일" %}</h3><ul>
+      <li>{% include t.html en="Reading what a student wrote" ko="학생이 쓴 글 읽기" %}</li>
+      <li>{% include t.html en="Talking to the one who has fallen behind" ko="뒤처진 학생과 이야기하기" %}</li>
+      <li>{% include t.html en="Setting the rules and explaining them" ko="기준을 정하고 설명하기" %}</li>
+      <li>{% include t.html en="Deciding the grade" ko="성적 결정하기" %}</li>
+    </ul></div>
+  </div>
+  <p class="narrow">{% include t.html en="The US Department of Education compared it to an electric bike in 2023: you still steer and pedal, and the motor helps with the hill." ko="미국 교육부는 2023년에 이를 전기자전거에 비유했습니다. 방향을 잡고 페달을 밟는 것은 나이고, 모터는 오르막을 도와줄 뿐입니다." %} <a href="{{ '/best-practices/' | relative_url }}">{% include t.html en="What the guidelines say" ko="지침 보기" %}</a></p>
+</div></section>
+
+<section class="band"><div class="wrap sec">
   <h2>{% include t.html en="Tools that do the counting" ko="세는 일은 도구에게" %}</h2>
   <p>{% include t.html en="Made for real classes and free to use. The download tools run on your own computer, so student work stays there." ko="실제 수업을 위해 만들었고 무료입니다. 내려받는 도구는 내 컴퓨터에서 실행되어 학생 자료가 밖으로 나가지 않습니다." %}</p>
   <div class="cards">{% assign f = site.tools | where: "featured", true | sort: "order" %}{% for tool in f limit:3 %}{% include card.html tool=tool %}{% endfor %}</div>
-  <p class="more"><a href="{{ '/tools/' | relative_url }}">{% include t.html en="See all tools" ko="모든 도구 보기" %}</a></p>
+  <p class="more"><a href="{{ '/start/' | relative_url }}">{% include t.html en="See the whole term, in order" ko="한 학기 순서대로 보기" %}</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>{% include t.html en="Where do you want to start?" ko="어디서 시작할까요?" %}</h2>
+  <div class="split three">
+    <a class="door" href="{{ '/first-steps/' | relative_url }}">{% include level.html level=1 %}<h3>{% include t.html en="I am new to this" ko="AI가 처음이에요" %}</h3><p>{% include t.html en="Fifteen minutes, three prompts to copy, and a quick way to check what the AI wrote." ko="15분, 복사해서 쓰는 프롬프트 세 개, 그리고 AI가 쓴 글을 빠르게 확인하는 방법." %}</p></a>
+    <a class="door" href="{{ '/best-practices/building/' | relative_url }}">{% include level.html level=2 %}<h3>{% include t.html en="I use AI a little" ko="조금 써 봤어요" %}</h3><p>{% include t.html en="Make a picker, a timer or a quiz for your class by describing it. No code." ko="말로 설명해서 우리 반 뽑기, 타이머, 퀴즈를 만들어 보세요. 코딩은 없습니다." %}</p></a>
+    <a class="door" href="{{ '/best-practices/building/advanced/' | relative_url }}">{% include level.html level=3 %}<h3>{% include t.html en="I am comfortable with code" ko="코드가 편해요" %}</h3><p>{% include t.html en="Scripts for grading and attendance, and how to build your own safely." ko="채점과 출석 스크립트, 그리고 내 도구를 안전하게 만드는 방법." %}</p></a>
+  </div>
+  <p class="narrow" style="margin-top:1.4rem">{% include t.html en="Every tool and method here carries one of these three levels. You can also read about <a href='methods/'>how I teach</a> or pick <a href='best-practices/teachers/'>an AI rule for your course</a>." ko="이곳의 모든 도구와 방법에는 이 세 난이도 중 하나가 표시되어 있습니다. <a href='methods/'>수업 방법</a>을 읽거나 <a href='best-practices/teachers/'>내 수업의 AI 기준</a>을 골라 볼 수도 있습니다." %}</p>
+  <p class="narrow" style="margin-top:1.4rem">{% include t.html en="<b>Want an AI teaching assistant?</b> Start with the free <a href='https://github.com/aaron-kr/teachers-assistant'>Teacher&rsquo;s Assistant template</a>: your grading rules, a weekly gradebook routine and privacy-first checklists for Claude Code, all in plain text you can read and undo." ko="<b>AI 조교가 필요하세요?</b> 무료 <a href='https://github.com/aaron-kr/teachers-assistant'>조교(TA) 템플릿</a>으로 시작하세요. 채점 기준, 매주 성적부 정리, 개인정보 보호 체크리스트를 Claude Code용 일반 텍스트로 담았습니다. 읽고 고치고 되돌릴 수 있습니다." %}</p>
 </div></section>
 
 <section class="band"><div class="wrap sec">
@@ -48,12 +54,21 @@ description: Free tools and plain guidance for teachers and students who want AI
     <li><h3>{% include t.html en="Count with code, judge with people" ko="세는 일은 코드가, 판단은 사람이" %}</h3><p>{% include t.html en="A script can tell you a file is missing. Whether the work is good is your call." ko="파일이 없다는 것은 스크립트가 알려 줍니다. 잘했는지는 교수자가 판단합니다." %}</p></li>
     <li><h3>{% include t.html en="Keep student data private" ko="학생 정보 지키기" %}</h3><p>{% include t.html en="Names and submissions do not belong in a chatbot. Every example here uses invented students." ko="이름과 제출물은 챗봇에 넣지 않습니다. 이 사이트의 예시는 모두 가상 학생입니다." %}</p></li>
     <li><h3>{% include t.html en="Say what a tool gets wrong" ko="도구의 한계 밝히기" %}</h3><p>{% include t.html en="Tool pages list the limits as well as the uses." ko="도구 페이지에는 쓰임새와 함께 한계도 적었습니다." %}</p></li>
-    <li><h3>{% include t.html en="Show the mistakes" ko="실수도 보여 주기" %}</h3><p>{% include t.html en="Our AI grader once gave marks for code it had never seen." ko="우리의 AI 채점기는 본 적도 없는 코드에 점수를 준 적이 있습니다." %} <a href="{{ '/tools/db-final-grader/' | relative_url }}">{% include t.html en="Read what happened" ko="무슨 일이 있었는지 보기" %}</a></p></li>
-    <li><h3>{% include t.html en="Log what the AI did" ko="AI가 한 일 기록하기" %}</h3><p>{% include t.html en="Every change made with AI goes into an AI log, with what we kept, what we rejected and what it got wrong." ko="AI로 바꾼 내용은 모두 AI 작업 기록에 남깁니다. 그대로 둔 것, 거절한 것, AI가 틀린 것까지 적습니다." %} <a href="{{ '/best-practices/building/' | relative_url }}">{% include t.html en="How we build" ko="만드는 방법" %}</a></p></li>
+    <li><h3>{% include t.html en="Show the mistakes" ko="실수도 보여 주기" %}</h3><p>{% include t.html en="Our AI grader once gave marks for code it had never seen." ko="우리의 AI 채점기는 본 적도 없는 코드에 점수를 준 적이 있습니다." %}</p></li>
+    <li><h3>{% include t.html en="Log what the AI did" ko="AI가 한 일 기록하기" %}</h3><p>{% include t.html en="Every change made with AI goes into an AI log, with what we kept, what we rejected and what it got wrong." ko="AI로 바꾼 내용은 모두 AI 작업 기록에 남깁니다. 그대로 둔 것, 거절한 것, AI가 틀린 것까지 적습니다." %} <a href="{{ '/best-practices/building/advanced/' | relative_url }}">{% include t.html en="How we build" ko="만드는 방법" %}</a></p></li>
   </ul>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="evidence"><div class="wrap beside">
+  <div>
+    <h2>{% include t.html en="For your students" ko="학생들에게" %}</h2>
+    <p>{% include t.html en="Don’t bring a forklift to the gym. In one study, students who practised with a chatbot scored 48% higher in practice and 17% lower on the exam." ko="헬스장에 지게차를 가져오지 마세요. 한 연구에서 챗봇으로 연습한 학생은 연습 점수가 48% 높았지만 시험 점수는 17% 낮았습니다." %}</p>
+    <p class="more"><a class="btn ghost" href="{{ '/best-practices/students/' | relative_url }}">{% include t.html en="Show them this page" ko="학생용 페이지 보기" %}</a></p>
+  </div>
+  <img class="art" src="{{ '/assets/img/forklift-800.webp' | relative_url }}" width="1408" height="768" loading="lazy" alt="A forklift lifts a heavy barbell in a gym while a man stands beside it with an A+ on his clipboard" data-alt-ko="헬스장에서 지게차가 무거운 역기를 들고, 옆에 선 남자의 클립보드에는 A+가 적혀 있는 그림">
+</div></section>
+
+<section class="band"><div class="wrap sec">
   <h2>{% include t.html en="Also from Aaron" ko="Aaron의 다른 사이트" %}</h2>
   <ul class="links">
     <li><a href="https://courses.aaron.kr/">courses.aaron.kr</a><p>{% include t.html en="Course pages, schedules and materials for current students." ko="수강생을 위한 강의 페이지, 일정, 자료." %}</p></li>

@@ -3,7 +3,9 @@ title: "QR attendance table"
 title_ko: "QR 출석표 만들기"
 summary: "Turn a raw check-in log into a table of present, late and absent."
 summary_ko: "출석 기록을 출석, 지각, 결석 표로 바꿉니다."
-order: 2
+order: 90
+visible: false
+level: 3
 group: attendance
 when: [weekly]
 uses: [qr]

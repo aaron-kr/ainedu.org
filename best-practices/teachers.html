@@ -7,12 +7,12 @@ permalink: /best-practices/teachers/
 <div class="wrap head">
   <h1>{% include t.html en="For teachers" ko="교수자를 위한 안내" %}</h1>
   <p class="lead">{% include t.html en="Decide what AI is for in your course, tell students why, and ask for work you can talk about together." ko="내 수업에서 AI를 어디까지 쓸지 정하고, 이유를 설명하고, 함께 이야기할 수 있는 과제를 내세요." %}</p>
-  {% include teacher-tabs.html on="grading" %}
 </div>
-<div class="wrap prose page">
+<div class="wrap guide-art">{% include art.html name="art-teachers" alt="A teacher rides an electric bike up a hill with a basket full of papers" alt_ko="종이가 가득 든 바구니를 싣고 전기자전거로 언덕을 오르는 교사" %}</div>
+<div class="wrap with-side"><div class="prose page">
 <p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026). Pages marked “US” refer to the US Department of Education reports listed on the <a href='../'>Guidelines</a> page. Advice without a page number is ours." ko="(2026년 8월). ‘US’ 표시는 <a href='../'>지침</a> 페이지에 있는 미국 교육부 보고서의 쪽수입니다. 쪽수가 없는 조언은 저희 의견입니다." %}</p>
 
-<h2>{% include t.html en="1. Choose one of three rules" ko="1. 세 가지 기준 중 하나를 고르세요" %}</h2>
+<h2 id="rules">{% include t.html en="1. Choose one of three rules" ko="1. 세 가지 기준 중 하나를 고르세요" %}</h2>
 <p>{% include t.html en="Put it in the syllabus and give the reason. An assignment can have its own rule." ko="강의계획서에 적고 이유를 설명하세요. 과제마다 기준을 따로 정할 수도 있습니다." %} <span class="pg">(pp. 6–8)</span></p>
 
 <div class="copy"><h3>{% include t.html en="Not allowed" ko="사용 금지" %}</h3>
@@ -85,7 +85,19 @@ permalink: /best-practices/teachers/
 <li>{% include t.html en="Tell students that AI was used and how to ask for a person to look again." ko="AI를 썼다는 사실과 재검토를 요청하는 방법을 학생에게 알리세요." %}</li>
 </ol>
 
-<div class="note"><p>{% include t.html en="Building your own grading tools with AI? Keep an AI log, test on a made-up class, and audit for privacy, accessibility and code quality." ko="AI로 채점 도구를 직접 만든다면 AI 작업 기록, 가상 학급 시험, 개인정보·접근성·코드 품질 점검을 챙기세요." %} <a href="{{ '/best-practices/building/' | relative_url }}">{% include t.html en="Building tools with AI" ko="AI로 도구 만들기" %}</a></p></div>
+<div class="note"><p>{% include t.html en="Building your own grading tools with AI? Keep an AI log, test on a made-up class, and audit for privacy, accessibility and code quality." ko="AI로 채점 도구를 직접 만든다면 AI 작업 기록, 가상 학급 시험, 개인정보·접근성·코드 품질 점검을 챙기세요." %} <a href="{{ '/best-practices/building/advanced/' | relative_url }}">{% include t.html en="Building tools with AI" ko="AI로 도구 만들기" %}</a></p></div>
+
+<h2 id="aplus">{% include t.html en="7. Keep the A+ worth having" ko="7. A+의 가치를 지키세요" %}</h2>
+<p>{% include t.html en="An A+ made by a chatbot, or given to the student who asked most often, devalues every other A+ in the room. Four habits help:" ko="챗봇이 만든 A+, 또는 가장 여러 번 부탁한 학생에게 준 A+는 다른 모든 A+의 가치를 떨어뜨립니다. 네 가지 습관이 도움이 됩니다." %}</p>
+<ul>
+<li>{% include t.html en="<strong>Say what an A+ means</strong> on the first day: the student can do this work alone and explain it." ko="<strong>A+의 뜻을 첫날 말해 주세요.</strong> 혼자서 이 일을 할 수 있고 설명할 수 있다는 뜻입니다." %}</li>
+<li>{% include t.html en="<strong>Give enough weight to work done in the room:</strong> tests, quizzes, exit tickets, a short talk about the project." ko="<strong>수업 안에서 한 일에 충분한 비중을 두세요.</strong> 시험, 퀴즈, 출구 티켓, 프로젝트에 대한 짧은 대화." %}</li>
+<li>{% include t.html en="<strong>Correct mistakes, and only mistakes.</strong> One written request that names the score and says why it is wrong." ko="<strong>오류만 고치세요.</strong> 어느 점수가 왜 틀렸는지 적은 서면 요청 한 번이면 됩니다." %}</li>
+<li>{% include t.html en="<strong>Think of the student who did not ask.</strong> If they would not get the same change, it is not fair to make it." ko="<strong>부탁하지 않은 학생을 생각하세요.</strong> 그 학생에게 똑같이 해 주지 않을 변경이라면 공정하지 않습니다." %}</li>
+</ul>
+<div class="copy"><h3>{% include t.html en="For your syllabus" ko="강의계획서 문구" %}</h3>
+<div id="s-aplus" class="stmt">{% include t.html en="An A+ in this course means you can do the work on your own and explain it. Grades change only when a score was recorded or calculated wrongly. Please send one e-mail that names the score and the reason. I will check your whole record, so the grade can go up or down." ko="이 수업의 A+는 스스로 해낼 수 있고 설명할 수 있다는 뜻입니다. 성적은 점수가 잘못 기록되거나 계산되었을 때만 바뀝니다. 어느 점수가 왜 틀렸는지 이메일로 한 번 보내 주세요. 전체 기록을 다시 확인하므로 성적이 오를 수도, 내릴 수도 있습니다." %}</div>
+<button type="button" data-copy="s-aplus"><span class="no">{% include t.html en="Copy this statement" ko="문구 복사" %}</span><span class="ok">{% include t.html en="Copied" ko="복사됨" %}</span></button></div>
 
 <h2>{% include t.html en="Before the semester starts" ko="개강 전 점검" %}</h2>
 <p>{% include t.html en="Shortened from the checklists on pages 28 and 29." ko="28~29쪽의 체크리스트를 줄인 것입니다." %}</p>
@@ -100,4 +112,6 @@ permalink: /best-practices/teachers/
 
 <h2>{% include t.html en="Teaching in a school?" ko="초·중·고 교사라면" %}</h2>
 <p>{% include t.html en="The Ministry of Education’s plan for performance assessment covers five areas: how far AI may be used, noting its use, teaching students beforehand, assessment design, and personal data. It asks teachers to watch students work during class time." ko="교육부의 수행평가 관리 방안은 활용 범위 설정, 활용 과정 표기, 사전교육, 평가 설계, 개인정보보호의 다섯 영역을 다룹니다. 수업 시간에 학생의 수행 과정을 직접 관찰하도록 합니다." %} <a href="https://www.hangyo.com/news/article.html?no=106173">{% include t.html en="News report, in Korean" ko="관련 기사" %}</a></p>
+</div>
+{% include sidebar.html page="teachers" %}
 </div>

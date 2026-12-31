@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} | {% endif %}ainedu.org{% unless page.title %}: {{ site.tagline }}{% endunless %}</title>
 <meta name="description" content="{{ page.description | default: page.summary | default: site.description | strip_html | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.collection == "tools" and page.visible != true %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title | default: site.title }}">
 <meta property="og:description" content="{{ page.description | default: page.summary | default: site.description | strip_html | escape }}">
 <meta property="og:image" content="{{ site.og_image | absolute_url }}">
@@ -30,7 +31,17 @@ d.dataset.theme=g('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{% include t.html en="Menu" ko="메뉴" %}</button>
     <nav id="nav" aria-label="Main">
       {%- for n in site.data.nav %}
+      {%- if n.items %}
+      {%- assign here = n.items | where: "url", page.url | first %}
+      <div class="drop">
+        <button type="button" class="drop-btn" aria-expanded="false" aria-controls="drop-{{ forloop.index }}"{% if here %} data-here{% endif %}>{% include t.html en=n.en ko=n.ko %} <span aria-hidden="true">▾</span></button>
+        <div class="drop-menu" id="drop-{{ forloop.index }}">
+          {%- for i in n.items %}<a href="{{ i.url | relative_url }}"{% if page.url == i.url %} aria-current="page"{% endif %}>{% include t.html en=i.en ko=i.ko %}</a>{% endfor %}
+        </div>
+      </div>
+      {%- else %}
       <a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{% include t.html en=n.en ko=n.ko %}</a>
+      {%- endif %}
       {%- endfor %}
       <a href="https://courses.aaron.kr/">{% include t.html en="Courses" ko="강의" %} <span aria-hidden="true">↗</span></a>
     </nav>

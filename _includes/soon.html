@@ -1,0 +1,10 @@
+{%- comment -%} List of tools that are not public yet. include.list = tools {%- endcomment -%}
+<h3 class="soon-h">{% include t.html en="Coming soon" ko="준비 중" %}</h3>
+<ul class="rows">
+{%- for t in include.list %}
+  <li data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-level="{{ t.level }}" data-status="{{ t.status }}" data-kind="{{ t.kind | default: 'tool' }}" data-uses="{{ t.uses | join: ' ' }}">
+    <p class="row-t">{% if site.preview %}<a href="{{ t.url | relative_url }}">{% include t.html en=t.title ko=t.title_ko %}</a>{% else %}{% include t.html en=t.title ko=t.title_ko %}{% endif %} <code>{{ t.slug }}</code> {% include level.html level=t.level %}</p>
+    <p>{% include t.html en=t.summary ko=t.summary_ko %}</p>
+  </li>
+{%- endfor %}
+</ul>

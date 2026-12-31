@@ -3,7 +3,9 @@ title: "Similarity grader for PHP"
 title_ko: "PHP 유사도 채점"
 summary: "Sort PHP submissions by how close they are to a reference solution."
 summary_ko: "기준 답안과 얼마나 비슷한지에 따라 PHP 제출물을 정렬합니다."
-order: 12
+order: 260
+visible: false
+level: 3
 group: homework
 when: [midterm, final]
 uses: [php]

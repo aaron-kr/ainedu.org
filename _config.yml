@@ -26,4 +26,7 @@ defaults:
   - scope: { path: "" }
     values: { layout: default }
 
-exclude: [README.md, _config.local.yml, SITE-DESIGN.md, GO-LIVE.md, AI_LOG.md, LICENSE-CONTENT.md, scripts, Gemfile, Gemfile.lock]
+# Tools with `visible: false` show only a "Coming soon" page here. _config.local.yml turns previews on.
+preview: false
+
+exclude: [README.md, IMAGES.md, _config.local.yml, SITE-DESIGN.md, GO-LIVE.md, AI_LOG.md, LICENSE-CONTENT.md, scripts, Gemfile, Gemfile.lock]

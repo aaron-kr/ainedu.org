@@ -545,3 +545,14 @@ yet; the form script has not been run in a Google account.
 - Checked: site build; every tool page for broken links, repeated IDs and equal structure; two pages in both languages in a browser; the exported attendance check and final sheet on the made-up class.
 
 **Not checked:** nobody has proofread the Korean yet. The AI wrote it.
+
+## Publish one by one, three levels, new home page — 2026-12-31 (night)
+
+**Tool(s) used:** Claude Code (Opus 5.6) in VS Code, headless Chrome.
+
+- Asked: hide every tool and template until I have tried it in a class; a Start here page with everything in term order; templates that look different from tools; *Coming soon* lists; guides in a menu; a home page that fits the site's purpose; something about A+ grades; a sidebar; my teaching methods; easy material for teachers with no technical experience.
+- Done: `visible`, `level` and one `order` scale for all tools; only the three home-page tools are visible. New pages: First steps, Start here, Methods, Make a tool without code (the old Building page is now the advanced one). Six new tool pages, all hidden: Teacher's Assistant, SnapTest, live class check, quiz builder, inbox cleaner, consent forms and letters. The forklift and the two studies moved to the students page.
+- Fixed on the way: the Status filter in the Archive had been an empty button.
+- Checked: public and preview builds, every internal link and anchor, pages in Chrome in both languages, one at phone width, the group maker with two absent pupils.
+
+**Not checked:** the Korean (written by the AI); the prompts on the two easy pages, which nobody has run yet; screen readers. The Methods page was written from notes, so Aaron has to confirm it describes what he does.

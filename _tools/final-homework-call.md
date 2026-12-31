@@ -3,10 +3,12 @@ title: "FINAL HOMEWORK CALL notices"
 title_ko: "최종 과제 제출 안내문"
 summary: "One strict end-of-term deadline for all homework and late work, announced in week 14: slide, e-mail, KakaoTalk and syllabus texts in English and Korean."
 summary_ko: "모든 과제와 지각 제출의 학기 말 최종 마감 하나를 14주차에 공지합니다. 슬라이드, 이메일, 카카오톡, 강의계획서 문구 (영어·한국어)."
-order: 9
+order: 290
+visible: false
+level: 1
 kind: template
 group: homework
-when: [end]
+when: [final, end]
 uses: [kakao, gmail]
 status: ready
 shot: final-homework-call

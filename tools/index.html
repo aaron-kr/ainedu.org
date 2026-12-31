@@ -8,7 +8,7 @@ permalink: /tools/
   <p class="lead">{% include t.html en="Each one does a small, boring job: counting, sorting, finding what is missing. That leaves you more time for reading the work and talking to students." ko="세고, 정리하고, 빠진 것을 찾는 단순한 일을 대신합니다. 그만큼 학생의 글을 읽고 이야기할 시간이 늘어납니다." %}</p>
 </div>
 <div class="wrap">
-  <p class="order-note">{% include t.html en="In the order a term needs them: attendance from week 1, then weekly homework checks, then exams, then feedback at the end. Filter by what you are doing or when." ko="학기 흐름에 맞춰 정리했습니다. 1주차부터 출석, 매주 과제 확인, 시험, 학기 말 피드백 순입니다. 하는 일이나 시기로 걸러 보세요." %}</p>
+  <p class="order-note">{% include t.html en="Grouped by job. Tools with a picture are ready to use. The ones under “Coming soon” are being tried in a real class first. <a href='../start/'>Start here</a> lists everything in the order a term needs it." ko="하는 일별로 묶었습니다. 그림이 있는 도구는 바로 쓸 수 있고, ‘준비 중’인 도구는 실제 수업에서 먼저 써 보고 있습니다. <a href='../start/'>시작하기</a>에는 한 학기에 필요한 순서대로 모두 정리했습니다." %}</p>
   {% include search.html %}
   {% include filters.html scope="#toolgroups" %}
 </div>
@@ -20,10 +20,10 @@ permalink: /tools/
 <section class="sec tight" id="{{ g.id }}" data-section><div class="wrap">
   <h2><span class="gnum">{{ forloop.index }}</span>{% include t.html en=g.en ko=g.ko %} <small class="gwhen">{% include t.html en=g.when_en ko=g.when_ko %}</small></h2>
   <p>{% include t.html en=g.note_en ko=g.note_ko %}</p>
-  <div class="cards">
-  {% assign list = site.tools | where: "group", g.id | where_exp: "t", "t.kind != 'template'" | sort: "order" %}
-  {% for tool in list %}{% unless tool.status == 'held' %}{% include card.html tool=tool %}{% endunless %}{% endfor %}
-  </div>
+  {%- assign ready = glist | where_exp: "t", "t.visible == true" | sort: "order" %}
+  {%- assign soon = glist | where_exp: "t", "t.visible != true" | sort: "order" %}
+  {%- if ready.size > 0 %}<div class="cards">{% for tool in ready %}{% include card.html tool=tool %}{% endfor %}</div>{% endif %}
+  {%- if soon.size > 0 %}{% include soon.html list=soon %}{% endif %}
 </div></section>
 {%- endif %}
 {% endfor %}

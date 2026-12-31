@@ -3,7 +3,9 @@ title: "Notebook homework check"
 title_ko: "노트북 과제 확인"
 summary: "For homework handed in as Jupyter notebooks: was each one run, did the student type anything, and when. One mark per student and assignment, ready for the gradebook."
 summary_ko: "주피터 노트북으로 낸 과제를 확인합니다. 실행했는지, 직접 입력한 것이 있는지, 언제 했는지를 보고 학생·과제마다 표시를 하나씩 정해 성적표에 바로 붙여 넣을 수 있게 합니다."
-order: 11.5
+order: 200
+visible: false
+level: 3
 group: homework
 when: [weekly, final]
 uses: [ipynb]

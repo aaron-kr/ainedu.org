@@ -5,10 +5,10 @@ permalink: /archive/
 ---
 <div class="wrap head">
   <h1>{% include t.html en="Everything in one place" ko="전체 모음" %}</h1>
-  <p class="lead">{% include t.html en="Every tool and template made for real classes since autumn 2025, grouped like the Tools page. Some tools are not shared, and their pages say why. Those mistakes may be the most useful part." ko="2025년 가을부터 실제 수업을 위해 만든 모든 도구와 템플릿을 도구 페이지와 같은 분류로 모았습니다. 공개하지 않은 도구는 그 이유를 적었습니다. 그 실수가 가장 도움이 될지도 모릅니다." %}</p>
+  <p class="lead">{% include t.html en="Every tool and template made for real classes since autumn 2025, grouped like the Tools page. <strong>Templates have a purple edge and a badge;</strong> everything else is a tool. Grey ones are coming soon, and a few are not shared." ko="2025년 가을부터 실제 수업을 위해 만든 모든 도구와 템플릿을 도구 페이지와 같은 분류로 모았습니다. <strong>보라색 테두리와 표시가 있는 것이 템플릿</strong>이고 나머지는 도구입니다. 회색은 준비 중이며, 몇 가지는 공개하지 않습니다." %}</p>
 </div>
-<div class="wrap">{% include filters.html scope="#archive" status=true kind=true %}</div>
-<div id="archive">
+<div class="wrap">{% include filters.html scope="#everything" status=true kind=true %}</div>
+<div id="everything">
 {%- for g in site.data.groups %}
 {%- assign list = site.tools | where: "group", g.id | sort: "order" -%}
 {%- if list.size > 0 %}

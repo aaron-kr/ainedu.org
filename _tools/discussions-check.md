@@ -3,7 +3,9 @@ title: "Discussions check"
 title_ko: "GitHub 토론 과제 점검"
 summary: "Marks weekly GitHub Discussions homework for each student: a reflection with the parts you ask for, and replies to classmates. One mark per week, in the same o / ~ / \\ form the final sheet reads."
 summary_ko: "GitHub Discussions 주간 과제를 학생별로 점검합니다: 요구한 요소를 갖춘 성찰 글과 동료 댓글. 주마다 최종 성적 시트가 읽는 o / ~ / \\ 표시 하나를 줍니다."
-order: 10.7
+order: 180
+visible: false
+level: 3
 group: repos
 when: [weekly, final]
 uses: [github]

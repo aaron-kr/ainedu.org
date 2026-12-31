@@ -1,6 +1,19 @@
+# Main menu. An entry with `items` becomes a dropdown.
+- en: Start here
+  ko: 시작하기
+  items:
+    - { url: /first-steps/, en: "New to AI? First steps", ko: "AI가 처음이라면: 첫걸음" }
+    - { url: /start/, en: "A term, tool by tool", ko: "도구로 보는 한 학기" }
 - { url: /tools/, en: Tools, ko: 도구 }
 - { url: /templates/, en: Templates, ko: 템플릿 }
+- { url: /methods/, en: Methods, ko: 수업 방법 }
 - { url: /archive/, en: Archive, ko: 전체 모음 }
-- { url: /best-practices/teachers/, en: For teachers, ko: 교수자 }
-- { url: /best-practices/students/, en: For students, ko: 학습자 }
-- { url: /best-practices/, en: Guidelines, ko: 지침 }
+- id: guidelines
+  en: Guidelines
+  ko: 지침
+  items:
+    - { url: /best-practices/, en: What the guidelines say, ko: 지침 한눈에 보기 }
+    - { url: /best-practices/teachers/, en: For teachers, ko: 교수자를 위한 안내 }
+    - { url: /best-practices/students/, en: For students, ko: 학습자를 위한 안내 }
+    - { url: /best-practices/building/, en: Make a tool without code, ko: 코딩 없이 도구 만들기 }
+    - { url: /best-practices/building/advanced/, en: "Building tools: advanced", ko: "도구 만들기: 고급" }

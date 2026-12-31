@@ -1,0 +1,5 @@
+# Easy tools by other people, on /first-steps/
+- { name: Teachable Machine, url: "https://teachablemachine.withgoogle.com/", en: "Show the camera a few examples and it learns to tell them apart. Children see how AI learns, and how it gets fooled.", ko: "카메라에 예시를 몇 개 보여 주면 구별하는 법을 배웁니다. AI가 어떻게 배우고 어떻게 속는지 아이들이 직접 볼 수 있습니다." }
+- { name: 엔트리 (Entry), url: "https://playentry.org/", en: "Block coding in Korean, with simple AI blocks for class projects.", ko: "한국어 블록 코딩입니다. 수업 프로젝트에 쓸 수 있는 쉬운 AI 블록이 있습니다." }
+- { name: Canva, url: "https://www.canva.com/", en: "Posters, worksheets and slides from ready-made designs.", ko: "준비된 디자인으로 포스터, 학습지, 슬라이드를 만듭니다." }
+- { name: Google Forms, url: "https://forms.google.com/", en: "A quiz that marks itself. Choose Settings, then “Make this a quiz”.", ko: "자동으로 채점되는 퀴즈를 만듭니다. 설정에서 ‘퀴즈로 만들기’를 켜세요." }

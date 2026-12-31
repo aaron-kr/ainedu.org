@@ -1,0 +1,4 @@
+# Difficulty. Every tool (`level:` in _tools/*.md) and method has one of these.
+- { id: 1, en: Easy, ko: 쉬움, note_en: "Works in the browser. Copy it or open it; nothing to install.", note_ko: "브라우저에서 됩니다. 복사하거나 열면 끝, 설치할 것이 없습니다." }
+- { id: 2, en: Some setup, ko: 설정 필요, note_en: "Paste something into Google once, following the steps. No coding.", note_ko: "안내대로 구글에 한 번 붙여넣으면 됩니다. 코딩은 하지 않습니다." }
+- { id: 3, en: Advanced, ko: 고급, note_en: "For people comfortable with files, the command line or code.", note_ko: "파일, 명령줄, 코드가 편한 분을 위한 것입니다." }

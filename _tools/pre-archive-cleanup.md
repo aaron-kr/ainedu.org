@@ -3,7 +3,9 @@ title: "Pre-archive clean-up"
 title_ko: "보관 전 정리"
 summary: "Before you keep a term's files for years: find node_modules, caches, build folders, oversized photos and already-unzipped ZIPs, let you edit the list, then clean up and ZIP each class."
 summary_ko: "한 학기 파일을 여러 해 보관하기 전에 node_modules, 캐시, 빌드 폴더, 너무 큰 사진, 이미 압축을 푼 ZIP을 찾고, 목록을 고친 뒤 정리하고 수업별로 압축합니다."
-order: 19
+order: 390
+visible: false
+level: 3
 group: archive
 when: [end]
 uses: [files]

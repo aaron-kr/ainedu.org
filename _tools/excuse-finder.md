@@ -3,7 +3,9 @@ title: "Excuse finder"
 title_ko: "결석 사유 찾기"
 summary: "Collect a term's absence and excuse messages from KakaoTalk exports and Gmail into one sheet: who, which class day, why, whether evidence came, and your reply."
 summary_ko: "한 학기 동안 카카오톡과 Gmail로 받은 결석·공결 메시지를 한 시트에 모읍니다. 누가, 어느 수업일에, 왜, 증빙이 왔는지, 내가 뭐라고 답했는지."
-order: 2.5
+order: 310
+visible: false
+level: 3
 group: attendance
 when: [final, end]
 uses: [kakao, gmail]

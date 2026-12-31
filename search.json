@@ -7,10 +7,11 @@ sitemap: false
 [
 {%- assign tools = site.tools | sort: "order" -%}
 {%- for t in tools -%}
+{%- unless t.visible or site.preview -%}{%- continue -%}{%- endunless -%}
 {%- assign g = site.data.groups | where: "id", t.group | first -%}
 {"k":"tool","t":{{ t.title | jsonify }},"tk":{{ t.title_ko | jsonify }},"s":{{ t.summary | jsonify }},"sk":{{ t.summary_ko | jsonify }},"g":{{ g.en | append: " " | append: g.ko | jsonify }},"st":{{ t.status | jsonify }},"u":{{ t.url | relative_url | jsonify }}},
 {%- endfor -%}
-{%- assign kos = "Tools archive:도구 보관함|Guidelines:지침|AI guide for teachers:교사용 AI 안내|AI guide for students:학생용 AI 안내|Building tools with AI:AI로 도구 만들기|Tools:도구" | split: "|" -%}
+{%- assign kos = "Archive:전체 모음|Templates:템플릿|Start here:시작하기|Methods:수업 방법|Running a tool:도구 실행하기|Guidelines:지침|AI guide for teachers:교사용 AI 안내|AI guide for students:학생용 AI 안내|First steps:첫걸음|Make a tool without code:코딩 없이 도구 만들기|Building tools with AI - advanced:AI로 도구 만들기 고급|Tools:도구" | split: "|" -%}
 {%- assign pages = site.html_pages | where_exp: "p", "p.title" | where_exp: "p", "p.sitemap != false" -%}
 {%- for p in pages -%}
 {%- assign tk = "" -%}{%- for pair in kos -%}{%- assign kv = pair | split: ":" -%}{%- if kv[0] == p.title -%}{%- assign tk = kv[1] -%}{%- endif -%}{%- endfor -%}

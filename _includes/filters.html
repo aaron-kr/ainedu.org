@@ -7,6 +7,11 @@
     <button type="button" data-k="kind" data-v="template" aria-pressed="false">{% include t.html en="Templates" ko="템플릿" %}</button>
   </div>
   {%- endif %}
+  <div class="frow"><span class="flabel">{% include t.html en="Level" ko="난이도" %}</span>
+    <button type="button" data-k="level" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
+    {%- for l in site.data.levels %}<button type="button" data-k="level" data-v="{{ l.id }}" aria-pressed="false">{% include t.html en=l.en ko=l.ko %}</button>{% endfor %}
+  </div>
+  {%- unless include.only == 'level' %}
   <div class="frow"><span class="flabel">{% include t.html en="What" ko="분류" %}</span>
     <button type="button" data-k="group" data-v="" aria-pressed="true">{% include t.html en="All" ko="전체" %}</button>
     {%- for g in site.data.groups %}<button type="button" data-k="group" data-v="{{ g.id }}" aria-pressed="false">{% include t.html en=g.en ko=g.ko %}</button>{% endfor %}
@@ -22,8 +27,9 @@
   {%- if include.status %}
   <div class="frow"><span class="flabel">{% include t.html en="Status" ko="상태" %}</span>
     <button type="button" data-k="status" data-v="" aria-pressed="true">{% include t.html en="Any" ko="전체" %}</button>
-    {%- for s in "ready,live,setup,held" | split: "," %}<button type="button" data-k="status" data-v="{{ s }}" aria-pressed="false">{% include status.html status=s plain=true %}</button>{% endfor %}
+    {%- assign sts = "ready,live,setup,testing,held" | split: "," %}{%- for s in sts %}<button type="button" data-k="status" data-v="{{ s }}" aria-pressed="false">{% include status.html status=s plain=true %}</button>{% endfor %}
   </div>
   {%- endif %}
+  {%- endunless %}
   <p class="fcount" aria-live="polite"><span data-count></span> {% include t.html en="shown" ko="개 표시" %}</p>
 </div>

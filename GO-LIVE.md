@@ -12,7 +12,7 @@ Repository: `aaron-kr/ainedu.org` (private until step 3).
 - [ ] **Licences** are in place: MIT for code (`LICENSE`), CC BY 4.0 for text
       and pictures (`LICENSE-CONTENT.md`). Change them now if you want
       something else; it is awkward once people have copied the pages.
-- [ ] **The hero image** (`assets/img/forklift*.webp`, `og.jpg`) was made with
+- [ ] **The forklift image** (`assets/img/forklift*.webp`, `og.jpg`) was made with
       Gemini. `LICENSE-CONTENT.md` puts it under CC BY 4.0 with the rest. If
       you would rather not license it, add it to the "Not covered" list.
 - [ ] **The four tools marked "Not shared"** stay listed with their reasons.

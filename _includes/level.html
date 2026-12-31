@@ -1,0 +1,1 @@
+{%- assign lv = site.data.levels | where: "id", include.level | first -%}{%- if lv -%}<span class="level l{{ lv.id }}" title="{{ lv.note_en }}"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>{% include t.html en=lv.en ko=lv.ko %}</span>{%- endif -%}

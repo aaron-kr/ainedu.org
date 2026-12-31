@@ -3,7 +3,9 @@ title: "Python run checker"
 title_ko: "파이썬 실행 확인"
 summary: "Run every student's program with a 10-second limit and record whether it works."
 summary_ko: "모든 학생의 프로그램을 10초 제한으로 실행하고 결과를 기록합니다."
-order: 11
+order: 190
+visible: false
+level: 3
 group: homework
 when: [weekly, midterm]
 uses: [python]

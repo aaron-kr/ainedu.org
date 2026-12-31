@@ -3,7 +3,9 @@ title: "File audit"
 title_ko: "파일 점검"
 summary: "Find duplicate files in any folder, set the extra copies aside, and check that a backup is complete before you delete the original. It never deletes anything."
 summary_ko: "폴더에서 중복 파일을 찾아 여분을 따로 옮기고, 원본을 지우기 전에 백업이 빠짐없는지 확인합니다. 파일을 삭제하지 않습니다."
-order: 19.5
+order: 400
+visible: false
+level: 3
 group: archive
 when: [end, anytime]
 uses: [files]

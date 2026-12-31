@@ -4,11 +4,16 @@ description: Know what is allowed, say how you used AI, keep your private detail
 permalink: /best-practices/students/
 ---
 {%- capture src -%}https://www.kcue.or.kr/notice/sub06.php?pagenumber=1&amp;at=view&amp;idx=658867{%- endcapture -%}
-<div class="wrap head">
-  <h1>{% include t.html en="For students" ko="학습자를 위한 안내" %}</h1>
-  <p class="lead">{% include t.html en="Use AI like a training partner who watches you lift, not a forklift that lifts for you." ko="AI를 대신 들어 주는 지게차가 아니라, 옆에서 도와주는 운동 파트너처럼 쓰세요." %}</p>
-</div>
-<div class="wrap prose page">
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1>{% include t.html en="Don’t bring a forklift to the gym" ko="헬스장에 지게차를 가져오지 마세요" %}</h1>
+    <p>{% include t.html en="Let AI do your homework and the weights go up, but you build no muscle. Use AI like a training partner who watches you lift." ko="AI에게 숙제를 맡기면 역기는 올라가지만 근육은 생기지 않습니다. 대신 들어 주는 지게차가 아니라, 옆에서 봐 주는 운동 파트너처럼 AI를 쓰세요." %}</p>
+    <div class="actions"><a class="btn" href="#guide">{% include t.html en="How to use AI and still learn" ko="배우면서 AI 쓰는 법" %}</a></div>
+  </div>
+  <img src="{{ '/assets/img/forklift.webp' | relative_url }}" srcset="{{ '/assets/img/forklift-800.webp' | relative_url }} 800w, {{ '/assets/img/forklift.webp' | relative_url }} 1408w" sizes="(max-width:800px) 92vw, 620px" width="1408" height="768" alt="A forklift lifts a heavy barbell in a gym while a man stands beside it with an A+ on his clipboard" data-alt-ko="헬스장에서 지게차가 무거운 역기를 들고, 옆에 선 남자의 클립보드에는 A+가 적혀 있는 그림">
+</div></section>
+{% include evidence.html %}
+<div class="band" id="guide"><div class="wrap with-side"><div class="prose page">
 <p>{% include t.html en="Page numbers refer to" ko="쪽수는 다음 문서를 가리킵니다:" %} <a href="{{ src }}" lang="ko">대학 AI 활용 윤리 가이드라인</a>{% include t.html en=" (August 2026), written for Korean universities. Advice without a page number is ours." ko="(2026년 8월). 쪽수가 없는 조언은 저희 의견입니다." %}</p>
 
 <h2>{% include t.html en="Five steps for any assignment" ko="모든 과제에 쓰는 다섯 단계" %}</h2>
@@ -37,7 +42,7 @@ permalink: /best-practices/students/
 </ul></div>
 </div>
 <p>{% include t.html en="The US Department of Education asks schools to help students “learn with – rather than exclusively from – AI”." ko="미국 교육부는 학생이 ‘AI에게서만 배우는 것이 아니라 AI와 함께 배우도록’ 도우라고 합니다." %} <a href="{{ '/best-practices/' | relative_url }}">{% include t.html en="Dear Colleague Letter, July 2025" ko="2025년 7월 교육부 서한" %}</a></p>
-<p>{% include t.html en="The difference shows up in exams. In one study, high-school students who practised maths with a plain chatbot did better in practice and worse on the exam than students with no AI. Students whose AI gave hints instead of answers did not lose out." ko="차이는 시험에서 드러납니다. 한 연구에서 일반 챗봇으로 수학을 연습한 고등학생은 연습 문제 점수는 올랐지만 시험 점수는 AI를 쓰지 않은 학생보다 낮았습니다. 답 대신 힌트를 주는 AI로 연습한 학생은 손해를 보지 않았습니다." %} <a href="{{ '/#evidence' | relative_url }}">{% include t.html en="The numbers" ko="자세한 수치" %}</a></p>
+<p>{% include t.html en="The difference shows up in exams. In one study, high-school students who practised maths with a plain chatbot did better in practice and worse on the exam than students with no AI. Students whose AI gave hints instead of answers did not lose out." ko="차이는 시험에서 드러납니다. 한 연구에서 일반 챗봇으로 수학을 연습한 고등학생은 연습 문제 점수는 올랐지만 시험 점수는 AI를 쓰지 않은 학생보다 낮았습니다. 답 대신 힌트를 주는 AI로 연습한 학생은 손해를 보지 않았습니다." %} <a href="#evidence">{% include t.html en="The numbers" ko="자세한 수치" %}</a></p>
 
 <h2 id="before">{% include t.html en="Before you ask AI" ko="AI에게 묻기 전에" %}</h2>
 <ol>
@@ -67,6 +72,16 @@ permalink: /best-practices/students/
 <div id="p5" class="stmt">{% include t.html en="Quiz me on … with five questions, one at a time. Wait for my answer each time, then tell me what I got wrong and why." ko="…에 대해 문제 다섯 개를 하나씩 내 줘. 매번 내 답을 기다렸다가, 틀린 부분과 이유를 알려 줘." %}</div>
 <button type="button" data-copy="p5"><span class="no">{% include t.html en="Copy this prompt" ko="프롬프트 복사" %}</span><span class="ok">{% include t.html en="Copied" ko="복사됨" %}</span></button></div>
 <p>{% include t.html en="Check your course rule first: some courses do not allow even these. And keep names, student numbers and exam questions out of every prompt." ko="먼저 수업의 AI 기준을 확인하세요. 이런 사용조차 허용하지 않는 수업도 있습니다. 어떤 프롬프트에도 이름, 학번, 시험 문제는 넣지 마세요." %}</p>
+
+<h2 id="aplus">{% include t.html en="What is an A+ worth?" ko="A+의 가치는 무엇인가?" %}</h2>
+<p>{% include t.html en="Look at the clipboard in the picture at the top. Who earned that A+?" ko="맨 위 그림의 클립보드를 보세요. 저 A+는 누가 받은 걸까요?" %}</p>
+<p>{% include t.html en="An A+ is a message to the next person who reads it: this student can do the work alone. A company, a graduate school and your classmates all rely on that message being true." ko="A+는 그것을 볼 다음 사람에게 보내는 메시지입니다. 이 학생은 혼자서 이 일을 할 수 있다는 뜻입니다. 회사도, 대학원도, 함께 공부한 친구들도 그 메시지가 사실이라고 믿습니다." %}</p>
+<ul>
+<li>{% include t.html en="<strong>An A+ made by AI</strong> says that the chatbot can do the work. The interviewer already has the chatbot." ko="<strong>AI가 만든 A+</strong>는 챗봇이 그 일을 할 수 있다는 뜻입니다. 면접관에게도 챗봇은 이미 있습니다." %}</li>
+<li>{% include t.html en="<strong>An A+ you begged for</strong> says that you asked. It also takes something from every classmate who earned one." ko="<strong>부탁해서 받은 A+</strong>는 부탁했다는 뜻일 뿐입니다. 그리고 노력해서 받은 친구들의 A+에서 가치를 빼앗습니다." %}</li>
+<li>{% include t.html en="<strong>An A+ you earned</strong> still works when your phone is in your bag." ko="<strong>스스로 얻은 A+</strong>는 휴대폰이 가방 속에 있어도 통합니다." %}</li>
+</ul>
+<p>{% include t.html en="The best time to ask about your grade is early in the term, and the best question is “What should I work on?” A B that is really yours will help you more than an A+ that is not." ko="성적에 대해 묻기 가장 좋은 때는 학기 초이고, 가장 좋은 질문은 ‘무엇을 더 공부하면 될까요?’입니다. 진짜 내 실력인 B가 내 것이 아닌 A+보다 더 도움이 됩니다." %}</p>
 
 <h2>{% include t.html en="A note you can add to your work" ko="과제에 붙일 수 있는 AI 활용 기록" %}</h2>
 <p>{% include t.html en="Use your teacher’s form if there is one. If not, this covers the main points." ko="교수자가 정한 양식이 있으면 그것을 쓰세요. 없다면 이 양식으로 충분합니다." %} <span class="pg">(p. 30)</span></p>
@@ -105,3 +120,5 @@ permalink: /best-practices/students/
 <h2>{% include t.html en="If AI was used to judge you" ko="AI가 나를 평가했다면" %}</h2>
 <p>{% include t.html en="The Ministry of Education’s new draft principles, published on 16 December 2026, say students may ask for an explanation or a review by a person when AI affects an important decision such as a grade. This is still a draft, so ask your school what applies now." ko="교육부가 2026년 12월 16일에 발표한 윤리원칙 시안에 따르면, 평가처럼 중요한 결정에 AI가 쓰였을 때 학생은 설명이나 사람의 재검토를 요청할 수 있습니다. 아직 시안이므로 현재 적용되는 규정은 학교에 문의하세요." %} <a href="https://www.etoday.co.kr/news/view/2661559">{% include t.html en="News report, in Korean" ko="관련 기사" %}</a></p>
 </div>
+{% include sidebar.html page="students" %}
+</div></div>

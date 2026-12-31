@@ -3,7 +3,9 @@ title: "Grade check"
 title_ko: "성적 분포 점검"
 summary: "Looks at each class's grades before you submit them: the spread, a histogram, the letter grades against the usual relative-grading limits, tests where too many students hit the top, and the students whose test scores are far above their own attendance and homework."
 summary_ko: "성적 제출 전에 반별 성적을 점검합니다: 분포와 히스토그램, 상대평가 비율, 만점자가 너무 많은 시험, 그리고 출석·과제에 비해 시험 점수만 크게 높은 학생을 보여 줍니다."
-order: 14.7
+order: 370
+visible: false
+level: 3
 group: exams
 when: [final, end]
 uses: [excel]

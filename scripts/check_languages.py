@@ -15,6 +15,10 @@ for page in pages:
     en = yaml.safe_load(front)
     ko = en.get("ko") or {}
     notes = [f"no {k}_ko" for k in ("title", "summary") if not en.get(k + "_ko")]
+    if not isinstance(en.get("visible"), bool):
+        notes.append("visible: must be true or false")
+    if en.get("level") not in (1, 2, 3):
+        notes.append("level: must be 1, 2 or 3")
     for key in ("needs", "howto_out", "run_note", "link_label", "shot_alt"):
         if bool(en.get(key)) != bool(ko.get(key)):
             notes.append(f"{key}: only in one language")

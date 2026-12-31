@@ -3,7 +3,9 @@ title: "Standard answer sheets"
 title_ko: "표준 답안지"
 summary: "Three A4 answer sheets that SnapScore reads: 75 multiple choice; 40 MC + 12 fill-in-the-blank with a teacher o/~/x strip; 50 MC + a free-response box with a teacher points strip. All with a bubbled 10-digit student number."
 summary_ko: "SnapScore가 읽는 A4 답안지 세 종류: 객관식 75문항, 객관식 40 + 빈칸 12 (교사용 o/~/x 칸), 객관식 50 + 서술형 (교사용 점수 칸). 모두 10자리 학번 마킹란이 있습니다."
-order: 13
+order: 230
+visible: false
+level: 1
 kind: template
 group: exams
 when: [midterm, final]

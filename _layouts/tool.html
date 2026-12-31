@@ -13,6 +13,16 @@ layout: default
   <p class="crumb">{% if p.kind == 'template' %}<a href="{{ '/templates/' | relative_url }}">{% include t.html en="Templates" ko="템플릿" %}</a>{% else %}<a href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a>{% endif %}</p>
   <h1>{% include t.html en=p.title ko=p.title_ko %}</h1>
   <p class="lead">{% include t.html en=p.summary ko=p.summary_ko %}</p>
+  {%- if p.visible != true and site.preview != true %}
+  <div class="note soon-note">
+    <p><strong>{% if p.status == 'held' %}{% include t.html en="Not shared." ko="공개하지 않습니다." %}{% else %}{% include t.html en="Coming soon." ko="준비 중입니다." %}{% endif %}</strong> {% if p.status == 'held' %}{% include t.html en="This one is not offered for download." ko="이 도구는 내려받을 수 없습니다." %}{% else %}{% include t.html en="I am trying this in a real class first. The page opens once it has worked there." ko="실제 수업에서 먼저 써 보고 있습니다. 잘 작동하는 것을 확인한 뒤 공개합니다." %}{% endif %}</p>
+  </div>
+  <p><a href="{{ '/start/' | relative_url }}">{% include t.html en="See the whole term, in order" ko="한 학기 순서대로 보기" %}</a></p>
+</article>
+  {%- else %}
+  {%- if p.visible != true %}
+  <p class="note"><strong>Preview.</strong> Hidden on the public site. When it works as you want, set <code>visible: true</code> in <code>_tools/{{ p.slug }}.md</code>.</p>
+  {%- endif %}
   {%- if p.run_stats %}
   <div class="runstats">
     <span class="runstats-k">{% include t.html en="Example run" ko="실제 실행 예" %}</span>
@@ -28,6 +38,7 @@ layout: default
     {%- if sfile %}<a class="btn ghost" href="{{ '/downloads/config/' | append: sfile | relative_url }}" download="{{ sname }}" title="{{ sname }}">{% include t.html en="Sample settings" ko="설정 예시" %}</a>{% endif %}
     {%- if p.link %}<a class="btn" href="{{ p.link }}">{% assign ll = p.link_label | default: "Open it" %}{% assign llk = ko.link_label | default: "열기" %}{% include t.html en=ll ko=llk %} <span aria-hidden="true">↗</span></a>{% endif %}
     {% unless p.status == 'ready' %}{% include status.html status=p.status %}{% endunless %}
+    {% include level.html level=p.level %}
     {%- if p.uses %}<span class="uses-row"><span class="uses-k">{% include t.html en="Works with" ko="함께 쓰는 곳" %}</span>{% for u in p.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}</span>{% endif %}
   </div>
   {%- if p.shot %}
@@ -56,3 +67,4 @@ layout: default
   {%- endif %}
   </div>
 </article>
+{%- endif %}

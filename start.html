@@ -1,0 +1,31 @@
+---
+title: Start here
+description: Every tool and template in the order a term needs them, from the week before class to the archive.
+permalink: /start/
+---
+{%- comment -%} Built from _tools/: phase = the first id in `when`, place = `order`. {%- endcomment -%}
+<div class="wrap head">
+  <h1>{% include t.html en="Start here: a term in order" ko="시작하기: 한 학기 순서대로" %}</h1>
+  <p class="lead">{% include t.html en="Every tool and template, in the order you are likely to need it. Nobody needs all of them. Start with the attendance sheet and add one thing when something annoys you. New to all of this? Begin with <a href='../first-steps/'>First steps</a>." ko="모든 도구와 템플릿을 필요해지는 순서대로 정리했습니다. 전부 쓸 필요는 없습니다. 출석부부터 시작하고, 불편한 일이 생길 때마다 하나씩 더하세요. 모두 처음이라면 <a href='../first-steps/'>첫걸음</a>부터 보세요." %}</p>
+  <p class="narrow">{% include t.html en="“Coming soon” means I am trying it in a real class before I open its page. The grey word after each name is its short name, the same one used in its address." ko="‘준비 중’은 실제 수업에서 먼저 써 보고 있다는 뜻입니다. 이름 뒤의 회색 글자는 주소에도 쓰이는 짧은 이름입니다." %}</p>
+</div>
+<div class="wrap guide-art">{% include art.html name="art-start" alt="A teacher looks along a winding path with small flags that lead to a hilltop" alt_ko="작은 깃발이 꽂힌 구불구불한 길을 따라 언덕 위를 바라보는 교사" %}</div>
+<div class="wrap"><ul class="levels">{% for l in site.data.levels %}<li>{% include level.html level=l.id %} {% include t.html en=l.note_en ko=l.note_ko %}</li>{% endfor %}</ul>
+{% include filters.html scope="#term" only="level" %}</div>
+<div id="term">
+{%- assign all = site.tools | sort: "order" -%}
+{%- assign n = 0 %}
+{%- for w in site.data.when %}
+<section class="sec tight" id="{{ w.id }}" data-section><div class="wrap">
+  <h2>{% include t.html en=w.en ko=w.ko %}</h2>
+  <ul class="rows steps">
+  {%- for t in all %}{% assign first = t.when | first %}{% if first == w.id %}{% assign n = n | plus: 1 %}
+    <li data-kind="{{ t.kind | default: 'tool' }}" data-level="{{ t.level }}"><span class="n">{{ n }}</span><div>
+      <div class="row-t">{% if t.visible or site.preview %}<a href="{{ t.url | relative_url }}">{% include t.html en=t.title ko=t.title_ko %}</a>{% else %}<span>{% include t.html en=t.title ko=t.title_ko %}</span>{% endif %} <code>{{ t.slug }}</code> {% include kind.html kind=t.kind %} {% include level.html level=t.level %} {% if t.status == 'held' or t.visible %}{% include status.html status=t.status %}{% else %}<span class="status is-soon">{% include t.html en="Coming soon" ko="준비 중" %}</span>{% endif %}</div>
+      <p>{% include t.html en=t.summary ko=t.summary_ko %}</p>
+    </div></li>
+  {%- endif %}{% endfor %}
+  </ul>
+</div></section>
+{%- endfor %}
+</div>

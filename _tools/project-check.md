@@ -3,7 +3,9 @@ title: "Team project check"
 title_ko: "팀 프로젝트 점검"
 summary: "Goes through every team repo for the parts of a data-science project (README, proposal, EDA, model, feature and final-tuning notebooks, report, slides), adds the presentation ratings, and writes one score per team, with a peer factor per student for the team-member feedback."
 summary_ko: "팀 저장소마다 데이터 과학 프로젝트의 각 단계(README, 제안서, EDA·모델·특징·최종 튜닝 노트북, 보고서, 발표 자료)를 확인하고, 발표 평가를 더해 팀 점수를 냅니다. 팀원 평가용 학생별 보정 칸도 있습니다."
-order: 10.5
+order: 320
+visible: false
+level: 3
 group: repos
 when: [final, end]
 uses: [github, ipynb, excel]

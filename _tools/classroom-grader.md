@@ -3,7 +3,9 @@ title: "Weekly repo checker"
 title_ko: "주차별 저장소 확인"
 summary: "See who handed in which week, for a class with one repo per assignment."
 summary_ko: "과제마다 저장소가 하나인 수업에서 주차별 제출 여부를 한눈에 봅니다."
-order: 7
+order: 140
+visible: false
+level: 3
 group: repos
 when: [weekly]
 uses: [github]

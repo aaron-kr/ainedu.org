@@ -8,7 +8,7 @@ permalink: /tools/running/
   <h1>{% include t.html en="Running a tool" ko="도구 실행하기" %}</h1>
   <p class="lead">{% include t.html en="Every <code>.py</code> tool runs the same way: open a terminal in the folder with the file, then type the command from its page. Notebooks (<code>.ipynb</code>) open in VS Code or Jupyter instead." ko="모든 <code>.py</code> 도구는 같은 방식으로 실행합니다. 파일이 있는 폴더에서 터미널을 열고 도구 페이지의 명령을 입력하세요. 노트북(<code>.ipynb</code>)은 VS Code나 Jupyter에서 엽니다." %}</p>
 </div>
-<div class="wrap prose page">
+<div class="wrap with-side"><div class="prose page">
 
 <h2>{% include t.html en="1. Keep the tools in one folder" ko="1. 도구를 한 폴더에 모으기" %}</h2>
 <p>{% include t.html en="Make a folder such as <code>Documents/ainedu-tools</code> and save every tool you download there. Some tools use each other (the final sheet needs <code>attendance_compare.py</code>; the team project check needs <code>teachers.py</code>), so keep them together. Your class files can stay wherever they are." ko="<code>Documents/ainedu-tools</code> 같은 폴더를 만들어 내려받은 도구를 모두 그곳에 저장하세요. 서로를 쓰는 도구가 있으니(성적표는 <code>attendance_compare.py</code>, 팀 프로젝트 확인은 <code>teachers.py</code>가 필요) 함께 두세요. 수업 파일은 원래 자리에 그대로 두면 됩니다." %}</p>
@@ -53,4 +53,6 @@ $env:AINEDU_PRIVATE = "C:\Users\you\ainedu-demo\private"     # PowerShell</code>
 <tr><td><code>PermissionError</code> {% include t.html en="on an .xlsx file" ko="(.xlsx 파일)" %}</td><td>{% include t.html en="The file is open in Excel. Close it and run again." ko="파일이 Excel에서 열려 있습니다. 닫고 다시 실행하세요." %}</td></tr>
 <tr><td><code>Traceback …</code> {% include t.html en="anything else" ko="그 밖의 오류" %}</td><td>{% include t.html en="A bug in the tool, not your fault. The last lines say where. Please report it with those lines (no student names)." ko="여러분 잘못이 아니라 도구의 버그입니다. 마지막 몇 줄에 위치가 나옵니다. 그 줄을 붙여(학생 이름 없이) 알려 주세요." %}</td></tr>
 </table>
+</div>
+{% include sidebar.html page="running" %}
 </div>

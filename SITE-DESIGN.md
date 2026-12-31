@@ -13,28 +13,55 @@ December 2026. The reasons behind the site, and what to decide next.
 
 **To share a tool or an update to one:** change it in `ainedu-tools`, run `python scripts/export_public.py ../ainedu.org`, and commit both. The export copies only the tools listed in `PUBLIC`, replaces each notebook's first cell with a public header, removes outputs, and **stops** if it finds a course code, a university, your username, or a private path.
 
+## Publishing one tool at a time (31 Dec 2026)
+
+Every file in `_tools/` has three fields that decide where and whether it shows:
+
+| Field | Meaning |
+|---|---|
+| `visible: true / false` | `false` = the public page only says *Coming soon*, and Tools / Templates list its name, short name and description. `true` = full page and card. |
+| `order: 10, 20, 30 …` | Its place in the whole term. One scale for all tools, in steps of 10 so that something can go between. Used on every page. |
+| `level: 1 / 2 / 3` | Easy, some setup, advanced (`_data/levels.yml`). Shown as dots; there is a filter on each list. |
+
+`/start/` puts a tool under the **first** tag in its `when:` list. Categories come in the order of `_data/groups.yml`.
+
+**To publish a tool:** try it, set `visible: true`, run `python scripts/check_languages.py`, commit and push.
+The local preview (`_config.local.yml` has `preview: true`) always shows every page in full, with a note on hidden ones.
+`visible: false` hides the page, not the file: this repository is public, so files in `downloads/` can still be opened by
+someone who knows the address. Remove a file from `downloads/` if it must really not be available.
+
+## Who the site is for
+
+Teachers. Students get one page (and links to courses.aaron.kr, which is for them). Three kinds of teacher, so three entrances:
+new to AI (`/first-steps/`), used it a little (`/best-practices/building/`, no code), comfortable with code (`…/building/advanced/`
+and the level 3 tools). The no-code page follows the same path as Part 04 of 『요즘 교사를 위한 AI 디지털 수업 설계 가이드』.
+
 ## Pages
 
 | Page | Purpose |
 |---|---|
-| `/` | Hero with the forklift image, evidence from the two studies, routes for teachers and students, three featured tools, how we use AI, links to courses.aaron.kr and pailab.io |
-| `/tools/` | Shared tools in seven categories, in term order, with filters; the made-up class; good tools by others |
+| `/` | What the site is for: AI counts, teachers teach. Who does what, three published tools, entrance by experience, how we use AI, the forklift for students |
+| `/first-steps/` | Teachers new to AI: one rule, three prompts, how to check without checking everything, easy tools |
+| `/start/` | Every tool and template in term order, built from `order` and `when` |
+| `/tools/`, `/templates/` | By category: published ones as cards, the rest as a *Coming soon* list |
 | `/tools/<name>/` | One page per tool, always in this order: title, one line, the teal **Example run** strip (when there is one), button, screenshot, the purple **How to use it** box, *Use it when*, *What you get*, reference sections, Settings, *What it cannot tell you* |
-| `/templates/` | Things to copy and fill in rather than run (front matter `kind: template`): the attendance and grade sheet, the week-1 roster form. Same category sections as `/tools/`, only non-empty ones. Templates are still in the `_tools` collection (URLs `/tools/<name>/` unchanged); their breadcrumb says Templates |
-| `/tools/running/` | Running a tool: one folder for the tools, opening a terminal there (Git Bash, PowerShell, Mac), paths in quotes with `/`, Python/pip, private folder, common errors |
-| `/archive/` | Everything (tools, templates, the not-shared tools) grouped by the same categories, with a Type row (Tools / Templates) in the filters |
-| `/best-practices/` | Which Korean and US document applies to whom, Korea's five principles |
-| `/best-practices/teachers/` | "Teaching and grading": three course rules with copyable syllabus statements, assignments, exams, misuse, privacy, grading step by step (attendance first) and AI in grading, checklist |
-| `/best-practices/building/` | "Building tools with AI": the AI log (template to copy), a made-up class, security/privacy, accessibility and code quality check lists, before sharing |
-| `/best-practices/students/` | Five steps, deeper learning vs cognitive offloading, what to try before asking AI, five prompts to copy, AI-use note, misconduct, interview questions, checklist |
+| `/tools/running/` | Running a tool: terminal, paths, Python, common errors |
+| `/methods/` | How Aaron teaches; text and order in `_data/methods.yml` |
+| `/archive/` | Everything. Templates have a purple edge and a badge |
+| `/best-practices/` | Which Korean and US document applies to whom |
+| `/best-practices/teachers/` | Course rules, assignments, exams, misuse, privacy, grading, keeping the A+ meaningful |
+| `/best-practices/students/` | Forklift, the two studies, five steps, what an A+ is worth, prompts |
+| `/best-practices/building/` | Make a tool without code, with a working group maker |
+| `/best-practices/building/advanced/` | AI log, made-up class, security, accessibility and code quality checks |
 
-Navigation: Tools, Templates, Archive, For teachers, For students, Guidelines, Courses ↗. The two teacher pages share a tab switch. The footer links pailab.io and aaron.kr and states the licences.
+The guide pages share a sidebar (`_includes/sidebar.html`): contents built from the headings, one box for that page, the other
+guides. Pictures: `IMAGES.md`. Menu: `_data/nav.yml` (an entry with `items` is a dropdown).
 
 ## Categories and order
 
 **Run instructions and settings (Dec 2026).** Every `.py` tool page gets a standard *Open a terminal in the folder where you saved the file* step from `_includes/howto.html` (after the page's own "Download …" step; `terminal: false` turns it off). Tools with settings have a **Sample settings** button: one small file per tool in `downloads/config/`, written by `scripts/build_configs.py` from the page's `config:` (notebooks, saved as `config.json` with the `teachers` block) or from the first json block under its settings heading (`settings:` / `settings_name: attendance_classes.json` for the attendance check and final sheet). Rerun the script after changing a `config:`. `config.example.json` (every tool) stays as the optional big file.
 
-`_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term) and `when` (tags from `_data/when.yml`: start of term, every class, weekly, midterm, final, end of term, any time).
+`_data/groups.yml` lists seven categories in the order a term uses them; each tool's front matter has `group`, `order` (its place in the term, see above) and `when` (tags from `_data/when.yml`: start of term, every class, weekly, midterm, final, end of term, any time).
 
 | # | Category | When | Tools |
 |---|---|---|---|

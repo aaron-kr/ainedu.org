@@ -1,0 +1,62 @@
+{%- comment -%} Right-hand column of the guide pages. include.page = teachers / students / building / methods / running {%- endcomment -%}
+<aside class="side">
+  <details class="side-box toc"><summary>{% include t.html en="On this page" ko="이 페이지" %}</summary><ul></ul></details>
+  {%- case include.page %}
+  {%- when 'teachers' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="Only have ten minutes?" ko="10분밖에 없다면" %}</p>
+    <ol>
+      <li><a href="#rules">{% include t.html en="Pick one of the three rules" ko="세 가지 기준 중 하나 고르기" %}</a></li>
+      <li>{% include t.html en="Copy its statement into your syllabus" ko="해당 문구를 강의계획서에 복사하기" %}</li>
+      <li>{% include t.html en="Tell the class why, on day one" ko="첫날 이유를 설명하기" %}</li>
+    </ol></div>
+  <div class="side-box"><p class="side-h">{% include t.html en="Put it into practice" ko="실제로 써 보기" %}</p>
+    <ul>
+      <li><a href="{{ '/start/' | relative_url }}">{% include t.html en="A term, tool by tool" ko="도구로 보는 한 학기" %}</a></li>
+      <li><a href="{{ '/methods/' | relative_url }}">{% include t.html en="How I run my classes" ko="내가 수업하는 방법" %}</a></li>
+      <li><a href="{{ '/best-practices/students/' | relative_url }}">{% include t.html en="The page to give your students" ko="학생에게 보여 줄 페이지" %}</a></li>
+    </ul></div>
+  {%- when 'students' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="The short version" ko="짧게 말하면" %}</p>
+    <ol>
+      <li>{% include t.html en="Your course rule comes first." ko="수업의 기준이 먼저입니다." %}</li>
+      <li>{% include t.html en="Try before you ask." ko="묻기 전에 먼저 해 보세요." %}</li>
+      <li>{% include t.html en="Ask for a hint, then explain it back." ko="힌트를 받고, 내 말로 설명해 보세요." %}</li>
+      <li>{% include t.html en="Say how you used AI." ko="AI를 어떻게 썼는지 밝히세요." %}</li>
+    </ol></div>
+  <div class="side-box"><p class="side-h">{% include t.html en="Taking a class with Aaron?" ko="Aaron의 수업을 듣고 있다면" %}</p>
+    <ul>
+      <li><a href="https://courses.aaron.kr/policies/ai/">{% include t.html en="AI rules in his courses" ko="수업의 AI 사용 정책" %} ↗</a></li>
+      <li><a href="https://courses.aaron.kr/resources/how-to-get-an-a/">{% include t.html en="How to get an A" ko="A를 받는 방법" %} ↗</a></li>
+      <li><a href="https://courses.aaron.kr/policies/grades/">{% include t.html en="Grade changes" ko="성적 변경" %} ↗</a></li>
+    </ul></div>
+  {%- when 'first' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="Next, when you are ready" ko="준비가 되면" %}</p>
+    <ul>
+      <li><a href="{{ '/best-practices/building/' | relative_url }}">{% include t.html en="Make a tool without code" ko="코딩 없이 도구 만들기" %}</a></li>
+      <li><a href="{{ '/best-practices/teachers/' | relative_url }}">{% include t.html en="AI rules for your class" ko="우리 반 AI 기준 정하기" %}</a></li>
+      <li><a href="{{ '/start/' | relative_url }}?level=1">{% include t.html en="All the easy tools" ko="쉬운 도구 모두 보기" %}</a></li>
+    </ul></div>
+  {%- when 'easybuild' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="Good to know" ko="알아 두면 좋아요" %}</p>
+    <p>{% include t.html en="The book <em>요즘 교사를 위한 AI 디지털 수업 설계 가이드</em> (한빛미디어, 2025) covers the same ground in Korean, step by step, in Part 04." ko="『요즘 교사를 위한 AI 디지털 수업 설계 가이드』(한빛미디어, 2025) Part 04가 같은 내용을 단계별로 자세히 다룹니다." %}</p></div>
+  {%- when 'building' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="See it done" ko="실제 예" %}</p>
+    <ul>
+      <li><a href="https://github.com/aaron-kr/ainedu.org/blob/main/AI_LOG.md">{% include t.html en="This site’s own AI log" ko="이 사이트의 AI 작업 기록" %} ↗</a></li>
+      <li><a href="{{ '/tools/#try' | relative_url }}">{% include t.html en="The made-up class" ko="가상 학급" %}</a></li>
+      <li><a href="{{ '/tools/running/' | relative_url }}">{% include t.html en="Running a tool" ko="도구 실행하기" %}</a></li>
+    </ul></div>
+  {%- when 'methods' %}
+  <div class="side-box"><p class="side-h">{% include t.html en="Looking for the tools?" ko="도구를 찾는다면" %}</p>
+    <ul>
+      <li><a href="{{ '/start/' | relative_url }}">{% include t.html en="Start here: a term in order" ko="시작하기: 한 학기 순서대로" %}</a></li>
+      <li><a href="{{ '/templates/' | relative_url }}">{% include t.html en="Templates to copy" ko="복사해서 쓰는 템플릿" %}</a></li>
+    </ul></div>
+  <div class="side-box"><p class="side-h">{% include t.html en="Are you a student?" ko="학생이라면" %}</p>
+    <p>{% include t.html en="Your schedule, policies and materials are on" ko="강의 일정, 정책, 자료는 여기에 있습니다:" %} <a href="https://courses.aaron.kr/">courses.aaron.kr</a></p></div>
+  {%- endcase %}
+  {%- unless include.page == 'first' or include.page == 'methods' or include.page == 'running' %}
+  <nav class="side-box" aria-label="Guidelines"><p class="side-h">{% include t.html en="Guidelines" ko="지침" %}</p>
+    <ul>{% for n in site.data.nav %}{% if n.id == "guidelines" %}{% for i in n.items %}<li><a href="{{ i.url | relative_url }}"{% if page.url == i.url %} aria-current="page"{% endif %}>{% include t.html en=i.en ko=i.ko %}</a></li>{% endfor %}{% endif %}{% endfor %}</ul></nav>
+  {%- endunless %}
+</aside>

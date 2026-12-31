@@ -1,4 +1,5 @@
 # Categories, in the order a term uses them. Each tool's `group` is one of these ids.
+- { id: routine, en: Routine and paperwork, ko: 학기 운영과 서류, when_en: "Before week 1, then all term", when_ko: "개강 전부터 학기 내내", note_en: "Your rules, your inbox and the forms you need every term.", note_ko: "채점 기준, 메일함, 학기마다 필요한 서류." }
 - { id: attendance, en: Attendance, ko: 출석, when_en: "From week 1, every class", when_ko: "1주차부터 매 수업", note_en: "Step one of grading: get attendance right before anything else.", note_ko: "채점의 첫 단계입니다. 다른 것보다 출석부터 바로잡으세요." }
 - { id: classroom, en: Google Classroom, ko: 구글 클래스룸, when_en: "Weekly", when_ko: "매주", note_en: "For classes that hand in files through Google Classroom.", note_ko: "구글 클래스룸으로 파일을 받는 수업용입니다." }
 - { id: repos, en: GitHub repos, ko: GitHub 저장소, when_en: "Weekly, for code homework", when_ko: "매주, 코드 과제", note_en: "For classes that hand in work through GitHub.", note_ko: "GitHub으로 과제를 받는 수업용입니다." }

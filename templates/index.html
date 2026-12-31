@@ -14,7 +14,10 @@ permalink: /templates/
 {%- if list.size > 0 %}
 <section class="sec tight" id="{{ g.id }}" data-section><div class="wrap">
   <h2>{% include t.html en=g.en ko=g.ko %} <small class="gwhen">{% include t.html en=g.when_en ko=g.when_ko %}</small></h2>
-  <div class="cards">{% for tool in list %}{% include card.html tool=tool %}{% endfor %}</div>
+  {%- assign ready = list | where_exp: "t", "t.visible == true" %}
+  {%- assign soon = list | where_exp: "t", "t.visible != true" %}
+  {%- if ready.size > 0 %}<div class="cards">{% for tool in ready %}{% include card.html tool=tool %}{% endfor %}</div>{% endif %}
+  {%- if soon.size > 0 %}{% include soon.html list=soon %}{% endif %}
 </div></section>
 {%- endif %}
 {%- endfor %}

@@ -3,7 +3,9 @@ title: "README link counter"
 title_ko: "README 링크 세기"
 summary: "Count the links in each README, for homework that is handed in as a link."
 summary_ko: "링크로 제출하는 과제에서 README에 적힌 링크 수를 셉니다."
-order: 9
+order: 160
+visible: false
+level: 3
 group: repos
 when: [weekly]
 uses: [github]

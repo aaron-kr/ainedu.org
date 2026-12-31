@@ -3,7 +3,9 @@ title: "Peer activity and pull request check"
 title_ko: "팀 간 이슈·풀 리퀘스트 점검"
 summary: "Finds the GitHub issues and pull requests each student opened on other teams' repositories and marks each separately (o / ~ / \\). Also the pull request checker: grade issues only, PRs only, both, or either."
 summary_ko: "학생마다 다른 팀 저장소에 남긴 GitHub 이슈와 풀 리퀘스트를 찾아 각각 o / ~ / \\ 로 표시합니다. 풀 리퀘스트 점검기로도 씁니다: 이슈만, PR만, 둘 다, 둘 중 하나로 채점."
-order: 10.6
+order: 330
+visible: false
+level: 3
 group: repos
 when: [final]
 uses: [github]

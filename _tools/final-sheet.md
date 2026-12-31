@@ -3,7 +3,9 @@ title: "Final sheet"
 title_ko: "최종 성적 시트"
 summary: "One workbook per class for grading day: every class hour (settled against the school system), every homework, every test score, then points, the total out of 100 and a letter grade, in your own roster's order."
 summary_ko: "성적 입력일을 위한 수업별 통합 시트입니다. 학교 시스템과 맞춘 모든 수업 시간의 출석, 모든 과제, 모든 시험 점수, 그리고 점수 합계와 100점 환산, 등급까지 내 명단 순서대로 담습니다."
-order: 3.5
+order: 360
+visible: false
+level: 3
 group: attendance
 when: [final]
 uses: [excel]

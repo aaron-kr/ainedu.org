@@ -3,9 +3,11 @@ title: "Talk feedback app"
 title_ko: "발표 피드백 앱"
 summary: "The audience rates each talk from their phones, and every team gets a private report."
 summary_ko: "청중이 휴대전화로 발표를 평가하고, 각 팀은 비공개 보고서를 받습니다."
-order: 17
+order: 300
+visible: false
+level: 3
 group: feedback
-when: [end]
+when: [final, end]
 uses: [qr]
 status: live
 shot: feedback-app

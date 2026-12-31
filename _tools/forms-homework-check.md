@@ -3,7 +3,9 @@ title: "Forms homework check"
 title_ko: "구글 설문 과제 확인"
 summary: "Turn a term of Google Forms quiz responses into one completion table by student number: submitted, half credit, or nothing, ready to paste into the gradebook."
 summary_ko: "한 학기 동안 받은 구글 설문 퀴즈 응답을 학번별 완료 표로 정리합니다. 제출, 절반, 미제출로 표시해 성적표에 바로 붙여 넣을 수 있습니다."
-order: 4.5
+order: 110
+visible: false
+level: 3
 group: classroom
 when: [weekly, final]
 uses: [forms, excel]

@@ -14,3 +14,4 @@
 - { id: paper,     en: Paper tests,       ko: 지필 시험 }
 - { id: ai,        en: AI model,          ko: AI 모델 }
 - { id: files,     en: Term folders,      ko: 학기 폴더 }
+- { id: docs,      en: Google Docs,       ko: 구글 문서 }

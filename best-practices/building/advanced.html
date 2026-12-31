@@ -1,14 +1,15 @@
 ---
-title: Building tools with AI
+title: Building tools with AI - advanced
 description: Keep an AI log, test on a made-up class, and run security, privacy, accessibility and code quality audits before anyone else uses what you built.
-permalink: /best-practices/building/
+permalink: /best-practices/building/advanced/
 ---
 <div class="wrap head">
-  <h1>{% include t.html en="Building tools with AI" ko="AI로 도구 만들기" %}</h1>
+  <h1>{% include t.html en="Building tools with AI: advanced" ko="AI로 도구 만들기: 고급" %}</h1>
   <p class="lead">{% include t.html en="AI can write a grading script in an afternoon. Whether you can trust it is a different question. These are the habits that answered it for us." ko="AI는 채점 스크립트를 한나절이면 만듭니다. 믿고 쓸 수 있는지는 다른 문제입니다. 저희가 그 답을 찾은 습관을 정리했습니다." %}</p>
-  {% include teacher-tabs.html on="building" %}
+  <p>{% include level.html level=3 %} {% include t.html en="For people who write or run code. Never done that? <a href='../'>Make a tool without code</a> instead." ko="코드를 쓰거나 실행하는 분을 위한 내용입니다. 처음이라면 <a href='../'>코딩 없이 도구 만들기</a>를 보세요." %}</p>
 </div>
-<div class="wrap prose page">
+<div class="wrap guide-art">{% include art.html name="art-building" alt="A teacher at a workbench checks a small robot with a magnifying glass, next to a checklist" alt_ko="작업대에서 점검표를 옆에 두고 돋보기로 작은 로봇을 살펴보는 교사" %}</div>
+<div class="wrap with-side"><div class="prose page">
 <p>{% include t.html en="Everything on this site was built this way. The examples come from a semester of building an answer-sheet scanner and the tools in the archive with an AI coding assistant." ko="이 사이트의 모든 도구가 이렇게 만들어졌습니다. 예시는 한 학기 동안 AI 코딩 도우미와 답안지 채점기, 그리고 도구 모음의 도구들을 만든 경험에서 가져왔습니다." %}</p>
 
 <h2 id="ai-log">{% include t.html en="1. Keep an AI log" ko="1. AI 작업 기록(AI_LOG)을 남기세요" %}</h2>
@@ -76,4 +77,6 @@ permalink: /best-practices/building/
 <li>{% include t.html en="A licence, so others know what they may do with it. This site uses MIT for code and CC BY 4.0 for text." ko="다른 사람이 무엇을 해도 되는지 알 수 있도록 라이선스를 붙이세요. 이 사이트는 코드에 MIT, 글에 CC BY 4.0을 씁니다." %}</li>
 <li>{% include t.html en="Keep the private working copy and the public copy apart. Ours are two repositories, and a script copies a tool across only if it contains no private names, paths or course codes." ko="개인 작업본과 공개본을 분리하세요. 저희는 저장소를 둘로 나누고, 개인 이름, 경로, 강좌 코드가 없을 때만 스크립트가 도구를 공개 쪽으로 복사합니다." %}</li>
 </ul>
+</div>
+{% include sidebar.html page="building" %}
 </div>

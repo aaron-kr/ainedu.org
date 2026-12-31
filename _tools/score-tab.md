@@ -3,7 +3,9 @@ title: "Score tab"
 title_ko: "점수 탭"
 summary: "Puts per-student scores for individual work (a literature review, a paper, a talk) into a tab of the final sheet, with weights you can change, and links the FINAL tab's project column to it."
 summary_ko: "개인 과제 점수(문헌 검토, 논문, 발표)를 가중치를 바꿀 수 있는 최종 성적 시트의 탭으로 넣고, FINAL 탭의 프로젝트 열과 연결합니다."
-order: 3.6
+order: 350
+visible: false
+level: 3
 group: attendance
 when: [final]
 uses: [excel]

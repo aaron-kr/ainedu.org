@@ -1,0 +1,3 @@
+{%- comment -%} Tool / Template badge {%- endcomment -%}
+{%- if include.kind == 'template' -%}<span class="kind is-template"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1.5h6.5L13 5v9.5H3z M9.5 1.5V5H13 M5.5 8h5 M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>{% include t.html en="Template" ko="템플릿" %}</span>
+{%- else -%}<span class="kind is-tool">{% include t.html en="Tool" ko="도구" %}</span>{%- endif -%}

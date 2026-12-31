@@ -1,0 +1,7 @@
+{%- comment -%}
+  A picture that appears as soon as its file exists: put <name>.webp (or .png, .jpg) in assets/img/.
+  Until then the page shows nothing there; the local preview shows a labelled empty frame. Prompts: IMAGES.md
+{%- endcomment -%}
+{%- assign f = site.static_files | where: "basename", include.name | first -%}
+{%- if f %}<img class="art" src="{{ f.path | relative_url }}" alt="{{ include.alt | escape }}" data-alt-ko="{{ include.alt_ko | escape }}">
+{%- elsif site.preview %}<p class="art-empty">Picture <code>{{ include.name }}</code> goes here. Prompt: IMAGES.md</p>{% endif -%}

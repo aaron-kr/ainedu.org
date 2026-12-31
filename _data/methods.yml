@@ -1,0 +1,249 @@
+# The /methods/ page, in this order. Move a block to move the method.
+# tools: slugs from _tools/ · links: other sites
+- id: three-checks
+  level: 2
+  en: "Three short checks in every class"
+  ko: "수업마다 세 번의 짧은 확인"
+  why_en: "Two big tests tell me too late who is lost. Three small checks tell me the same day, and they reward arriving on time and staying to the end."
+  why_ko: "큰 시험 두 번으로는 누가 뒤처졌는지 너무 늦게 압니다. 작은 확인 세 번이면 그날 알 수 있고, 제시간에 오고 끝까지 남는 학생에게 보상이 됩니다."
+  steps:
+    - en: "<strong>Entrance ticket.</strong> A quiz on last week, in the style of Kahoot: the question is on the big screen, the phone shows only four coloured buttons. It also takes attendance."
+      ko: "<strong>입장 티켓.</strong> 지난주 내용으로 하는 카훗 방식의 퀴즈입니다. 문제는 큰 화면에, 휴대폰에는 색 버튼 네 개만 나옵니다. 출석 확인도 겸합니다."
+    - en: "<strong>Mid-class check.</strong> Did you hand in the homework? Then one question that only someone who did it can answer, and a preview of the next one."
+      ko: "<strong>수업 중간 확인.</strong> 과제를 냈는지 묻고, 직접 한 사람만 답할 수 있는 질문을 하나 하고, 다음 과제를 미리 보여 줍니다."
+    - en: "<strong>Exit ticket.</strong> One to three written questions in the last minutes: what was new, what is still unclear."
+      ko: "<strong>출구 티켓.</strong> 마지막 몇 분 동안 1~3개의 질문에 글로 답합니다. 새로 배운 것과 아직 헷갈리는 것."
+    - en: "I read the exit tickets before the next class and start with what was unclear."
+      ko: "다음 수업 전에 출구 티켓을 읽고, 헷갈렸던 내용으로 수업을 시작합니다."
+  note_en: "New for 2027. I will report here how it goes."
+  note_ko: "2027년에 새로 시작합니다. 결과는 여기에 적겠습니다."
+  tools: [live-class]
+
+- id: book-to-slides
+  level: 1
+  en: "From a book to slides"
+  ko: "책에서 슬라이드까지"
+  why_en: "Most of my lectures start from a book chapter. The slow part is getting clean text out of it, so I settled on one fixed order."
+  why_ko: "제 강의는 대부분 책의 한 장에서 시작합니다. 깨끗한 글을 뽑아내는 일이 가장 오래 걸려서 순서를 정해 두었습니다."
+  steps:
+    - en: "<strong>Get a PDF</strong> of a book I own: buy the e-book, or have a copy shop scan the paper one."
+      ko: "내가 가진 책의 <strong>PDF를 준비합니다.</strong> 전자책을 사거나, 종이책을 복사 가게에서 스캔합니다."
+    - en: "<strong>Make it text.</strong> A copy-shop scan is only pictures of pages. Text recognition (OCR) in Adobe Acrobat turns them into text I can select."
+      ko: "<strong>글자로 바꿉니다.</strong> 복사 가게의 스캔본은 쪽을 찍은 그림일 뿐입니다. Adobe Acrobat의 텍스트 인식(OCR)을 하면 선택할 수 있는 글자가 됩니다."
+    - en: "<strong>Remove the line breaks.</strong> Text copied from a PDF breaks at the end of every line. I paste it into a line break remover first."
+      ko: "<strong>줄바꿈을 지웁니다.</strong> PDF에서 복사한 글은 줄 끝마다 끊어집니다. 먼저 줄바꿈 제거 도구에 붙여넣습니다."
+    - en: "<strong>Summarise</strong> section by section, and check each summary against the page."
+      ko: "절마다 <strong>요약하고</strong>, 원래 쪽과 비교해 확인합니다."
+    - en: "<strong>Build the slides</strong> from the summary: one idea per slide, my own examples, the page number in the notes."
+      ko: "요약으로 <strong>슬라이드를 만듭니다.</strong> 한 장에 한 가지 내용, 내가 만든 예시, 메모에는 쪽 번호."
+  note_en: "Keep the PDF to yourself: the scan is for your own preparation. Cite the book on the slides, and check the publisher’s terms before you give a whole chapter to an AI tool."
+  note_ko: "PDF는 혼자만 쓰세요. 스캔본은 내 수업 준비용입니다. 슬라이드에 책의 출처를 적고, 한 장을 통째로 AI 도구에 넣기 전에 출판사 조건을 확인하세요."
+  links:
+    - { name: removelinebreaks.net, url: "https://removelinebreaks.net/" }
+
+- id: small-tasks
+  level: 1
+  en: "Small tasks that add up to the final project"
+  ko: "모이면 최종 프로젝트가 되는 작은 과제"
+  why_en: "Homework that is graded and thrown away invites copying. I try to make each task the raw material for the next one."
+  why_ko: "채점하고 버리는 과제는 베끼기 쉽습니다. 그래서 과제 하나하나가 다음 과제의 재료가 되게 합니다."
+  steps:
+    - en: "Plan backwards from the final project or portfolio."
+      ko: "최종 프로젝트나 포트폴리오에서 거꾸로 계획합니다."
+    - en: "Cut it into tasks of 10 to 30 minutes, one for each class day."
+      ko: "10~30분짜리 과제로 나누어 수업일마다 하나씩 냅니다."
+    - en: "Show on the schedule which later task uses each one."
+      ko: "각 과제가 나중에 어디에 쓰이는지 일정표에 보여 줍니다."
+    - en: "At the end students collect the pieces, choose the best, and explain what changed."
+      ko: "마지막에 학생이 결과물을 모아 가장 좋은 것을 고르고, 무엇이 달라졌는지 설명합니다."
+
+- id: completion-marks
+  level: 1
+  en: "Mark weekly homework in three signs"
+  ko: "주간 과제는 세 가지 기호로"
+  why_en: "Scoring every weekly task out of ten takes hours and changes few grades. Three signs are enough to see who is keeping up."
+  why_ko: "매주 과제를 10점 만점으로 채점하면 시간은 많이 들고 성적은 거의 바뀌지 않습니다. 누가 따라오고 있는지는 세 가지 기호면 충분합니다."
+  steps:
+    - en: "<code>o</code> done, <code>~</code> partly done or late, <code>\\</code> nothing handed in."
+      ko: "<code>o</code> 완료, <code>~</code> 일부 완료 또는 지각, <code>\\</code> 제출 없음."
+    - en: "Let a tool look for the files, then open the odd ones yourself."
+      ko: "파일은 도구로 찾고, 이상한 것은 직접 열어 봅니다."
+    - en: "Before you write <code>\\</code>, search the student’s whole folder. The work is often there under another name."
+      ko: "<code>\\</code>를 적기 전에 학생의 폴더 전체를 찾아보세요. 다른 이름으로 들어 있을 때가 많습니다."
+  tools: [forms-homework-check, repo-file-scanner, ipynb-homework-check]
+
+- id: names
+  level: 2
+  en: "Fix names in week 1"
+  ko: "이름은 1주차에 맞추기"
+  why_en: "At the end of term most lost homework is not lost. It is under a nickname, a personal account or a file called “final2”."
+  why_ko: "학기 말에 없어졌다는 과제는 대부분 없어진 것이 아닙니다. 별명, 개인 계정, 또는 ‘최종2’라는 파일로 들어 있습니다."
+  steps:
+    - en: "In week 1 or 2 everyone fills in one form: student number, GitHub name, Classroom e-mail, chat name."
+      ko: "1~2주차에 모두 설문 하나를 작성합니다: 학번, GitHub 아이디, 클래스룸 이메일, 채팅방 이름."
+    - en: "Show one file name rule and one folder layout on a slide, and again in week 14."
+      ko: "파일 이름 규칙 하나와 폴더 구조 하나를 슬라이드로 보여 주고, 14주차에 다시 보여 줍니다."
+    - en: "Match accounts to the roster while students are still in the room."
+      ko: "학생이 아직 교실에 있을 때 계정과 명단을 맞춥니다."
+  tools: [roster-form]
+
+- id: saturday
+  level: 1
+  en: "Saturday is gradebook day"
+  ko: "토요일은 성적부 정리하는 날"
+  why_en: "A gradebook that is a week behind takes an hour. One that is a term behind takes a week."
+  why_ko: "한 주 밀린 성적부는 한 시간이면 정리됩니다. 한 학기 밀리면 일주일이 걸립니다."
+  steps:
+    - en: "Every Saturday: attendance, that week’s homework, any quiz scores."
+      ko: "매주 토요일: 출석, 그 주 과제, 퀴즈 점수."
+    - en: "Write down exceptions and the reason while you still remember them."
+      ko: "예외와 이유는 기억날 때 바로 적어 둡니다."
+    - en: "Contact students who are slipping while there is still time to recover."
+      ko: "아직 만회할 시간이 있을 때 뒤처지는 학생에게 연락합니다."
+  tools: [teachers-assistant, attendance-sheet]
+
+- id: attendance
+  level: 2
+  en: "Settle attendance before grades"
+  ko: "성적보다 출석을 먼저 맞추기"
+  why_en: "I keep my own sheet and the school keeps another, and they never agree completely. Attendance disputes are the easiest ones to prevent."
+  why_ko: "내 출석부와 학교 출석부는 따로 있고, 완전히 같은 적이 없습니다. 출석에 대한 이의가 가장 쉽게 막을 수 있는 이의입니다."
+  steps:
+    - en: "Mark every class hour in one standard sheet."
+      ko: "표준 출석부 하나에 수업 시간마다 표시합니다."
+    - en: "Compare it with the school’s export around the midterm and again before grades."
+      ko: "중간고사 무렵과 성적 입력 전에 학교 자료와 비교합니다."
+    - en: "When the two differ, the mark that is not “absent” wins, and both are corrected."
+      ko: "둘이 다르면 결석이 아닌 쪽을 따르고, 양쪽을 모두 고칩니다."
+    - en: "Ask students to check their own marks during the term."
+      ko: "학기 중에 학생이 자기 출석을 직접 확인하게 합니다."
+  tools: [attendance-sheet, attendance-compare, excuse-finder]
+
+- id: paper-tests
+  level: 2
+  en: "Big tests on paper"
+  ko: "중요한 시험은 종이로"
+  why_en: "Paper is still the simplest way to know whose work it is. Scanning makes the marking quick."
+  why_ko: "누가 한 것인지 아는 가장 간단한 방법은 아직 종이입니다. 스캔하면 채점도 빨라집니다."
+  steps:
+    - en: "One standard answer sheet for every class, in several versions."
+      ko: "모든 수업에 같은 표준 답안지를 쓰고, 여러 버전을 만듭니다."
+    - en: "First instruction on the day: “Write your student number now.”"
+      ko: "시험 날 첫 안내: “지금 학번을 쓰세요.”"
+    - en: "Print from PDF only. Word layouts move between computers."
+      ko: "인쇄는 PDF로만 합니다. 워드 문서는 컴퓨터마다 모양이 달라집니다."
+    - en: "Let the scanner read the bubbles. Read the written answers yourself."
+      ko: "표기한 답은 스캐너가 읽고, 서술형 답은 직접 읽습니다."
+    - en: "Afterwards, look at which questions most people missed and teach those again."
+      ko: "시험 뒤에는 많이 틀린 문제를 찾아 다시 가르칩니다."
+  tools: [answer-sheets, snapscore-demo, grade-check]
+
+- id: own-questions
+  level: 3
+  en: "Short tests where everyone has different questions"
+  ko: "모두 문제가 다른 짧은 시험"
+  why_en: "For a ten-minute chapter test, printing takes longer than the test. On phones, each student gets their own questions and their own numbers."
+  why_ko: "10분짜리 단원 시험은 인쇄가 시험보다 오래 걸립니다. 휴대폰으로 보면 학생마다 문제와 숫자가 다릅니다."
+  steps:
+    - en: "One question on the screen, a timer on each, no going back."
+      ko: "화면에 문제 하나, 문제마다 제한 시간, 뒤로 가기 없음."
+    - en: "Leaving the page locks the test, and I decide whether to open it again."
+      ko: "화면을 벗어나면 잠기고, 다시 열어 줄지는 제가 정합니다."
+    - en: "Working is done on scratch paper and handed in."
+      ko: "풀이는 연습지에 쓰고 제출합니다."
+  note_en: "New for 2027. The first try is an ungraded “what do you already know?” quiz."
+  note_ko: "2027년에 새로 시작합니다. 처음에는 점수 없는 ‘이미 알고 있는 것’ 퀴즈로 시험합니다."
+  tools: [snaptest]
+
+- id: talk-feedback
+  level: 2
+  en: "The audience has a job during talks"
+  ko: "발표를 듣는 학생에게도 할 일을"
+  why_en: "Listening to ten talks in a row is hard when nothing is asked of you. Giving feedback keeps the room awake and gives the speakers something useful."
+  why_ko: "아무 할 일 없이 발표 열 개를 연달아 듣기는 어렵습니다. 피드백을 쓰면 듣는 학생은 집중하고, 발표자는 쓸모 있는 의견을 받습니다."
+  steps:
+    - en: "One QR code for the whole session. Students rate each talk and write one comment."
+      ko: "발표 시간 내내 QR 코드 하나를 씁니다. 발표마다 점수를 주고 한마디를 적습니다."
+    - en: "My rating counts more than the class’s, and everyone knows the split beforehand."
+      ko: "교수자의 점수가 학생 점수보다 비중이 크고, 그 비율은 미리 알려 줍니다."
+    - en: "Each team gets a private report."
+      ko: "팀마다 비공개 보고서를 받습니다."
+  tools: [feedback-app]
+
+- id: final-call
+  level: 1
+  en: "One final homework call"
+  ko: "최종 과제 안내는 한 번"
+  why_en: "“Can I still send it?” messages used to arrive while I was grading. Now there is one deadline for everything, announced in time to act on it."
+  why_ko: "채점하는 동안 ‘지금 내도 되나요?’라는 메시지가 오곤 했습니다. 이제는 모든 과제의 마감이 하나이고, 학생이 움직일 수 있을 때 미리 알립니다."
+  steps:
+    - en: "Week 14: announce it in class, by e-mail and in the chat room, with a link to the full homework list."
+      ko: "14주차: 수업, 이메일, 채팅방에서 전체 과제 목록 링크와 함께 알립니다."
+    - en: "Sunday night of the last class week: everything closes."
+      ko: "마지막 수업 주 일요일 밤: 모두 마감합니다."
+    - en: "Monday: download once and grade."
+      ko: "월요일: 한 번만 내려받아 채점합니다."
+  tools: [final-homework-call]
+
+- id: grade-questions
+  level: 1
+  en: "Answer grade questions with the record"
+  ko: "성적 문의에는 기록으로 답하기"
+  why_en: "After grades come out, many students ask for an A+. If asking worked, the A+ of everyone who earned one would mean less."
+  why_ko: "성적이 나오면 많은 학생이 A+를 부탁합니다. 부탁해서 된다면, 노력해서 받은 모든 A+의 의미가 줄어듭니다."
+  steps:
+    - en: "One written request that names the score and says why it is wrong."
+      ko: "어느 점수가 왜 틀렸는지 적은 서면 요청 한 번."
+    - en: "Recheck the whole record, not only that score. The grade can go up or down."
+      ko: "그 점수만이 아니라 전체 기록을 다시 확인합니다. 성적은 오를 수도, 내릴 수도 있습니다."
+    - en: "If the answer key was wrong, fix it for everyone."
+      ko: "정답이 틀렸다면 모두에게 고칩니다."
+    - en: "Reply with the numbers, kindly and once."
+      ko: "숫자로, 친절하게, 한 번 답합니다."
+
+- id: no-textbooks
+  level: 1
+  en: "No required textbooks"
+  ko: "필수 교재 없이"
+  why_en: "Imported engineering books cost students a lot. I would rather they spend money on hardware they can keep, if on anything."
+  why_ko: "수입 공학 교재는 학생에게 큰 부담입니다. 돈을 쓴다면 계속 쓸 수 있는 부품에 쓰는 편이 낫습니다."
+  steps:
+    - en: "Start from a free text, and list paid books as extra reading."
+      ko: "무료 교재에서 시작하고, 유료 책은 참고 도서로 적습니다."
+    - en: "Use class kits (Arduino, ESP32) in teams."
+      ko: "수업용 키트(Arduino, ESP32)를 팀별로 씁니다."
+    - en: "Practise on free simulators first."
+      ko: "무료 시뮬레이터로 먼저 연습합니다."
+  links:
+    - { name: Tinkercad, url: "https://www.tinkercad.com/" }
+    - { name: Wokwi, url: "https://wokwi.com/" }
+    - { name: Lessons in Electric Circuits, url: "https://www.allaboutcircuits.com/textbook/" }
+
+- id: overlap
+  level: 1
+  en: "Let courses share"
+  ko: "과목끼리 자료 나누기"
+  why_en: "With several courses in one term, the same lab can often serve two of them."
+  why_ko: "한 학기에 여러 과목을 맡으면 실습 하나를 두 과목에서 쓸 수 있을 때가 많습니다."
+  steps:
+    - en: "Put the schedules side by side before the term and look for the same topic."
+      ko: "학기 전에 일정표를 나란히 놓고 같은 주제를 찾습니다."
+    - en: "Prepare it once and note the overlap in both schedules."
+      ko: "한 번 준비하고 두 일정표에 겹치는 부분을 적어 둡니다."
+
+- id: archive-term
+  level: 3
+  en: "Close the term properly"
+  ko: "학기를 제대로 마무리하기"
+  why_en: "Schools can ask about a grade years later. A tidy archive answers in five minutes."
+  why_ko: "몇 년 뒤에 학교에서 성적에 대해 물을 수 있습니다. 잘 정리한 자료가 있으면 5분이면 답할 수 있습니다."
+  steps:
+    - en: "Keep every student’s work in the class folder, for as long as your school requires."
+      ko: "학생의 모든 과제를 학교가 정한 기간만큼 수업 폴더에 보관합니다."
+    - en: "Remove what can be rebuilt (caches, installed packages), then make one ZIP per class."
+      ko: "다시 만들 수 있는 것(캐시, 설치된 패키지)을 지우고 수업마다 ZIP 하나로 묶습니다."
+    - en: "Check the copy before you delete the original."
+      ko: "원본을 지우기 전에 사본을 확인합니다."
+    - en: "Delete student details from any AI notes once grades are final."
+      ko: "성적이 확정되면 AI 메모에서 학생 정보를 지웁니다."
+  tools: [pre-archive-cleanup, file-audit]

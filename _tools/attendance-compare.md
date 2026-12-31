@@ -3,7 +3,9 @@ title: "Attendance check"
 title_ko: "출석 대조"
 summary: "Compare your own attendance file with the school system's export and list every mark that does not match. Version 2 (--mode update) settles every class hour: any mark that is not absent wins, blue = change the system, red = update your sheet."
 summary_ko: "내 출석부와 학교 시스템의 출석부를 대조해 서로 다른 표시를 모두 찾아 줍니다. 버전 2(--mode update)는 수업 시간마다 최종 표시를 정합니다. 결석이 아닌 표시가 우선이며, 파랑 = 시스템 수정, 빨강 = 내 출석부 수정입니다."
-order: 3
+order: 280
+visible: true
+level: 3
 group: attendance
 when: [midterm, final]
 uses: [excel]

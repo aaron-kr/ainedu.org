@@ -1,10 +1,11 @@
 {%- assign t = include.tool -%}
-<a class="card" href="{{ t.url | relative_url }}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-status="{{ t.status }}" data-kind="{{ t.kind | default: 'tool' }}" data-uses="{{ t.uses | join: ' ' }}">
-  <img src="{{ '/assets/img/shots/' | append: t.shot | append: '.webp' | relative_url }}" width="1200" height="750" loading="lazy" alt="">
+{%- assign open = false -%}{%- if t.visible or site.preview -%}{%- assign open = true -%}{%- endif -%}
+<{% if open %}a href="{{ t.url | relative_url }}"{% else %}div{% endif %} class="card{% unless t.visible %} is-soon{% endunless %}" data-group="{{ t.group }}" data-when="{{ t.when | join: ' ' }}" data-level="{{ t.level }}" data-status="{{ t.status }}" data-kind="{{ t.kind | default: 'tool' }}" data-uses="{{ t.uses | join: ' ' }}">
+  {% if t.shot %}<img src="{{ '/assets/img/shots/' | append: t.shot | append: '.webp' | relative_url }}" width="1200" height="750" loading="lazy" alt="">{% else %}<span class="card-noshot" aria-hidden="true">{{ t.slug }}</span>{% endif %}
+  {% if t.kind == 'template' %}{% include kind.html kind="template" %}{% endif %}
   <span class="card-body">
-    {%- if include.step %}<span class="card-step">{{ include.step }}</span>{% endif %}
     <span class="card-title">{% include t.html en=t.title ko=t.title_ko %}</span>
     <span class="card-text">{% include t.html en=t.summary ko=t.summary_ko %}</span>
-    <span class="card-meta">{% for u in t.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}{% include status.html status=t.status %}{% for w in t.when %}{% assign wd = site.data.when | where: "id", w | first %}<span class="when">{% include t.html en=wd.en ko=wd.ko %}</span>{% endfor %}</span>
+    <span class="card-meta">{% include level.html level=t.level %}{% for u in t.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}{% if t.visible or t.status == 'held' %}{% include status.html status=t.status %}{% else %}<span class="status is-soon">{% include t.html en="Coming soon" ko="준비 중" %}</span>{% endif %}{% for w in t.when %}{% assign wd = site.data.when | where: "id", w | first %}<span class="when">{% include t.html en=wd.en ko=wd.ko %}</span>{% endfor %}</span>
   </span>
-</a>
+</{% if open %}a{% else %}div{% endif %}>

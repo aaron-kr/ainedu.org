@@ -3,7 +3,9 @@ title: "SQL exam grader"
 title_ko: "SQL 실기 채점"
 summary: "Runs each student's exam SQL file on a throwaway local MySQL server and scores it against your reference solution: the tables it built, the results it printed, the rows left at the end. It also counts weekly SQL homework."
 summary_ko: "학생의 실기 SQL 파일을 내 컴퓨터의 임시 MySQL 서버에서 실행하고, 만든 테이블과 출력한 결과, 마지막에 남은 데이터를 모범 답안과 비교해 채점합니다. 주별 SQL 과제 개수도 셉니다."
-order: 14.5
+order: 250
+visible: false
+level: 3
 group: exams
 when: [midterm, final, weekly]
 uses: [sql]
