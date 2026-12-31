@@ -59,4 +59,5 @@
   <nav class="side-box" aria-label="Guidelines"><p class="side-h">{% include t.html en="Guidelines" ko="지침" %}</p>
     <ul>{% for n in site.data.nav %}{% if n.id == "guidelines" %}{% for i in n.items %}<li><a href="{{ i.url | relative_url }}"{% if page.url == i.url %} aria-current="page"{% endif %}>{% include t.html en=i.en ko=i.ko %}</a></li>{% endfor %}{% endif %}{% endfor %}</ul></nav>
   {%- endunless %}
+  {% include report.html %}
 </aside>

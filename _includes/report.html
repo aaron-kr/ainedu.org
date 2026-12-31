@@ -1,0 +1,15 @@
+{%- comment -%} "Report a mistake" box: last in the sidebar, or above the footer on pages without one (_layouts/default.html).
+  Opens a GitHub issue form (.github/ISSUE_TEMPLATE) with the page filled in; site.js adds any text the reader has selected. {%- endcomment -%}
+{%- capture q %}&amp;page={{ page.url | absolute_url | url_encode }}&amp;title={% endcapture -%}
+{%- assign name = page.title | default: "Home" | strip_html -%}
+{%- assign t1 = "[번역] " | append: name | url_encode -%}
+{%- assign t2 = "[문제] " | append: name | url_encode -%}
+{%- assign new = "https://github.com/aaron-kr/ainedu.org/issues/new?template=" -%}
+<div class="report{% if include.wide %} wrap report-wide{% endif %}">
+  <p class="report-h">{% include t.html en="Spotted a mistake?" ko="틀린 곳을 찾았나요?" %}</p>
+  <div class="report-go">
+    <a data-report href="{{ new }}translation.yml{{ q }}{{ t1 }}" target="_blank" rel="noopener"><span aria-hidden="true">가</span>{% include t.html en="Report a translation error" ko="번역 오류 알리기" %}</a>
+    <a data-report href="{{ new }}problem.yml{{ q }}{{ t2 }}" target="_blank" rel="noopener"><span aria-hidden="true">!</span>{% include t.html en="Report another problem" ko="다른 문제 알리기" %}</a>
+  </div>
+  <p class="report-n">{% include t.html en="Select the sentence first and it is copied in for you. Needs a GitHub account. Reports are public." ko="문장을 먼저 선택하면 자동으로 입력됩니다. GitHub 계정이 필요하며, 내용은 누구나 볼 수 있습니다." %}</p>
+</div>

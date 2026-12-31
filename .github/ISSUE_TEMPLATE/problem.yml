@@ -1,0 +1,21 @@
+name: 다른 문제 / Another problem
+description: 안 열리는 링크, 틀린 내용, 깨진 화면 등 / A broken link, a wrong fact, a page that looks broken
+title: "[문제] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "누구나 볼 수 있는 글입니다. 이름, 학번, 연락처는 쓰지 마세요. / This is public. Please leave out names, student numbers and contact details."
+  - type: input
+    id: page
+    attributes:
+      label: 페이지 주소 / Page
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 무엇이 문제인가요? / What is wrong?
+      description: 한국어나 영어로 쓰세요. 화면 사진을 붙여도 됩니다. / Korean or English. A screenshot helps.
+    validations:
+      required: true

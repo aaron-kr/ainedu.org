@@ -53,6 +53,9 @@ d.dataset.theme=g('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?
 </header>
 <main id="main">
 {{ content }}
+{%- unless content contains '<aside class="side">' %}
+{% include report.html wide=true %}
+{%- endunless %}
 </main>
 <footer class="foot">
   <div class="wrap foot-in">

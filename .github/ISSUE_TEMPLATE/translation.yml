@@ -1,0 +1,26 @@
+name: 번역 오류 / Translation error
+description: 어색하거나 틀린 한국어 문장을 알려 주세요. / Tell me about Korean that is wrong or sounds unnatural.
+title: "[번역] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: "누구나 볼 수 있는 글입니다. 이름, 학번, 연락처는 쓰지 마세요. / This is public. Please leave out names, student numbers and contact details."
+  - type: input
+    id: page
+    attributes:
+      label: 페이지 주소 / Page
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 이상한 문장 / The sentence that is wrong
+      description: 페이지에서 복사해서 붙여 넣으세요. / Copy it from the page.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: 더 자연스러운 문장 / How you would say it
+      description: 몰라도 괜찮습니다. 비워 두세요. / Leave this empty if you are not sure.

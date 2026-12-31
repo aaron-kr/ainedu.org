@@ -556,3 +556,9 @@ yet; the form script has not been run in a Google account.
 - Checked: public and preview builds, every internal link and anchor, pages in Chrome in both languages, one at phone width, the group maker with two absent pupils.
 
 **Not checked:** the Korean (written by the AI); the prompts on the two easy pages, which nobody has run yet; screen readers. The Methods page was written from notes, so Aaron has to confirm it describes what he does.
+
+## Report a mistake box - 2027-01-01
+
+- Asked: a link to GitHub Issues so students reading the Korean can report translation errors or other problems, in a different style from the yellow links.
+- Done: grey dashed box with two buttons, last in the sidebar or above the footer (`_includes/report.html`). It opens an issue form with the page, title and any selected sentence filled in (`.github/ISSUE_TEMPLATE/`). Labels: `translation`, `bug`.
+- **Not checked:** submitting a real report from a student account.

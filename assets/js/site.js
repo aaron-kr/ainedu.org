@@ -49,6 +49,15 @@
     }, { rootMargin: '-15% 0px -70% 0px' });
     for (var k in links) seen.observe(document.getElementById(k));
   });
+  // Report links: carry over the sentence the reader selected (read before the click clears it)
+  document.querySelectorAll('[data-report]').forEach(function (a) {
+    var base = a.href;
+    function fill() {
+      var s = String(getSelection()).trim().slice(0, 500);
+      a.href = base + (s ? '&wrong=' + encodeURIComponent(s) : '');
+    }
+    a.addEventListener('pointerdown', fill); a.addEventListener('focus', fill);
+  });
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).innerText.trim()).then(function () {
