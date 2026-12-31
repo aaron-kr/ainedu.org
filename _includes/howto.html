@@ -3,14 +3,16 @@
   Front matter: needs (one line), howto_first (steps before the standard ones),
   howto (steps after them), howto_out (where the results are). A page with
   `config:` gets the three standard notebook steps between howto_first and howto.
+  The Korean text is in `ko:`, with the same number of steps.
   Steps are Markdown; write site links as ](~/tools/...).
 {%- endcomment -%}
 {%- assign p = include.page -%}
+{%- assign ko = p.ko -%}
 {%- assign basel = site.baseurl | prepend: '](' | append: '/' -%}
 <section class="howto" id="how-to-use" aria-labelledby="howto-h">
   <h2 id="howto-h">{% include t.html en="How to use it" ko="사용 방법" %}</h2>
   {%- if p.needs %}
-  <p class="howto-needs"><strong>{% include t.html en="You need:" ko="필요한 것:" %}</strong> {{ p.needs | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  <p class="howto-needs"><strong>{% include t.html en="You need:" ko="필요한 것:" %}</strong> <span class="lang-en">{{ p.needs | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="lang-ko" lang="ko">{{ ko.needs | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></p>
   {%- endif %}
   {%- assign ext0 = p.file | split: '.' | last -%}
   {%- assign termstep = false -%}{%- if ext0 == 'py' and p.terminal != false -%}{%- assign termstep = true -%}{%- endif -%}
@@ -23,7 +25,9 @@ cd ~/Downloads                  # Mac, Linux</code></pre>
   {%- assign termdone = false -%}
   <ol>
     {%- for s in p.howto_first %}
-    <li>{{ s | replace: '](~/', basel | markdownify }}</li>
+    {%- assign sk = ko.howto_first[forloop.index0] -%}
+    {%- capture li -%}<li><div class="lang-en">{{ s | replace: '](~/', basel | markdownify }}</div><div class="lang-ko" lang="ko">{{ sk | replace: '](~/', basel | markdownify }}</div></li>{%- endcapture -%}
+    {{ li }}
     {%- endfor %}
     {%- if p.config %}
     {%- assign ext_stem = p.file | split: '.' | first -%}
@@ -32,17 +36,19 @@ cd ~/Downloads                  # Mac, Linux</code></pre>
     <li><p>{% include t.html en="Open the notebook in VS Code or Jupyter and choose <strong>Run All</strong>." ko="VS Code나 Jupyter에서 노트북을 열고 <strong>모두 실행</strong>을 누르세요." %}</p></li>
     {%- endif %}
     {%- for s in p.howto %}
+    {%- assign sk = ko.howto[forloop.index0] -%}
+    {%- capture li -%}<li><div class="lang-en">{{ s | replace: '](~/', basel | markdownify }}</div><div class="lang-ko" lang="ko">{{ sk | replace: '](~/', basel | markdownify }}</div></li>{%- endcapture -%}
     {%- if termstep and termdone == false and forloop.first and s contains 'ownload' %}
-    <li>{{ s | replace: '](~/', basel | markdownify }}</li>{{ term }}{% assign termdone = true %}
+    {{ li }}{{ term }}{% assign termdone = true %}
     {%- else %}
     {%- if termstep and termdone == false %}{{ term }}{% assign termdone = true %}{% endif %}
-    <li>{{ s | replace: '](~/', basel | markdownify }}</li>
+    {{ li }}
     {%- endif %}
     {%- endfor %}
     {%- if termstep and termdone == false %}{{ term }}{% endif %}
   </ol>
   {%- if p.howto_out %}
-  <p class="howto-out"><strong>{% include t.html en="Results:" ko="결과:" %}</strong> {{ p.howto_out | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  <p class="howto-out"><strong>{% include t.html en="Results:" ko="결과:" %}</strong> <span class="lang-en">{{ p.howto_out | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="lang-ko" lang="ko">{{ ko.howto_out | replace: '](~/', basel | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></p>
   {%- endif %}
   {%- assign ext = p.file | split: '.' | last -%}
   {%- assign records = false -%}

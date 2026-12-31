@@ -526,3 +526,22 @@ yet; the form script has not been run in a Google account.
 - Asked: point teachers to the Teacher's Assistant template as the first step.
 - Done: one line under "Where do you want to start?" linking `github.com/aaron-kr/teachers-assistant` (English + Korean).
 - Checked: site build.
+
+## File audit — 2026-12-31
+
+- Asked: a duplicate checker / file auditor that is straightforward and easy to use.
+- Done: new tool page and download *File audit* in Archiving (`scan`, `move`, `undo`, `compare`); picture from a made-up folder (`scripts/shot_file_audit.py`).
+- Checked: tests on made-up folders (Korean names, very long paths, hard links, a list saved by Excel in Korean encoding, marking every copy), a scan of a real folder, site build, the page in a browser.
+**Not checked:** Mac; OneDrive; `move` on real files.
+
+## Every tool page in Korean, and all downloads up to date — 2026-12-31
+
+**Tool(s) used:** Claude Code (Opus 5.6) in VS Code, headless Chrome.
+
+- Asked: the tools here and in the private repo must be the same latest copies, and every page must have English and Korean.
+- Done: Korean text for all 35 tool and template pages (steps, needs, limits, results, run figures, picture descriptions and the whole page text). Until now only the title and summary were in Korean. Both languages live in one file; see *Tool pages in two languages* in `SITE-DESIGN.md`. New `scripts/check_languages.py` finds pages where they differ.
+- Done: all tools exported again. `attendance_compare.py` (`overrides`) and `final_sheet.py` (colours for the absence count, stale automatic notes no longer return on a rebuild) were behind; both are described on their pages.
+- Fixed on the way: links inside the page text of three tools did not work (`~/tools/…`); a row had fallen out of the settings table of the attendance check; the clean-up page said the plan file is next to the term folder, but it is in the private folder.
+- Checked: site build; every tool page for broken links, repeated IDs and equal structure; two pages in both languages in a browser; the exported attendance check and final sheet on the made-up class.
+
+**Not checked:** nobody has proofread the Korean yet. The AI wrote it.

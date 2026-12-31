@@ -1,7 +1,14 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Korean: front matter `ko:` holds the Korean needs, steps, limits and labels (same order as the English).
+  In the page text, `<!-- ko -->` starts Korean, `<!-- en -->` goes back to English, `<!-- all -->` is for both.
+{%- endcomment -%}
 {%- assign p = page -%}
+{%- assign ko = page.ko -%}
+{%- assign homelink = site.baseurl | prepend: 'href="' | append: '/' -%}
+{%- assign text = content | replace: 'href="~/', homelink -%}
 <article class="wrap tool">
   <p class="crumb">{% if p.kind == 'template' %}<a href="{{ '/templates/' | relative_url }}">{% include t.html en="Templates" ko="템플릿" %}</a>{% else %}<a href="{{ '/tools/' | relative_url }}">{% include t.html en="Tools" ko="도구" %}</a>{% endif %}</p>
   <h1>{% include t.html en=p.title ko=p.title_ko %}</h1>
@@ -9,8 +16,8 @@ layout: default
   {%- if p.run_stats %}
   <div class="runstats">
     <span class="runstats-k">{% include t.html en="Example run" ko="실제 실행 예" %}</span>
-    <ul>{% for s in p.run_stats %}<li><b>{{ s.n }}</b>{{ s.label }}</li>{% endfor %}</ul>
-    {%- if p.run_note %}<span class="runstats-note">{{ p.run_note }}</span>{% endif %}
+    <ul>{% for s in p.run_stats %}{% assign sl = ko.run_labels[forloop.index0] %}<li><b>{{ s.n }}</b>{% include t.html en=s.label ko=sl %}</li>{% endfor %}</ul>
+    {%- if p.run_note %}<span class="runstats-note">{% include t.html en=p.run_note ko=ko.run_note %}</span>{% endif %}
   </div>
   {%- endif %}
   <div class="actions">
@@ -19,19 +26,25 @@ layout: default
     {%- assign sfile = p.settings -%}{%- assign sname = p.settings_name | default: 'config.json' -%}
     {%- if p.config and sfile == nil -%}{%- assign sfile = p.file | split: '.' | first | append: '.json' -%}{%- endif -%}
     {%- if sfile %}<a class="btn ghost" href="{{ '/downloads/config/' | append: sfile | relative_url }}" download="{{ sname }}" title="{{ sname }}">{% include t.html en="Sample settings" ko="설정 예시" %}</a>{% endif %}
-    {%- if p.link %}<a class="btn" href="{{ p.link }}">{{ p.link_label | default: "Open it" }} <span aria-hidden="true">↗</span></a>{% endif %}
+    {%- if p.link %}<a class="btn" href="{{ p.link }}">{% assign ll = p.link_label | default: "Open it" %}{% assign llk = ko.link_label | default: "열기" %}{% include t.html en=ll ko=llk %} <span aria-hidden="true">↗</span></a>{% endif %}
     {% unless p.status == 'ready' %}{% include status.html status=p.status %}{% endunless %}
     {%- if p.uses %}<span class="uses-row"><span class="uses-k">{% include t.html en="Works with" ko="함께 쓰는 곳" %}</span>{% for u in p.uses %}{% assign ud = site.data.uses | where: "id", u | first %}<span class="uses">{% include t.html en=ud.en ko=ud.ko %}</span>{% endfor %}</span>{% endif %}
   </div>
   {%- if p.shot %}
   <figure class="shot">
-    <img src="{{ '/assets/img/shots/' | append: p.shot | append: '.webp' | relative_url }}" width="1200" height="750" alt="{{ p.shot_alt | escape }}">
+    <img src="{{ '/assets/img/shots/' | append: p.shot | append: '.webp' | relative_url }}" width="1200" height="750" alt="{{ p.shot_alt | escape }}" data-alt-ko="{{ ko.shot_alt | escape }}">
     <figcaption>{% if p.shot_kind == 'illustration' %}{% include t.html en="An illustration with made-up data, not a screenshot." ko="가상 데이터로 만든 설명용 그림이며 실제 화면이 아닙니다." %}{% elsif p.shot_kind == 'file' %}{% include t.html en="The files themselves, as they print." ko="인쇄되는 파일 그대로입니다." %}{% elsif p.shot_kind == 'live' %}{% include t.html en="The live page." ko="실제 페이지 화면입니다." %}{% else %}{% include t.html en="What the tool printed when run on the made-up class." ko="가상 학급으로 실행했을 때의 실제 출력입니다." %}{% endif %}</figcaption>
   </figure>
   {%- endif %}
   <div class="prose">
   {%- unless p.status == 'held' %}{% include howto.html page=p %}{% endunless %}
-  {{ content }}
+  {%- if text contains '<!-- ko -->' %}
+  <div class="lang-en">
+  {{ text | replace: '<!-- ko -->', '</div><div class="lang-ko" lang="ko">' | replace: '<!-- en -->', '</div><div class="lang-en">' | replace: '<!-- all -->', '</div><div>' }}
+  </div>
+  {%- else %}
+  {{ text }}
+  {%- endif %}
   {%- if p.config %}
   <h2 id="settings">{% include t.html en="Settings" ko="설정" %}</h2>
   <p>{% include t.html en="Put this section in your <code>config.json</code>, with your own folders and names." ko="<code>config.json</code>에 아래 항목을 넣고 폴더와 이름을 바꾸세요." %}</p>
@@ -39,7 +52,7 @@ layout: default
   {%- endif %}
   {%- if p.limits %}
   <h2>{% include t.html en="What it cannot tell you" ko="한계" %}</h2>
-  <ul>{% for l in p.limits %}<li>{{ l | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+  <ul>{% for l in p.limits %}{% assign lk = ko.limits[forloop.index0] | markdownify | remove: '<p>' | remove: '</p>' | strip %}{% assign le = l | markdownify | remove: '<p>' | remove: '</p>' | strip %}<li>{% include t.html en=le ko=lk %}</li>{% endfor %}</ul>
   {%- endif %}
   </div>
 </article>

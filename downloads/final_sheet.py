@@ -332,6 +332,9 @@ LEGEND = ('attendance: red / absent, yellow x late, blue e excused, purple â—† Â
 HW_NONE = 'FBCFE8'                                                              # \ not turned in
 HW_ACC = 'FEF08A'                                                               # | accepted, nothing done
 ZERO = ('DC2626', 'FFFFFF')                                                     # a test score of 0
+ABS_BANDS = [('>=12', 'EF4444', {'bold': True, 'color': 'FFFFFF'}),             # absent hours: F line (bright red, bold)
+             ('>10', 'F87171', None),                                           # 11: darker red
+             ('>5', 'FBCFE8', None)]                                            # 6-10: light pink
 
 def mark_change(c, col):
     """Show a change marker on an attendance cell without using its background."""
@@ -380,6 +383,12 @@ def style_sheet(ws):
         a, b = CL(L_['att'][0]), CL(L_['att'][-1]); rng = f'{a}{r0}:{b}{r1}'
         for mark, rgb in CF_ATT.items():
             ws.conditional_formatting.add(rng, FormulaRule(formula=[f'{a}{r0}="{mark}"'], fill=fill(rgb), stopIfTrue=True))
+    # absence count (hours): over 5 pink, over 10 darker red, 12+ bold bright red (the F line at 25% of 45 hours)
+    for j in [j for j, lab in L_['lab'].items() if lab == 'Abs']:
+        a = f'{CL(j)}{r0}'
+        for cond, bg, font in ABS_BANDS:
+            ws.conditional_formatting.add(f'{a}:{CL(j)}{r1}', FormulaRule(
+                formula=[f'AND(ISNUMBER({a}),{a}{cond})'], fill=fill(bg), font=font and Font(**font), stopIfTrue=True))
     # homework not turned in, and test scores of 0
     for j in L_['hw']:
         a = f'{CL(j)}{r0}'
@@ -786,6 +795,7 @@ def rebuild(cls, folder):
             ov = wo.cell(ro, jo).value; nv = wn.cell(rr, j).value
             if ov in (None, '') or is_formula(ov): continue
             typed_over = is_formula(nv) or (nv in (None, '') and s(wn.cell(5, j).value) != 'A')   # typed over a formula, or into a cell we leave blank
+            if lab == 'Note': typed_over = False                  # the note is merged below: stale automatic notes must not come back
             if lab in TYPED or grp in typed_tests or typed_over or (lab in fin.get('keep_cols', {}) and nv in (None, '')):
                 if s(ov) != s(nv): wn.cell(rr, j).value = ov; kept += 1
             elif lab == 'Note':                                   # your own words in the note stay

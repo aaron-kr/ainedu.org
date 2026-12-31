@@ -23,8 +23,29 @@ howto:
     Let it grade the 17 made-up answer sheets.
   - |
     Fix the sheets it marks as unsure. Reloading the page starts again.
+ko:
+  shot_alt: |-
+    가상 답안지 목록이 있는 SnapScore 채점 페이지
+  link_label: |-
+    체험판 열기
+  needs: |
+    웹 브라우저. 설치도 업로드도 없습니다.
+  howto:
+    - |
+      체험판을 열고(위 버튼) 정답표를 고르세요.
+    - |
+      가상 답안지 17장을 채점하게 하세요.
+    - |
+      확실하지 않다고 표시한 답안지를 고치세요. 페이지를 새로 고치면 처음부터 다시 시작합니다.
 ---
 ## About it
 Everything runs in your browser. Nothing is uploaded or saved, and reloading the page starts again.
 
 SnapScore is a separate project and is still being developed.
+
+<!-- ko -->
+
+## 소개
+모든 작업은 브라우저 안에서 이루어집니다. 업로드하거나 저장하는 것이 없으며, 페이지를 새로 고치면 처음부터 다시 시작합니다.
+
+SnapScore는 별도 프로젝트이며 아직 개발 중입니다.

@@ -3,8 +3,16 @@
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   document.getElementById('lang').addEventListener('click', function () {
     var l = d.dataset.lang === 'ko' ? 'en' : 'ko';
-    d.dataset.lang = l; d.lang = l; save('lang', l);
+    d.dataset.lang = l; d.lang = l; save('lang', l); alts();
   });
+  // Picture descriptions: an alt text cannot hold both languages, so swap it
+  function alts() {
+    document.querySelectorAll('img[data-alt-ko]').forEach(function (i) {
+      if (!i.dataset.altEn) i.dataset.altEn = i.alt;
+      i.alt = (d.dataset.lang === 'ko' && i.dataset.altKo) || i.dataset.altEn;
+    });
+  }
+  alts();
   document.getElementById('theme').addEventListener('click', function () {
     var t = d.dataset.theme === 'dark' ? 'light' : 'dark';
     d.dataset.theme = t; save('theme', t);

@@ -58,6 +58,37 @@ run_stats:
   - { n: "40", label: "assignments" }
   - { n: "168", label: "minutes, every file saved" }
 run_note: "One real term with \"save_files\": true, December 2026: 168 minutes for the first full run. Later runs skip what is already saved."
+ko:
+  shot_alt: |-
+    가상 학생들의 3주간 제출 표시를 보여 주는 설명용 표 그림
+  run_note: |-
+    2026년 12월, `"save_files": true`로 실행한 실제 한 학기: 첫 전체 실행에 168분. 다음부터는 이미 저장한 파일을 건너뜁니다.
+  run_labels:
+    - "수업"
+    - "학생"
+    - "과제"
+    - "분, 모든 파일 저장"
+  needs: |
+    Python 3, `pip install google-api-python-client google-auth-oauthlib requests pillow pdf2image`, 그리고 무료 Google Cloud 로그인 설정(한 번만, 노트북에 설명).
+  howto_out: |
+    `ainedu-private/out/classroom/`, 또는 `output_path`를 정한 수업은 `<output_path>/_classroom`.
+  howto_first:
+    - |
+      **처음 한 번만:** 노트북의 첫 부분을 따라 Classroom과 Drive API를 켠 Google Cloud 프로젝트를 만들고, *데스크톱 앱* 로그인 파일을 비공개 폴더(2단계에서 만듦)에 `credentials.json`으로 저장하세요.
+  howto:
+    - |
+      수업마다 클래스룸 주소(`classroom.google.com/c/<ID>`)의 ID를 설정에 복사하세요. 파일 자체도 받으려면 `"save_files": true`로 바꾸세요.
+    - |
+      처음 실행하면 브라우저에 구글 로그인이 열립니다. 나오는 권한을 **모두** 허용하세요. 오래 걸리면 멈췄다가 다시 시작해도 되며, 이미 저장한 파일은 건너뜁니다.
+    - |
+      수업별 CSV와, 과제별로 정리된 그림이나 파일을 여세요.
+  limits:
+    - |
+      파일 이름의 학번은 학교 이메일 주소에서 가져옵니다. 개인 Gmail로 들어온 학생은 표시 이름만 나옵니다.
+    - |
+      표시 이름이 같은 두 학생은 서로의 파일을 덮어씁니다.
+    - |
+      `o`는 파일이 첨부되었다는 뜻일 뿐입니다.
 ---
 ## Use it when
 You collect weekly work in Google Classroom and are tired of opening files one at a time.
@@ -78,3 +109,25 @@ While your Google app is in "Testing", Google ends the sign-in after 7 days, so 
 Pictures are saved with student names. Keep the output in your private folder and delete it when grading is over.
 
 <div class="note"><p>Only the setup steps of this shared copy have been tested. The original was used in real classes.</p></div>
+
+<!-- ko -->
+
+## 이럴 때 쓰세요
+구글 클래스룸으로 매주 과제를 받고, 파일을 하나씩 여는 데 지쳤을 때 씁니다.
+
+## 결과물
+- 첨부 파일마다 첫 쪽을 그림으로 저장해 수업과 과제별로 정리
+- 수업마다 누가 냈고, 안 냈고, 다른 종류의 파일을 냈는지 보여 주는 CSV
+- `"save_files": true`면 제출 파일 자체를 `학번_이름_<원래 이름>`으로 저장(구글 문서는 PDF, 시트는 XLSX). 파일 이름이 `IMG_2041.jpg`여도 클래스룸이 누가 냈는지 알고 있으므로 그림에서 읽어 낼 것이 없습니다.
+- 과제 폴더마다 `_instructions.md`(내 안내문, 마감일, 자료)와 `_submissions.csv`(학생별 제출 시각, 클래스룸의 지각 여부). [노트북 과제 확인](../ipynb-homework-check/)이 이 제출 시각을 읽습니다.
+
+## 여러 수업을 한 번에
+수업마다 항목을 하나씩 만들거나, 위의 두 번째 항목처럼 한 항목의 값을 `id`와 같은 순서의 목록으로 쓰세요. 값이 하나인 필드(`expected_types: []`, `weekly: false`)는 모든 수업에 적용됩니다. `output_path`를 쓰면 결과가 비공개 폴더 대신 `<output_path>/_classroom`에 저장됩니다.
+
+## 다시 로그인하기
+구글 앱이 "테스트" 상태면 로그인이 7일 뒤에 끝나므로 가끔 다시 로그인해야 합니다. 권한이 없다는 경고가 나오면 비공개 폴더의 `token.json`을 지우고, 모든 칸을 선택해 다시 로그인하세요.
+
+## 파일을 안전하게
+그림은 학생 이름으로 저장됩니다. 결과는 비공개 폴더에 두고 채점이 끝나면 지우세요.
+
+<div class="note"><p>이 공유본은 설정 단계만 시험했습니다. 원본은 실제 수업에서 썼습니다.</p></div>

@@ -138,3 +138,5 @@ details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:point
 .runstats ul{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;list-style:none;margin:0;padding:0}
 .runstats li{color:var(--text);font-size:.98rem}.runstats b{font-size:1.4rem;font-weight:700;color:var(--teal);margin-right:.3rem;font-variant-numeric:tabular-nums}
 .runstats-note{flex-basis:100%;font-size:.85rem;color:var(--text);opacity:.85}
+/* short names in the first column of a table stay in one piece */
+.prose td:first-child code{overflow-wrap:normal;word-break:normal}

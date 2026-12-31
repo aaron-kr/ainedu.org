@@ -38,6 +38,24 @@ howto:
     Open the CSV for each class: one row per student, one column per week.
 howto_out: |
   `ainedu-private/out/`
+ko:
+  shot_alt: |-
+    가상 학생 8명의 표. 4주간의 주차별 표시와 8점 만점 합계가 있습니다.
+  needs: |
+    Python 3. 더 설치할 것은 없습니다.
+  howto_out: |
+    `ainedu-private/out/`
+  howto_first:
+    - |
+      수업의 저장소를 한 폴더에 내려받으세요. GitHub Classroom의 **Download** 버튼이나 `gh classroom clone student-repos`를 쓰면 됩니다.
+  howto:
+    - |
+      수업별 CSV를 여세요. 학생마다 한 줄, 주차마다 한 열입니다.
+  limits:
+    - |
+      파일 이름만 비교합니다. 아무도 손대지 않은 시작 저장소도 `o`를 받을 수 있습니다.
+    - |
+      교사 저장소에 파일이 없는 주는 모두 `?`로 표시됩니다.
 ---
 ## Use it when
 You download every student's repo each week and want one table for the whole class.
@@ -57,3 +75,24 @@ It compares the file names in each student repo with the files in your own teach
 
 ## Read it like this
 In the picture, `demo-fir` has one good week and three empty ones. That is a student to contact, not only a mark to record.
+
+<!-- ko -->
+
+## 이럴 때 쓰세요
+매주 모든 학생의 저장소를 내려받고, 반 전체를 표 하나로 보고 싶을 때 씁니다.
+
+각 학생 저장소의 파일 이름을 그 주의 교사 저장소 파일과 비교합니다.
+
+| 표시 | 점수 | 뜻 |
+|---|---|---|
+| `o` | 2 | 파일의 80% 이상이 있음 |
+| `~` | 1 | 50%–79% |
+| `\` | 0 | 50% 미만이거나 저장소가 없음 |
+
+## 결과물
+- 수업마다 CSV 하나, 주차마다 열 하나
+- 명단에 없는 아이디의 저장소 목록과 가장 비슷한 아이디. 가상 학급에서는 `demo-cedar`를 잘못 친 `demo-ceder`를 찾아냅니다.
+- 내려받지 못한 저장소 목록
+
+## 이렇게 읽으세요
+그림에서 `demo-fir`는 한 주만 잘했고 세 주는 비어 있습니다. 점수만 기록할 것이 아니라 연락해 볼 학생입니다.

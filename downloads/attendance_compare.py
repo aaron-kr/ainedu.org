@@ -638,6 +638,10 @@ def update_absences(cls, folder):
         for d in dates:
             sp = sys_periods(cfg['system_format'], b_st['raw'].get(d, '') if b_st else '', n)
             mp = my_periods(mine_by_date.get(d, []), n)
+            ov = (cfg.get('overrides') or {}).get(sid, {}).get(d)   # "overrides": {"<학번>": {"09-02": "x"}} or "x.x" per hour
+            if ov:
+                one = lambda ch: to_status(ch, SYMBOLS['mine'])
+                mp = [one(ch) for ch in ov][:n] if len(ov) == n else my_periods([one(ov)], n)
             for h in range(n):
                 if not taken[d]:                                   # the system has no attendance at all that day
                     f, col = (mp[h] if mp[h] != 'N' else 'P'), 'grey'

@@ -34,6 +34,26 @@ howto:
     Read the lowest scores first: a low score means *read this one*.
 howto_out: |
   `ainedu-private/out/`
+ko:
+  shot_alt: |-
+    가상 학생 6명의 30점 만점 점수와 평균, 최저, 최고 점수
+  needs: |
+    Python 3. 더 설치할 것은 없습니다.
+  howto_out: |
+    `ainedu-private/out/`
+  howto_first:
+    - |
+      수업의 저장소를 한 폴더에 내려받으세요. GitHub Classroom의 **Download** 버튼이나 `gh classroom clone student-repos`를 쓰면 됩니다.
+    - |
+      비공개 폴더에 `php_roster.tsv`(아이디와 이름)를 만들고, 코드의 파일 이름과 기능 목록을 과제에 맞게 바꾸세요.
+  howto:
+    - |
+      가장 낮은 점수부터 읽으세요. 낮은 점수는 *이것을 읽어 보라*는 뜻입니다.
+  limits:
+    - |
+      방법이 다른 올바른 답이 기준 답안을 베낀 것보다 낮은 점수를 받습니다.
+    - |
+      `final` 모드에서는 서술형 답이 있기만 하면 교사가 읽기 전까지 만점입니다.
 ---
 ## Use it when
 A large class wrote the same few files and you want to know which ones to read first.
@@ -45,3 +65,16 @@ In the made-up class, `demo-elm` wrote one file in a different way. Its similari
 
 ## Make it fit your task
 The file names and features are set in the code for one course. Change them for yours.
+
+<!-- ko -->
+
+## 이럴 때 쓰세요
+학생이 많은 수업에서 모두 같은 파일 몇 개를 작성했고, 무엇부터 읽어야 할지 알고 싶을 때 씁니다.
+
+두 가지를 섞어 봅니다. 글자가 얼마나 비슷한지와, 있어야 할 기능이 있는지입니다.
+
+## 이렇게 읽으세요
+가상 학급에서 `demo-elm`은 파일 하나를 다른 방식으로 썼습니다. 유사도가 0.45뿐이라 2점을 잃었지만, 코드의 반복문은 아무 문제가 없습니다. **낮은 점수는 "읽어 보라"는 뜻이지 "잘못했다"는 뜻이 아닙니다.**
+
+## 과제에 맞게 바꾸기
+파일 이름과 기능 목록은 한 과목에 맞춰 코드에 들어 있습니다. 내 과제에 맞게 바꾸세요.

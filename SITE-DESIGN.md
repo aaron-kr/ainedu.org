@@ -151,6 +151,15 @@ Choices behind it, from five real end-of-term sheets:
 
 `sheet_copy` in the tool's front matter maps `2h`, `3h`, `4h` to public, blank Google Sheets copies of the templates in the owner's Drive ("anyone with the link can view"). The page's hour buttons switch the **Make a copy** link (`docs.google.com/spreadsheets/d/<ID>/copy`) and the download. After changing the generator, replace those three sheets' contents too (same file IDs), or the copy button hands out the old version.
 
+## Tool pages in two languages
+
+Each `_tools/*.md` file holds both languages. Change both together.
+
+- Front matter: the English fields, then a `ko:` block with the Korean ones (`needs`, `howto_first`, `howto`, `howto_out`, `limits`, `run_labels`, `run_note`, `link_label`, `shot_alt`). Lists have the **same number of items in the same order** as the English.
+- Page text: English first, then `<!-- ko -->` and the Korean. `<!-- en -->` goes back to English and `<!-- all -->` starts a part for both, for things that may appear only once, such as the sheet builder.
+- A Korean heading that is linked to needs its own ID: `## 설정 파일 {#ko-settings-file}`.
+- `scripts/check_languages.py` reports pages where the two do not match.
+
 ## Search and the 404 page
 
 `search.json` is built by Liquid: every tool, every page with a title, and each `<h2 id>` section of those pages (English and Korean). `_includes/search.html` loads it on first use and ranks by how many words match, so a typo in one word does not hide everything. It is on the Tools page and the 404 page; on the 404 page it searches the words of the missing address. The 404 page also has the hero picture and the featured tools.
@@ -164,7 +173,6 @@ Choices behind it, from five real end-of-term sheets:
 - **More attendance layouts.** The attendance check reads five export layouts; a sixth school needs a small reader. A generic "one column per date" reader would cover most.
 - **Google Drive.** The claude.ai Drive and Sheets connectors can read and write sheets by file ID, but then the AI sees student names. For student data keep to: download, run the script locally (or in Colab with Drive mounted), re-upload.
 - **Executed-cell counter** for notebooks. The most wanted tool from the audit, and a good first new page.
-- **Korean tool pages.** The tool details are in English, with Korean titles and summaries.
 - **"Mistakes we made"** as its own page, from the audit without class details.
 - **GNUE January sessions** as a short course for teachers.
 - **Rubrics** from `ainedu-tools/rubrics` as copyable pages, once course names are removed.
